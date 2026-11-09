@@ -6,14 +6,14 @@
 import Common
 import UIKit
 
-// MARK: - PostCellViewModel
-protocol PostCellViewModel: ViewModel {
+// MARK: - PostCellViewModelProtocol
+protocol PostCellViewModelProtocol: ViewModel {
     var title: String { get }
     var body: String { get }
 }
 
-// MARK: - PostCellViewModelImpl
-final class PostCellViewModelImpl: PostCellViewModel {
+// MARK: - PostCellViewModel
+final class PostCellViewModel: PostCellViewModelProtocol {
     let title: String
     let body: String
     init(title: String, body: String) {
@@ -23,7 +23,7 @@ final class PostCellViewModelImpl: PostCellViewModel {
 }
 
 // MARK: - PostCell
-final class PostCell: BaseViewModelableCell<PostCellViewModel> {
+final class PostCell: BaseViewModelableCell<PostCellViewModelProtocol> {
     private lazy var titleLabel = UILabel()
         .font(.boldSystemFont(ofSize: 14))
         .numberOfLines(1)
@@ -162,7 +162,7 @@ final class NetworkingViewController: BaseCollectionViewableViewController<Netwo
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemBackground)
     }
 

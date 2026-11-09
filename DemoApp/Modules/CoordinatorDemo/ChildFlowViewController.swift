@@ -103,7 +103,7 @@ final class ChildFlowViewController: BaseViewController {
 
     override func setupView() {
         super.setupView()
-        title = titleFor(depth: depth)
+        set(title: titleFor(depth: depth))
         view.backgroundColor(.systemBackground)
 
         onViewWillAppear { [weak self] _ in
@@ -112,7 +112,7 @@ final class ChildFlowViewController: BaseViewController {
         }
 
         // Deliberately NO dismissal detection here: leaving this screen via the
-        // back button or swipe fires the coordinator's cancel() automatically —
+        // back button or swipe fires the coordinator's cancel() automatically:
         // BaseCoordinator tracks the screen it pushed (installed by
         // addChildAndStart). The ViewController needs zero lifecycle code for it.
     }

@@ -111,7 +111,7 @@ final class TypographyViewController: BaseViewModelableViewController<Typography
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemGroupedBackground)
     }
 

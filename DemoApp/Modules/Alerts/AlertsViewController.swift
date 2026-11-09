@@ -154,7 +154,7 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemBackground)
     }
 

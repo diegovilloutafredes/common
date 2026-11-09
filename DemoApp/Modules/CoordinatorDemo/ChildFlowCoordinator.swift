@@ -30,7 +30,7 @@ final class ChildFlowCoordinator: BaseCoordinator {
     }
 
     override func start() {
-        // Note: no cancel wiring — swipe-back/back-button cancellation is
+        // Note: no cancel wiring; swipe-back/back-button cancellation is
         // detected automatically by BaseCoordinator's removal tracking.
         let vc = ChildFlowViewController(
             depth: depth,
@@ -59,7 +59,7 @@ final class ChildFlowCoordinator: BaseCoordinator {
     }
 
     override func cancel() {
-        onEvent(CoordinatorEvent(icon: "❌", message: "Depth \(depth) coordinator cancelled — no VC code", delta: -1))
+        onEvent(CoordinatorEvent(icon: "❌", message: "Depth \(depth) coordinator cancelled, with no VC code", delta: -1))
         super.cancel()
     }
 

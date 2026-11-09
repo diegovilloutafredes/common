@@ -1,9 +1,14 @@
+//
+//  ImageDemoCell.swift
+//  DemoApp
+//
+
 import Common
 import UIKit
 
-// MARK: - ImageDemoCellViewModel
+// MARK: - ImageDemoCellViewModelProtocol
 
-protocol ImageDemoCellViewModel: ViewModel {
+protocol ImageDemoCellViewModelProtocol: ViewModel {
     var imageURL: URL { get }
     var title: String { get }
     var subtitle: String { get }
@@ -12,7 +17,7 @@ protocol ImageDemoCellViewModel: ViewModel {
     var options: ImageLoadOptions { get }
 }
 
-final class ImageDemoCellViewModelImpl: ImageDemoCellViewModel {
+final class ImageDemoCellViewModel: ImageDemoCellViewModelProtocol {
     let imageURL: URL
     let title: String
     let subtitle: String
@@ -39,7 +44,7 @@ final class ImageDemoCellViewModelImpl: ImageDemoCellViewModel {
 
 // MARK: - ImageDemoCell
 
-final class ImageDemoCell: BaseViewModelableCell<ImageDemoCellViewModel> {
+final class ImageDemoCell: BaseViewModelableCell<ImageDemoCellViewModelProtocol> {
 
     private lazy var thumbView = UIImageView()
         .contentMode(.scaleAspectFill)
@@ -65,7 +70,7 @@ final class ImageDemoCell: BaseViewModelableCell<ImageDemoCellViewModel> {
         .numberOfLines(2)
 
     /// The URL currently loading/shown. `updateContent()` may run more than once per
-    /// assignment, and `loadImage` cancels-and-restarts on every call — so only re-issue
+    /// assignment, and `loadImage` cancels-and-restarts on every call, so only re-issue
     /// the load when the bound URL actually changed.
     private var loadedURL: URL?
 

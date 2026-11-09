@@ -1,3 +1,8 @@
+//
+//  ImageLoadingWireframe.swift
+//  DemoApp
+//
+
 import Common
 import UIKit
 

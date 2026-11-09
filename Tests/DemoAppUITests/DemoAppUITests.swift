@@ -198,8 +198,8 @@ final class DemoAppUITests: UITestCase {
             "UIColor.inverted",
             "NSObject.observe(_:action:) + .post(_:)",
             ".round() + .shadow()",
-            "setAsRoundedView — pill shape + clipsToBounds caveat",
-            "maskedCorners — selective corner rounding",
+            "setAsRoundedView: pill shape + clipsToBounds caveat",
+            "maskedCorners: selective corner rounding",
             "borderColor + borderWidth",
             ".text() + .font() + .textColor()",
             ".onTap { } + UIButton.Configuration",
@@ -207,7 +207,7 @@ final class DemoAppUITests: UITestCase {
             ".randomBackgroundColor()",
             ".withAlphaComponent()",
             "CGFloat.DefaultValues + TimeInterval.DefaultValues",
-            "Array+FloatingPoint — .sum / .average / .standardDeviation",
+            "Array+FloatingPoint: .sum / .average / .standardDeviation",
             "String.hyphened + .isRUT + .formatAsRUT()",
         ]
 
@@ -303,7 +303,7 @@ final class DemoAppUITests: UITestCase {
         scrollUntilVisible(app.buttons["Emit Log Frame"])
         app.buttons["Emit Log Frame"].tap()
         XCTAssertTrue(
-            app.staticTexts["Emitted frame #1 — check the Xcode console"].waitForExistence(timeout: uiTimeout),
+            app.staticTexts["Emitted frame #1: check the Xcode console"].waitForExistence(timeout: uiTimeout),
             "tapping Emit Log Frame must update the status label"
         )
     }

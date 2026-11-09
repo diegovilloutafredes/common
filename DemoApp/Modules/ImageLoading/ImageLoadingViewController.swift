@@ -1,3 +1,8 @@
+//
+//  ImageLoadingViewController.swift
+//  DemoApp
+//
+
 import Common
 import UIKit
 
@@ -58,11 +63,11 @@ final class ImageLoadingViewController: BaseCollectionViewableViewController<Ima
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         backgroundColor(.systemGroupedBackground)
         // A continuously-animating GIF (CADisplayLink) keeps the run loop busy and
         // interferes with XCUITest's idle detection, slowing/flaking UI tests on this
-        // screen. Skip the animation under UI test — the banner itself still renders.
+        // screen. Skip the animation under UI test; the banner itself still renders.
         if !ProcessInfo.processInfo.arguments.contains("UI_TESTING") {
             gifImageView.loadGIF(named: "sample")
         }

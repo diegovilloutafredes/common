@@ -44,7 +44,7 @@ final class ObservationViewModel {
         .init(sender: "Ana", preview: "Release notes for 1.7.0 are ready"),
         .init(sender: "Bruno", preview: "Can you review the Observation PR?"),
         .init(sender: "Camila", preview: "Lunch at 1?", isRead: true),
-        .init(sender: "Diego", preview: "updateContent() replaced my didSet — and this row self-sizes to a longer preview, measured with its content already bound"),
+        .init(sender: "Diego", preview: "updateContent() replaced my didSet, and this row self-sizes to a longer preview, measured with its content already bound"),
     ] { didSet { revision += 1 } }
     private(set) var event: ViewEvent<Event>?
 }
@@ -62,7 +62,7 @@ extension ObservationViewModel: ObservationViewModelProtocol {
     func toggleBar() { isBarExpanded.toggle() }
 
     /// State and event from one action: the count is observed, the confirmation is a fresh
-    /// `ViewEvent` — same render pass, consumed once by the controller's cursor.
+    /// `ViewEvent`: same render pass, consumed once by the controller's cursor.
     func saveDraft() {
         saves += 1
         event = .init(.draftSaved)
@@ -74,7 +74,7 @@ extension ObservationViewModel: CollectionViewable {
     func getNumberOfItems(in section: Int) -> Int { messages.count }
     func onReuseIdentifierRequested(in section: Int, at index: Int) -> String { MessageCell.reuseIdentifier }
     func onCellForItem(in section: Int, at index: Int) -> ViewModel? { messages[index] }
-    /// Self-sizing rows are estimated at the list's own width — handed in, never read from a view.
+    /// Self-sizing rows are estimated at the list's own width, handed in, never read from a view.
     func onSizeForItem(in section: Int, at index: Int, availableSize: Size) -> Size {
         (availableSize.width, MessageCell.height)   // estimate; rows self-size vertically
     }

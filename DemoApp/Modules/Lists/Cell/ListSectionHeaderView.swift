@@ -6,19 +6,19 @@
 import Common
 import UIKit
 
-// MARK: - ListSectionHeaderViewModel
-protocol ListSectionHeaderViewModel: ViewModel {
+// MARK: - ListSectionHeaderViewModelProtocol
+protocol ListSectionHeaderViewModelProtocol: ViewModel {
     var title: String { get }
 }
 
-// MARK: - ListSectionHeaderViewModelImpl
-final class ListSectionHeaderViewModelImpl: ListSectionHeaderViewModel {
+// MARK: - ListSectionHeaderViewModel
+final class ListSectionHeaderViewModel: ListSectionHeaderViewModelProtocol {
     let title: String
     init(title: String) { self.title = title }
 }
 
 // MARK: - ListSectionHeaderView
-final class ListSectionHeaderView: BaseViewModelableReusableView<ListSectionHeaderViewModel> {
+final class ListSectionHeaderView: BaseViewModelableReusableView<ListSectionHeaderViewModelProtocol> {
 
     private lazy var titleLabel = UILabel()
         .font(.boldSystemFont(ofSize: 12))

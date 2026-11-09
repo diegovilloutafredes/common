@@ -15,14 +15,14 @@ protocol HomeViewModelProtocol: CollectionViewable, ViewModel {
 final class HomeViewModel {
     /// One case per destination; `AppCoordinator` answers each with navigation.
     enum Requested {
-        case declarativeUI, networking, storage, alerts, localAuth, extensions, onboarding, forms
+        case declarativeUI, networking, storage, alerts, auth, extensions, onboarding, forms
         case lists, utilities, camera, coordinatorDemo, imageLoading, typography, components, observation
     }
 
     let title = "Common Demo"
     private let onRequested: Handler<Requested>
 
-    private lazy var dataSource: [DemoFeatureCellViewModelImpl] = [
+    private lazy var dataSource: [DemoFeatureCellViewModel] = [
         .init(
             title: "Declarative UI",
             subtitle: "@UIViewBuilder, VStack, HStack",
@@ -46,7 +46,7 @@ final class HomeViewModel {
         .init(
             title: "Auth",
             subtitle: "FaceID / TouchID / Apple Sign-In",
-            action: { [weak self] in self?.onRequested(.localAuth) }
+            action: { [weak self] in self?.onRequested(.auth) }
         ),
         .init(
             title: "Extensions",

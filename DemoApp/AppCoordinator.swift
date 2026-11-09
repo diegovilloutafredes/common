@@ -17,7 +17,7 @@ final class AppCoordinator: BaseCoordinator {
             case .networking: push(NetworkingWireframe.createModule())
             case .storage: push(StorageWireframe.createModule())
             case .alerts: push(AlertsWireframe.createModule())
-            case .localAuth: push(LocalAuthWireframe.createModule())
+            case .auth: push(AuthWireframe.createModule())
             case .extensions: push(ExtensionsViewController())
             case .onboarding: addChildAndStart(onboardingCoordinator)
             case .forms: push(FormsWireframe.createModule())

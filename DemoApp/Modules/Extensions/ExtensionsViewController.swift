@@ -79,7 +79,7 @@ final class ExtensionsViewController: BaseViewController {
                 }
                 demoSection(
                     title: "UISlider.onValueChanged",
-                    description: ".minimumValue() / .maximumValue() / .minimumTrackTintColor() — all chainable. Drag the slider."
+                    description: ".minimumValue() / .maximumValue() / .minimumTrackTintColor(), all chainable. Drag the slider."
                 ) {
                     VStack(spacing: 8) {
                         sliderValueLabel
@@ -98,7 +98,7 @@ final class ExtensionsViewController: BaseViewController {
                 }
                 demoSection(
                     title: "String.isValidEmail",
-                    description: "NSDataDetector-based email validation — no regex, anchored full-string match."
+                    description: "NSDataDetector-based email validation: no regex, anchored full-string match."
                 ) {
                     VStack(spacing: 6) {
                         emailRow("user@example.com")
@@ -110,7 +110,7 @@ final class ExtensionsViewController: BaseViewController {
                 }
                 demoSection(
                     title: "Bundle.appVersion / .displayName / .buildNumber",
-                    description: "Typed accessors for common Info.plist values — no magic strings."
+                    description: "Typed accessors for common Info.plist values, so no magic strings."
                 ) {
                     VStack(spacing: 4) {
                         formattingRow(label: "displayName", value: Bundle.main.displayName)
@@ -173,8 +173,8 @@ final class ExtensionsViewController: BaseViewController {
                         .setConstraints { $0.set(height: 60) }
                 }
                 demoSection(
-                    title: "setAsRoundedView — pill shape + clipsToBounds caveat",
-                    description: "setAsRoundedView() hooks layoutSubviews and reads bounds.height after Auto Layout resolves — so radius: nil gives a perfect pill on any height, including after rotation. shadow() without clipsToBounds is correct; enabling clipsToBounds clips the shadow."
+                    title: "setAsRoundedView: pill shape + clipsToBounds caveat",
+                    description: "setAsRoundedView() hooks layoutSubviews and reads bounds.height after Auto Layout resolves, so radius: nil gives a perfect pill on any height, including after rotation. shadow() without clipsToBounds is correct; enabling clipsToBounds clips the shadow."
                 ) {
                     VStack(spacing: 12) {
                         HStack(alignment: .center, spacing: 16) {
@@ -239,7 +239,7 @@ final class ExtensionsViewController: BaseViewController {
                         }
                         VStack(spacing: 6) {
                             UILabel()
-                                .text("subview clipping — white box overflows top-left corner")
+                                .text("subview clipping: white box overflows top-left corner")
                                 .font(.monospacedSystemFont(ofSize: 10, weight: .regular))
                                 .textColor(.secondaryLabel)
                             HStack(alignment: .top, spacing: 32) {
@@ -252,7 +252,7 @@ final class ExtensionsViewController: BaseViewController {
                     }
                 }
                 demoSection(
-                    title: "maskedCorners — selective corner rounding",
+                    title: "maskedCorners: selective corner rounding",
                     description: "CACornerMask lets you round any subset of corners. round() and setAsRoundedView() both accept a corners: parameter."
                 ) {
                     HStack(distribution: .fillEqually, spacing: 8) {
@@ -345,7 +345,7 @@ final class ExtensionsViewController: BaseViewController {
                 }
                 demoSection(
                     title: "CGFloat.DefaultValues + TimeInterval.DefaultValues",
-                    description: "Typed semantic constants for radii, margins, and animation durations — no magic numbers."
+                    description: "Typed semantic constants for radii, margins, and animation durations, so no magic numbers."
                 ) {
                     VStack(spacing: 4) {
                         formattingRow(label: "AlertView.cornerRadius", value: "\(CGFloat.DefaultValues.AlertView.cornerRadius)")
@@ -355,7 +355,7 @@ final class ExtensionsViewController: BaseViewController {
                     }
                 }
                 demoSection(
-                    title: "Array+FloatingPoint — .sum / .average / .standardDeviation",
+                    title: "Array+FloatingPoint: .sum / .average / .standardDeviation",
                     description: "Statistical helpers on any [FloatingPoint] array."
                 ) {
                     VStack(spacing: 4) {
@@ -367,7 +367,7 @@ final class ExtensionsViewController: BaseViewController {
                 }
                 demoSection(
                     title: "String.hyphened + .isRUT + .formatAsRUT()",
-                    description: "Chilean RUT utilities — validation via Módulo 11 and dot/hyphen formatting."
+                    description: "Chilean RUT utilities: validation via Módulo 11 and dot/hyphen formatting."
                 ) {
                     VStack(spacing: 4) {
                         formattingRow(label: "\"123456789\".hyphened", value: "123456789".hyphened)

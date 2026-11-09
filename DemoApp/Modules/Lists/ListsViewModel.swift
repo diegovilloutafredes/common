@@ -28,7 +28,7 @@ final class ListsViewModel {
     private(set) var isRefreshing = false
     private(set) var event: ViewEvent<Event>?
 
-    @ObservationIgnored private var items: [ListItemCellViewModelImpl] = []
+    @ObservationIgnored private var items: [ListItemCellViewModel] = []
     @ObservationIgnored private var nextNumber = 1
 
     private static let accentColors: [UIColor] = [
@@ -41,14 +41,14 @@ final class ListsViewModel {
         nextNumber = 16
     }
 
-    private var recentItems: [ListItemCellViewModelImpl] { Array(items.prefix(5)) }
+    private var recentItems: [ListItemCellViewModel] { Array(items.prefix(5)) }
 
-    private func makeItems(from start: Int, count: Int) -> [ListItemCellViewModelImpl] {
+    private func makeItems(from start: Int, count: Int) -> [ListItemCellViewModel] {
         (start..<(start + count)).map { n in
-            ListItemCellViewModelImpl(
+            ListItemCellViewModel(
                 number: n,
                 title: "List Item \(n)",
-                subtitle: "BaseViewModelableCell — updateContent() binding",
+                subtitle: "BaseViewModelableCell: updateContent() binding",
                 accentColor: ListsViewModel.accentColors[(n - 1) % ListsViewModel.accentColors.count]
             )
         }
@@ -78,7 +78,7 @@ extension ListsViewModel: CollectionViewable {
 
     func onHeaderItemDataSourceRequested(in section: Int) -> ViewModel? {
         let sectionTitle = section == 0 ? "RECENT" : "ALL ITEMS (\(items.count))"
-        return ListSectionHeaderViewModelImpl(title: sectionTitle)
+        return ListSectionHeaderViewModel(title: sectionTitle)
     }
 
     func onSizeForItem(in section: Int, at index: Int, availableSize: Size) -> Size {
@@ -89,7 +89,7 @@ extension ListsViewModel: CollectionViewable {
         (availableSize.width, 36)
     }
 
-    // Footer supplementary — only under the last section; section 0 keeps the
+    // Footer supplementary: only under the last section; section 0 keeps the
     // zero default so no footer is dequeued there.
     func onFooterItemReuseIdentifierRequested(in section: Int) -> String {
         ListSectionHeaderView.reuseIdentifier
@@ -97,7 +97,7 @@ extension ListsViewModel: CollectionViewable {
 
     func onFooterItemDataSourceRequested(in section: Int) -> ViewModel? {
         guard section == 1 else { return nil }
-        return ListSectionHeaderViewModelImpl(title: "END OF LIST — FOOTER SUPPLEMENTARY")
+        return ListSectionHeaderViewModel(title: "END OF LIST: FOOTER SUPPLEMENTARY")
     }
 
     func onSizeForFooterItem(in section: Int, availableSize: Size) -> Size {

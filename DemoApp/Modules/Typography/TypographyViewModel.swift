@@ -28,6 +28,7 @@ final class TypographyViewModel {
         (.inter,      "Inter"),
         (.poppins,    "Poppins"),
         (.lato,       "Lato"),
+        (.varelaRound, "Varela Round"),
     ]
 
     let previewStyles: [UIFont.FontStyle] = [.light, .regular, .medium, .semiBold, .bold, .italic]

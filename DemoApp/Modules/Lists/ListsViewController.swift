@@ -24,7 +24,7 @@ final class ListsViewController: BaseCollectionViewableViewController<ListsViewM
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemGroupedBackground)
         list.refreshControl = UIRefreshControl()
             .onValueChanged { [weak self] in self?.viewModel.refresh() }

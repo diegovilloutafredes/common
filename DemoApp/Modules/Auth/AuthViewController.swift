@@ -1,15 +1,15 @@
 //
-//  LocalAuthViewController.swift
+//  AuthViewController.swift
 //  DemoApp
 //
 
 import Common
 import UIKit
 
-// MARK: - LocalAuthViewController
+// MARK: - AuthViewController
 /// No view protocol: the view model is `@Observable` and this controller renders it in
 /// `updateContent()`.
-final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthViewModelProtocol> {
+final class AuthViewController: BaseViewModelableViewController<AuthViewModelProtocol> {
     private lazy var authIcon = UIImageView(image: .init(systemName: viewModel.authIconName))
         .tintColor(.systemBlue)
         .contentMode(.scaleAspectFit)
@@ -87,7 +87,7 @@ final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthVi
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemBackground)
         authTypeLabel.text(viewModel.authTypeDescription)
         canAuthLabel.text(viewModel.canAuthenticate
@@ -104,7 +104,7 @@ final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthVi
             appleResultLabel.text(message).textColor(.secondaryLabel)
         } else {
             appleResultLabel
-                .text("Sign in with Apple — needs the entitlement on a real app; the demo reports the flow outcome either way")
+                .text("Sign in with Apple needs the entitlement in a real app; the demo reports the flow's outcome either way")
                 .textColor(.tertiaryLabel)
         }
     }
@@ -122,7 +122,7 @@ final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthVi
 }
 
 // MARK: - Sign in with Apple
-private extension LocalAuthViewController {
+private extension AuthViewController {
     func signInWithApple() {
         viewModel.appleLoginDidStart()
         appleLogin.performLogin(from: self) { [weak self] result in

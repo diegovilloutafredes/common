@@ -50,10 +50,10 @@ final class CoordinatorDemoCoordinator: BaseCoordinator {
 
     /// Pops straight back to the hub: every stacked child coordinator detects
     /// its entry screen leaving the stack and cancels itself, cascading through
-    /// the subtree — no per-child teardown code anywhere.
+    /// the subtree, with no per-child teardown code anywhere.
     private func abortAll() {
         guard let moduleViewController else { return }
-        emit(CoordinatorEvent(icon: "🛑", message: "pop(.to(hub)) — every stacked child auto-cancels", delta: 0))
+        emit(CoordinatorEvent(icon: "🛑", message: "pop(.to(hub)): every stacked child auto-cancels", delta: 0))
         pop(.to(viewController: moduleViewController))
     }
 
@@ -76,7 +76,7 @@ final class CoordinatorDemoCoordinator: BaseCoordinator {
             .prefersGrabberVisible(true)
             .preferredCornerRadius(16)
         present(.overCurrent, viewController: sheet)
-        emit(CoordinatorEvent(icon: "📤", message: "Sheet presented — medium detent via chainables", delta: 0))
+        emit(CoordinatorEvent(icon: "📤", message: "Sheet presented: medium detent via chainables", delta: 0))
     }
 
     /// Starts a child flow in a sheet. `presentChild` presents the child's own navigation controller, cancels the

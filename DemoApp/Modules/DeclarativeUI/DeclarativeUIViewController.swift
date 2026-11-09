@@ -36,10 +36,10 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Single-child Stack Demo
     private lazy var stackDemo = demoSection(
         title: "Stack (single child)",
-        description: "The base Stack applies margins around a single child without picking an axis — the lightest way to inset one view."
+        description: "The base Stack applies margins around a single child without picking an axis: the lightest way to inset one view."
     ) {
         Stack(margins: .init(all: 16)) {
-            UILabel().text("One child, margins only — no VStack/HStack needed")
+            UILabel().text("One child, margins only: no VStack/HStack needed")
                 .font(.systemFont(ofSize: 13))
                 .textColor(.label)
                 .numberOfLines(0)
@@ -52,7 +52,7 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Alignment Demo
     private lazy var alignmentDemo = demoSection(
         title: "Alignment",
-        description: "Controls positioning on the cross axis (horizontal in a VStack, vertical in an HStack). Children keep their own sizes — only their cross-axis position shifts."
+        description: "Controls positioning on the cross axis (horizontal in a VStack, vertical in an HStack). Children keep their own sizes; only their cross-axis position shifts."
     ) {
         HStack(distribution: .fillEqually, spacing: 8) {
             alignmentExample(.leading, label: ".leading")
@@ -64,7 +64,7 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Distribution Demo
     private lazy var distributionDemo = demoSection(
         title: "Distribution",
-        description: "Controls how space is divided along the primary axis. Views need an intrinsic or explicit size for .fill and .equalSpacing to behave correctly — .fillEqually ignores size entirely."
+        description: "Controls how space is divided along the primary axis. Views need an intrinsic or explicit size for .fill and .equalSpacing to behave correctly; .fillEqually ignores size entirely."
     ) {
         VStack(spacing: 10) {
             distributionRow(.fill, title: ".fill",
@@ -91,7 +91,7 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Margins Demo
     private lazy var marginsDemo = demoSection(
         title: "Margins",
-        description: "UIEdgeInsets insets content from the container edges. The gray box is fixed-size — the teal region shows the remaining space after insets are applied."
+        description: "UIEdgeInsets insets content from the container edges. The gray box is fixed-size; the teal region shows the remaining space after insets are applied."
     ) {
         HStack(distribution: .fillEqually, spacing: 10) {
             marginsCard(title: ".zero",             margins: .zero)
@@ -103,7 +103,7 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - setRatio Demo
     private lazy var ratioDemo = demoSection(
         title: ".setRatio()",
-        description: "Locks the width:height ratio. Pass width ÷ height as a CGFloat. Default is 1.0 (square). Combine with a single size constraint — width or height — to fully determine the frame."
+        description: "Locks the width:height ratio. Pass width ÷ height as a CGFloat. Default is 1.0 (square). Combine with a single size constraint (width or height) to fully determine the frame."
     ) {
         HStack(alignment: .center, distribution: .fillEqually, spacing: 16) {
             VStack(alignment: .center, spacing: 4) {
@@ -133,7 +133,7 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Nested Stacks Demo
     private lazy var nestedDemo = demoSection(
         title: "Nested Stacks",
-        description: "VStack containing HStacks — a common card/form layout. Nesting is unlimited; each stack manages only its direct children."
+        description: "VStack containing HStacks: a common card/form layout. Nesting is unlimited; each stack manages only its direct children."
     ) {
         VStack(margins: .init(all: 12), spacing: 8) {
             HStack(alignment: .center, spacing: 8) {
@@ -163,11 +163,11 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Constraints Demo
     private lazy var constraintsDemo = demoSection(
         title: "Constraints",
-        description: "Direct layout helpers used inside setConstraints { }. $0 is the view being laid out; $1 is its superview — available only in the two-argument overload."
+        description: "Direct layout helpers used inside setConstraints { }. $0 is the view being laid out; $1 is its superview, available only in the two-argument overload."
     ) {
         VStack(spacing: 10) {
             constraintRow(
-                label: ".snap(to: $1, insets: .init(all: 8))  —  pins all four edges with an 8 pt inset",
+                label: ".snap(to: $1, insets: .init(all: 8)): pins all four edges with an 8 pt inset",
                 containerHeight: 60,
                 subviews: [
                     UIView()
@@ -177,7 +177,7 @@ final class DeclarativeUIViewController: BaseViewController {
                 ]
             )
             constraintRow(
-                label: ".set(width: 120)  —  fixed 120 pt, centered in parent",
+                label: ".set(width: 120): fixed 120 pt, centered in parent",
                 subviews: [
                     UIView()
                         .backgroundColor(.systemOrange).round(radius: 4)
@@ -190,7 +190,7 @@ final class DeclarativeUIViewController: BaseViewController {
                 ]
             )
             constraintRow(
-                label: ".setWidth(to: $1.widthAnchor, multiplier: 0.6)  —  always 60% of parent",
+                label: ".setWidth(to: $1.widthAnchor, multiplier: 0.6): always 60% of parent",
                 subviews: [
                     UIView()
                         .backgroundColor(.systemTeal).round(radius: 4)
@@ -203,7 +203,7 @@ final class DeclarativeUIViewController: BaseViewController {
                 ]
             )
             constraintRow(
-                label: ".snapCenter(to: $1)  —  centers in parent without affecting size",
+                label: ".snapCenter(to: $1): centers in parent without affecting size",
                 subviews: [
                     UIView()
                         .backgroundColor(.systemPurple).round(radius: 4)
@@ -220,7 +220,7 @@ final class DeclarativeUIViewController: BaseViewController {
     // MARK: - Optional Views Demo
     private lazy var optionalViewsDemo: UIView = {
         let present: UILabel? = UILabel()
-            .text("① UILabel? (non-nil) — rendered")
+            .text("① UILabel? (non-nil): rendered")
             .font(.boldSystemFont(ofSize: 12))
             .textColor(.white)
             .backgroundColor(.systemGreen)
@@ -230,14 +230,14 @@ final class DeclarativeUIViewController: BaseViewController {
         let absent: UIView? = nil
         return demoSection(
             title: "Optional Views",
-            description: "UIView? expressions drop into stacks directly — no if let needed. Non-nil values appear normally; nil is removed from layout entirely with no reserved space."
+            description: "UIView? expressions drop into stacks directly, with no if let needed. Non-nil values appear normally; nil is removed from layout entirely with no reserved space."
         ) {
             VStack(spacing: 8) {
                 present
-                absent    // nil — dropped, no gap
+                absent    // nil: dropped, no gap
                 colorBar(.systemOrange, label: "② directly below ①: nil left no space")
                 UILabel()
-                    .text("absent was UIView? = nil — removed entirely. No gap exists between ① and ②.")
+                    .text("absent was UIView? = nil, so it's removed entirely. No gap exists between ① and ②.")
                     .font(.systemFont(ofSize: 11)).textColor(.secondaryLabel)
                     .numberOfLines(0).textAlignment(.center)
             }
@@ -254,7 +254,7 @@ final class DeclarativeUIViewController: BaseViewController {
         ]
         return demoSection(
             title: "Control Flow",
-            description: "for, if/else, and #available work natively inside any stack via result-builder support — no boilerplate needed."
+            description: "for, if/else, and #available work natively inside any stack via result-builder support, with no boilerplate needed."
         ) {
             VStack(spacing: 6) {
                 cfSectionLabel("for", note: "each iteration adds one child view")
@@ -274,13 +274,13 @@ final class DeclarativeUIViewController: BaseViewController {
                 cfSectionLabel("#available", note: "view is included only when the OS version qualifies")
                 if #available(iOS 16, *) {
                     UILabel()
-                        .text("iOS 16+ — your device qualifies, so this view exists")
+                        .text("iOS 16+: your device qualifies, so this view exists")
                         .font(.systemFont(ofSize: 12))
                         .textColor(.systemMint)
                         .textAlignment(.center)
                 }
                 UILabel()
-                    .text("On older OS versions the view above is absent — no else, no empty slot.")
+                    .text("On older OS versions the view above is absent, with no else and no empty slot.")
                     .font(.systemFont(ofSize: 11)).textColor(.tertiaryLabel)
                     .numberOfLines(0).textAlignment(.center)
             }
@@ -397,7 +397,7 @@ extension DeclarativeUIViewController {
             HStack(alignment: .center, spacing: 4) {
                 UILabel().text(title)
                     .font(.boldSystemFont(ofSize: 12)).textColor(.label)
-                UILabel().text("— \(subtitle)")
+                UILabel().text("(\(subtitle))")
                     .font(.systemFont(ofSize: 10)).textColor(.secondaryLabel).numberOfLines(0)
             }
             HStack(distribution: distribution, margins: .init(all: 6), spacing: 6, views: boxes)
@@ -414,7 +414,7 @@ extension DeclarativeUIViewController {
                 .text(title)
                 .font(.monospacedSystemFont(ofSize: 10, weight: .regular))
                 .textColor(.secondaryLabel).textAlignment(.center).numberOfLines(0)
-            // Fixed-size gray box — the teal area shows what remains after insets
+            // Fixed-size gray box: the teal area shows what remains after insets
             UIView()
                 .backgroundColor(.systemGray5).round(radius: 6)
                 .setConstraints { $0.set(height: 60) }
@@ -432,7 +432,7 @@ extension DeclarativeUIViewController {
 extension DeclarativeUIViewController {
 
     /// A labeled gray container that demonstrates a constraint API.
-    /// Each view in `subviews` must configure its own constraints via setConstraints { } —
+    /// Each view in `subviews` must configure its own constraints via setConstraints { }:
     /// $1 will be this gray container at the time the handler fires.
     private func constraintRow(
         label: String,

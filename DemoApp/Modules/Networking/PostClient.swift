@@ -17,7 +17,7 @@ final class PostClient: BaseClient {
 }
 
 // MARK: - UploadClient
-// Client style (b): calls HTTPService directly — no BaseClient subclass. This is
+// Client style (b): calls HTTPService directly, with no BaseClient subclass. This is
 // the style production predominantly uses; see the guide's §10 Do's and Don'ts.
 final class UploadClient {
     func uploadImage(_ imageData: Data, result: @escaping NetworkResultHandler<UploadEchoResponse>) {

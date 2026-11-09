@@ -109,7 +109,7 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
 
     override func setupView() {
         super.setupView()
-        title = "Coordinator Demo"
+        set(title: "Coordinator Demo")
         onViewWillAppear { [weak self] _ in
             self?.viewModel.requestStatsRefresh()
         }

@@ -9,7 +9,7 @@ import UIKit
 // MARK: - StorageWireframe
 enum StorageWireframe {
     @MainActor static func createModule() -> UIViewController {
-        let viewModel = StorageViewModelImpl()
+        let viewModel = StorageViewModel()
         return StorageViewController(viewModel: viewModel)
     }
 }

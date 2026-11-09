@@ -28,10 +28,10 @@ protocol CameraViewModelProtocol: ViewModel {
     func frameDidArrive()
 }
 
-// MARK: - CameraViewModelImpl
+// MARK: - CameraViewModel
 @Observable
 @MainActor
-final class CameraViewModelImpl: CameraViewModelProtocol {
+final class CameraViewModel: CameraViewModelProtocol {
     let title = "Camera"
     private(set) var isRunning = false
     private(set) var displayedFrameCount: Int = .zero
@@ -42,8 +42,8 @@ final class CameraViewModelImpl: CameraViewModelProtocol {
     var authStatusDescription: String {
         switch CameraAuthorizationManager.currentStatus {
         case .authorized: "Camera access: authorized"
-        case .denied: "Camera access: denied — enable it in Settings"
-        case .notDetermined: "Camera access: not requested yet — Start will ask"
+        case .denied: "Camera access: denied. Enable it in Settings"
+        case .notDetermined: "Camera access: not requested yet. Start will ask"
         @unknown default: "Camera access: unknown"
         }
     }

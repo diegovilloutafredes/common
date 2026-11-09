@@ -6,16 +6,16 @@
 import Common
 import UIKit
 
-// MARK: - ListItemCellViewModel
-protocol ListItemCellViewModel: ViewModel {
+// MARK: - ListItemCellViewModelProtocol
+protocol ListItemCellViewModelProtocol: ViewModel {
     var number: Int { get }
     var title: String { get }
     var subtitle: String { get }
     var accentColor: UIColor { get }
 }
 
-// MARK: - ListItemCellViewModelImpl
-final class ListItemCellViewModelImpl: ListItemCellViewModel {
+// MARK: - ListItemCellViewModel
+final class ListItemCellViewModel: ListItemCellViewModelProtocol {
     let number: Int
     let title: String
     let subtitle: String
@@ -30,7 +30,7 @@ final class ListItemCellViewModelImpl: ListItemCellViewModel {
 }
 
 // MARK: - ListItemCell
-final class ListItemCell: BaseViewModelableCell<ListItemCellViewModel> {
+final class ListItemCell: BaseViewModelableCell<ListItemCellViewModelProtocol> {
     private lazy var badge = UILabel()
         .font(.boldSystemFont(ofSize: 14))
         .textAlignment(.center)

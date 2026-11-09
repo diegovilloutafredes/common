@@ -6,15 +6,15 @@
 import Common
 import UIKit
 
-// MARK: - DemoFeatureCellViewModel
-protocol DemoFeatureCellViewModel: ViewModel {
+// MARK: - DemoFeatureCellViewModelProtocol
+protocol DemoFeatureCellViewModelProtocol: ViewModel {
     var title: String { get }
     var subtitle: String { get }
     var action: Action { get }
 }
 
-// MARK: - DemoFeatureCellViewModelImpl
-final class DemoFeatureCellViewModelImpl: DemoFeatureCellViewModel {
+// MARK: - DemoFeatureCellViewModel
+final class DemoFeatureCellViewModel: DemoFeatureCellViewModelProtocol {
     let title: String
     let subtitle: String
     let action: Action
@@ -27,7 +27,7 @@ final class DemoFeatureCellViewModelImpl: DemoFeatureCellViewModel {
 }
 
 // MARK: - DemoFeatureCell
-final class DemoFeatureCell: BaseViewModelableCell<DemoFeatureCellViewModel> {
+final class DemoFeatureCell: BaseViewModelableCell<DemoFeatureCellViewModelProtocol> {
     private lazy var titleLabel = UILabel()
         .font(.boldSystemFont(ofSize: 18))
         .numberOfLines(2)

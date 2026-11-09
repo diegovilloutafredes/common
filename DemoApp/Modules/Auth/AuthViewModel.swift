@@ -1,5 +1,5 @@
 //
-//  LocalAuthViewModel.swift
+//  AuthViewModel.swift
 //  DemoApp
 //
 
@@ -7,9 +7,9 @@ import Common
 import LocalAuthentication
 import Observation
 
-// MARK: - LocalAuthViewModelProtocol
+// MARK: - AuthViewModelProtocol
 @MainActor
-protocol LocalAuthViewModelProtocol: ViewModel {
+protocol AuthViewModelProtocol: ViewModel {
     var title: String { get }
     var authTypeDescription: String { get }
     var authIconName: String { get }
@@ -25,10 +25,10 @@ protocol LocalAuthViewModelProtocol: ViewModel {
     func appleLoginDidFinish(with result: Result<AppleUser, Error>)
 }
 
-// MARK: - LocalAuthViewModelImpl
+// MARK: - AuthViewModel
 @Observable
 @MainActor
-final class LocalAuthViewModelImpl: LocalAuthViewModelProtocol {
+final class AuthViewModel: AuthViewModelProtocol {
     let title = "Auth"
     private(set) var authResult: Bool?
     private(set) var isAuthenticating = false

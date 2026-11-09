@@ -6,15 +6,12 @@
 import Common
 import Observation
 
-// MARK: - NetworkingMode
-enum NetworkingMode { case callback, async }
-
 // MARK: - NetworkingViewModelProtocol
 @MainActor
 protocol NetworkingViewModelProtocol: ViewModel, CollectionViewable, RevisionTrackable {
     var title: String { get }
     var statusText: String { get }
-    var mode: NetworkingMode { get }
+    var mode: NetworkingViewModel.Mode { get }
     var isLoading: Bool { get }
     /// One-shot failures; the controller consumes the slot with a `ViewEventCursor`.
     var event: ViewEvent<NetworkingViewModel.Event>? { get }
@@ -23,18 +20,21 @@ protocol NetworkingViewModelProtocol: ViewModel, CollectionViewable, RevisionTra
     /// Sends a DELETE whose response is decoded as `EmptyResponse`.
     func deletePost()
     func uploadImage(_ imageData: Data)
-    func setMode(_ mode: NetworkingMode)
+    func setMode(_ mode: NetworkingViewModel.Mode)
 }
 
 // MARK: - NetworkingViewModel
 @Observable
 @MainActor
 final class NetworkingViewModel {
+    /// How the fetch reaches the API: a completion handler, or async/await.
+    enum Mode { case callback, async }
+
     enum Event { case failed(message: String) }
 
     let title = "Networking"
     private(set) var statusText = "Tap Fetch to load posts from JSONPlaceholder API"
-    private(set) var mode: NetworkingMode = .callback
+    private(set) var mode: NetworkingViewModel.Mode = .callback
     private(set) var isLoading = false
     private(set) var revision: Int = .zero
 
@@ -49,7 +49,7 @@ final class NetworkingViewModel {
 
 // MARK: - NetworkingViewModelProtocol
 extension NetworkingViewModel: NetworkingViewModelProtocol {
-    func setMode(_ mode: NetworkingMode) {
+    func setMode(_ mode: NetworkingViewModel.Mode) {
         guard self.mode != mode else { return }
         self.mode = mode
     }
@@ -78,7 +78,7 @@ extension NetworkingViewModel: NetworkingViewModelProtocol {
                 case .success(let created):
                     statusText = "Created post #\(created.id) via POST (JSON body)"
                 case .failure:
-                    statusText = "POST failed — offline? JSONPlaceholder echoes created posts when reachable"
+                    statusText = "POST failed: offline? JSONPlaceholder echoes created posts when reachable"
                 }
             }
         }
@@ -110,7 +110,7 @@ extension NetworkingViewModel: NetworkingViewModelProtocol {
                 case .success(let echo):
                     statusText = "Multipart upload echoed by \(echo.url)"
                 case .failure:
-                    statusText = "Upload failed — offline? httpbin.org echoes the multipart body when reachable"
+                    statusText = "Upload failed: offline? httpbin.org echoes the multipart body when reachable"
                 }
             }
         }
@@ -120,7 +120,7 @@ extension NetworkingViewModel: NetworkingViewModelProtocol {
 // MARK: - Private
 private extension NetworkingViewModel {
     static let mockPosts = [
-        Post(id: 1, userId: 1, title: "Mock: Getting Started", body: "API unavailable — showing sample data so the list isn't empty."),
+        Post(id: 1, userId: 1, title: "Mock: Getting Started", body: "API unavailable: showing sample data so the list isn't empty."),
         Post(id: 2, userId: 1, title: "Mock: How Networking Works", body: "BaseClient sends requests via HTTPService. Endpoints define URL, method, and params.")
     ]
 
@@ -136,7 +136,7 @@ private extension NetworkingViewModel {
                     statusText = "Fetched \(fetched.count) posts via callback"
                 case .failure(let error):
                     if posts.isEmpty { posts = Self.mockPosts }
-                    statusText = "API error — showing mock data"
+                    statusText = "API error: showing mock data"
                     event = .init(.failed(message: error.localizedDescription))
                 }
             }
@@ -154,7 +154,7 @@ private extension NetworkingViewModel {
                 isLoading = false
             } catch {
                 if posts.isEmpty { posts = Self.mockPosts }
-                statusText = "API error — showing mock data"
+                statusText = "API error: showing mock data"
                 isLoading = false
                 event = .init(.failed(message: error.localizedDescription))
             }
@@ -175,7 +175,7 @@ extension NetworkingViewModel: CollectionViewable {
 
     func onCellForItem(in section: Int, at index: Int) -> ViewModel? {
         let post = posts[index]
-        return PostCellViewModelImpl(title: post.title, body: post.body)
+        return PostCellViewModel(title: post.title, body: post.body)
     }
 
     func onReuseIdentifierRequested(in section: Int, at index: Int) -> String { PostCell.reuseIdentifier }

@@ -10,8 +10,8 @@ import UIKit
 /// The buttons only call the view model; every status label is rendered from the
 /// observable `stored` / `directSecret` snapshots in `updateContent()`.
 final class StorageViewController: BaseViewModelableViewController<StorageViewModelProtocol> {
-    private lazy var statusLabels: [StorageType: UILabel] = Dictionary(
-        uniqueKeysWithValues: StorageType.allCases.map { ($0, makeStatusLabel()) }
+    private lazy var statusLabels: [StorageViewModel.Backend: UILabel] = Dictionary(
+        uniqueKeysWithValues: StorageViewModel.Backend.allCases.map { ($0, makeStatusLabel()) }
     )
 
     private lazy var directStatusLabel = makeStatusLabel()
@@ -37,7 +37,7 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemBackground)
     }
 
@@ -47,13 +47,13 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
     override func updateContent() {
         super.updateContent()
         let stored = viewModel.stored
-        StorageType.allCases.forEach { type in
+        StorageViewModel.Backend.allCases.forEach { type in
             render(statusLabels[type], item: stored[type])
         }
         if let secret = viewModel.directSecret {
             directStatusLabel.text("Stored: \"\(secret)\"").textColor(.systemGreen)
         } else {
-            directStatusLabel.text("Empty — nothing stored").textColor(.secondaryLabel)
+            directStatusLabel.text("Empty: nothing stored").textColor(.secondaryLabel)
         }
         if let event = eventCursor.take(viewModel.event) {
             Snackbar.show(.init(message: Self.message(for: event)))
@@ -61,7 +61,7 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
     }
 
     /// Wording for each outcome lives with the presentation, not the view model.
-    private static func message(for event: StorageEvent) -> String {
+    private static func message(for event: StorageViewModel.Event) -> String {
         switch event {
         case .saved(let type): "Saved to \(type.title)"
         case .read(let type, let item): item.map { "Read: \"\($0.value)\"" } ?? "Nothing stored in \(type.title)"
@@ -77,12 +77,12 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
             label?.text("Stored: \"\(item.value)\" at \(item.timestamp.toString(with: "HH:mm:ss"))")
                 .textColor(.systemGreen)
         } else {
-            label?.text("Empty — nothing stored")
+            label?.text("Empty: nothing stored")
                 .textColor(.secondaryLabel)
         }
     }
 
-    private func sectionCard(for type: StorageType) -> UIView {
+    private func sectionCard(for type: StorageViewModel.Backend) -> UIView {
         VStack(
             margins: .init(top: 16, left: 16, bottom: 16, right: 16),
             spacing: 12
@@ -158,7 +158,7 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
 
     private func makeStatusLabel() -> UILabel {
         UILabel()
-            .text("Empty — nothing stored")
+            .text("Empty: nothing stored")
             .font(.systemFont(ofSize: 13))
             .textColor(.secondaryLabel)
             .numberOfLines(2)

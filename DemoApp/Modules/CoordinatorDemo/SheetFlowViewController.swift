@@ -9,7 +9,7 @@ import UIKit
 // MARK: - SheetFlowViewController
 
 /// A static modal screen presented as a detented sheet by the coordinator.
-/// Simple screen — closure-wired, no ViewModel/Wireframe ceremony.
+/// Simple screen: closure-wired, no ViewModel/Wireframe ceremony.
 final class SheetFlowViewController: BaseViewController {
 
     /// Both answered by the presenting coordinator.
@@ -36,7 +36,7 @@ final class SheetFlowViewController: BaseViewController {
     .onTap { [weak self] in self?.onRequested(.dismiss) }
     .setConstraints { $0.set(height: 48) }
 
-    // Only the first sheet offers the swap — the replacement sheet cannot swap,
+    // Only the first sheet offers the swap; the replacement sheet cannot swap,
     // and ArrayBuilder drops the nil button from layout.
     private lazy var swapButton: UIButton? = {
         guard canSwap else { return nil }
@@ -59,7 +59,7 @@ final class SheetFlowViewController: BaseViewController {
         ) {
             UILabel("Sheet Presentation")
                 .font(.systemFont(ofSize: 22, weight: .bold))
-            UILabel("Presented by the coordinator with present(.overCurrent) — the medium detent, grabber, and corner radius are configured through the UISheetPresentationController chainables. Dismissing routes back through the coordinator's dismiss().")
+            UILabel("Presented by the coordinator with present(.overCurrent); the medium detent, grabber, and corner radius are configured through the UISheetPresentationController chainables. Dismissing routes back through the coordinator's dismiss().")
                 .font(.systemFont(ofSize: 14))
                 .textColor(.secondaryLabel)
                 .numberOfLines()

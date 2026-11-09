@@ -175,7 +175,7 @@ final class UtilitiesViewController: BaseViewController {
             ) {
                 demoSection(
                     title: "Debouncer.debounce(seconds:function:)",
-                    description: "Collapses rapid calls into one — output updates 0.5 s after you stop typing."
+                    description: "Collapses rapid calls into one: output updates 0.5 s after you stop typing."
                 ) {
                     VStack(spacing: 8) {
                         debounceSearchField
@@ -267,7 +267,7 @@ final class UtilitiesViewController: BaseViewController {
                 }
                 demoSection(
                     title: "Logger",
-                    description: "Compile-time DEBUG gated — silent in Release unless isRuntimeForceEnabled(true) opts in. Frames print atomically to the Xcode console."
+                    description: "Compile-time DEBUG gated: silent in Release unless isRuntimeForceEnabled(true) opts in. Frames print atomically to the Xcode console."
                 ) {
                     VStack(spacing: 8) {
                         loggerStatusLabel
@@ -309,7 +309,7 @@ final class UtilitiesViewController: BaseViewController {
         super.updateContent()
         renderSpinner(state.isSpinning)
         if state.logCount > .zero {
-            loggerStatusLabel.text("Emitted frame #\(state.logCount) — check the Xcode console")
+            loggerStatusLabel.text("Emitted frame #\(state.logCount): check the Xcode console")
                 .textColor(.systemGreen)
         } else {
             loggerStatusLabel.text("No logs emitted yet").textColor(.secondaryLabel)

@@ -91,7 +91,7 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: viewModel.title)
         view.backgroundColor(.systemBackground)
         // Leaving the screen stops the session whatever its state, so one that is still starting stops too. Start
         // stays user-initiated, so opening the screen never asks for camera access.
@@ -106,8 +106,8 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
         startStopButton.configuration?.baseBackgroundColor = isRunning ? .systemRed : .systemBlue
         let frames = viewModel.displayedFrameCount
         frameLabel.text(frames > .zero
-            ? "Streaming — ~\(frames) frames received"
-            : "No frames yet — the Simulator has no capture device, so the preview stays empty there. On a device, frames stream after Start.")
+            ? "Streaming: ~\(frames) frames received"
+            : "No frames yet. The Simulator has no capture device, so the preview stays empty there. On a device, frames stream after Start.")
     }
 }
 

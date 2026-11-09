@@ -77,7 +77,7 @@ final class ComponentsViewController: BaseViewController {
             ) {
                 demoSection(
                     title: "GradientView",
-                    description: "CAGradientLayer-backed view — configure colors, locations, and horizontal/diagonal direction."
+                    description: "CAGradientLayer-backed view: configure colors, locations, and horizontal/diagonal direction."
                 ) {
                     VStack(spacing: 12) {
                         verticalGradient

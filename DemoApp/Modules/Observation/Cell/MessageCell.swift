@@ -37,7 +37,7 @@ final class MessageCell: BaseViewModelableCell<MessageItem> {
     }
 
     /// Self-sizing: measured right after `viewModel` is assigned, which is why assignment
-    /// binds synchronously — a deferred bind would measure empty labels.
+    /// binds synchronously: a deferred bind would measure empty labels.
     override func preferredLayoutAttributesFitting(_ layoutAttributes: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes {
         let attributes = super.preferredLayoutAttributesFitting(layoutAttributes)
         attributes.frame.size = contentView.systemLayoutSizeFitting(

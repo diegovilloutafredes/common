@@ -61,7 +61,7 @@ final class ObservationViewController: BaseCollectionViewableViewController<Obse
         .backgroundColor(.clear)
         .isScrollEnabled(false)
 
-    /// Sized to the list's content in `viewDidLayoutSubviews()` — derived geometry, kept out of the hook.
+    /// Sized to the list's content in `viewDidLayoutSubviews()`: derived geometry, kept out of the hook.
     private lazy var listHeight = list.heightAnchor.constraint(equalToConstant: MessageCell.height * 4)
 
     /// Acts on each `viewModel.event` once, however many times the hook re-runs.
@@ -91,7 +91,7 @@ final class ObservationViewController: BaseCollectionViewableViewController<Obse
                 }
                 demoSection(
                     title: "BaseViewModelableCell.updateContent()",
-                    description: "Cells bind in updateContent() instead of viewModel didSet. Assignment binds synchronously (these rows self-size), later model changes re-run it — no reloadData."
+                    description: "Cells bind in updateContent() instead of viewModel didSet. Assignment binds synchronously (these rows self-size), later model changes re-run it, with no reloadData."
                 ) {
                     VStack(spacing: 12) {
                         markAllReadButton
