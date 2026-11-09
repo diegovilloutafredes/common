@@ -35,9 +35,14 @@ final class ToastTests: XCTestCase {
     }
 
     /// The presented toast containers currently on the host — a toast is a
-    /// stack wrapping a `PillUILabel`.
+    /// stack wrapping a `PaddingLabel`.
     private func toasts() -> [UIStackView] {
         host.subviews.compactMap { $0 as? UIStackView }
+    }
+
+    private func labels(in view: UIView) -> [UILabel] {
+        let own = (view as? UILabel).map { [$0] } ?? []
+        return own + view.subviews.flatMap { labels(in: $0) }
     }
 
     private func labelTexts(in view: UIView) -> [String] {
@@ -107,6 +112,25 @@ final class ToastTests: XCTestCase {
         XCTAssertEqual(firstCompletions, 1, "a replaced toast must deliver its completion at replacement time")
         XCTAssertEqual(toasts().count, 1, "toasts must not stack — the newer one replaces the older")
         XCTAssertEqual(labelTexts(in: toasts()[0]), ["second"], "the surviving toast must be the newest one")
+    }
+
+    // MARK: - Look
+
+    /// The label is a `PaddingLabel` with the look the toast always had. Its lines are unlimited: a `PaddingLabel`
+    /// defaults to one, which would truncate a long message.
+    func test_label_isAPaddedPillWithTheToastLook() throws {
+        Toast.present(with: "styled")
+        let toast = try XCTUnwrap(toasts().first)
+        let found = labels(in: toast)
+        XCTAssertEqual(found.count, 1, "the toast holds one label")
+
+        let label = try XCTUnwrap(found.first as? PaddingLabel, "the toast's label must be a PaddingLabel")
+        XCTAssertEqual(label.padding, .init(all: 8))
+        XCTAssertEqual(label.numberOfLines, 0)
+        XCTAssertEqual(label.textAlignment, .center)
+        XCTAssertEqual(label.textColor, .white)
+        XCTAssertEqual(label.backgroundColor, .black)
+        XCTAssertEqual(label.font, .systemFont(ofSize: 16))
     }
 
     // MARK: - Touch transparency

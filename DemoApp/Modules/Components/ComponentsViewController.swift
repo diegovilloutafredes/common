@@ -87,19 +87,13 @@ final class ComponentsViewController: BaseViewController {
                     }
                 }
                 demoSection(
-                    title: "PillUILabel",
-                    description: "Label with pill-shaped background — padding is honored in measurement and drawing, so it survives compression and wrapping."
+                    title: "Pills: PaddingLabel + setAsRoundedView()",
+                    description: "PaddingLabel pads its text in measurement and drawing, so the padding survives compression and wrapping, and setAsRoundedView() with no radius keeps the corners at half the height."
                 ) {
                     HStack(alignment: .center, spacing: 8) {
-                        PillUILabel()
-                            .text("NEW")
-                            .font(.systemFont(ofSize: 12, weight: .bold))
-                        PillUILabel()
-                            .text("Featured")
-                            .backgroundColor(.systemIndigo)
-                        PillUILabel()
-                            .text("Sale")
-                            .backgroundColor(.systemPink)
+                        pill("NEW", color: .black).font(.systemFont(ofSize: 12, weight: .bold))
+                        pill("Featured", color: .systemIndigo)
+                        pill("Sale", color: .systemPink)
                         UIView()
                     }
                 }
@@ -132,6 +126,19 @@ final class ComponentsViewController: BaseViewController {
 
 // MARK: - Private
 private extension ComponentsViewController {
+    /// A pill: a `PaddingLabel`, which keeps its padding when compressed or wrapped, whose corners
+    /// `setAsRoundedView()` keeps at half its height.
+    func pill(_ text: String, color: UIColor) -> PaddingLabel {
+        PaddingLabel(padding: .init(all: 8))
+            .text(text)
+            .font(.systemFont(ofSize: 16))
+            .textColor(.white)
+            .textAlignment(.center)
+            .numberOfLines()
+            .backgroundColor(color)
+            .setAsRoundedView()
+    }
+
     func runProgressAnimation() {
         progressStatusLabel.text("Animating…").textColor(.secondaryLabel)
         progressView.animate(

@@ -55,7 +55,7 @@ public enum Toast {
 
                 guard let view = hostView() else { completion?(); return }
 
-                let label = PillUILabel(message)
+                let label = pill(with: message)
                     .alpha(.zero)
 
                 let stackView = VStack(
@@ -108,5 +108,17 @@ public enum Toast {
         currentCompletion = nil
         dismissed?.removeFromSuperview()
         completion?()
+    }
+
+    /// The toast's label: white text on a black pill, padded 8 points on every side, on as many lines as it needs.
+    @MainActor private static func pill(with message: String) -> PaddingLabel {
+        PaddingLabel(padding: .init(all: 8))
+            .text(message)
+            .backgroundColor(.black)
+            .font(.systemFont(ofSize: 16))
+            .numberOfLines()
+            .textAlignment(.center)
+            .textColor(.white)
+            .setAsRoundedView()
     }
 }

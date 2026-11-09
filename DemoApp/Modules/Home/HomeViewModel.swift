@@ -95,7 +95,7 @@ final class HomeViewModel {
         ),
         .init(
             title: "Components",
-            subtitle: "GradientView, PillUILabel, ProgressAnimationView",
+            subtitle: "GradientView, PaddingLabel pills, ProgressAnimationView",
             action: { [weak self] in self?.onRequested(.components) }
         ),
         .init(

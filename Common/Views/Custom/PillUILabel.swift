@@ -7,9 +7,21 @@ import UIKit
 // MARK: - PillUILabel
 /// A label with pill-shaped background and padding.
 ///
+/// Deprecated: build a pill from ``PaddingLabel`` with `setAsRoundedView()`, which pads the text the same way, takes
+/// any padding, and keeps the corners at half the height:
+///
+/// ```swift
+/// PaddingLabel(padding: .init(all: 8))
+///     .text("NEW")
+///     .textColor(.white)
+///     .backgroundColor(.black)
+///     .setAsRoundedView()
+/// ```
+///
 /// The padding is honored by measurement AND drawing (through the same code as
 /// ``PaddingLabel``), so it survives Auto Layout width compression and multi-line
 /// wrap instead of living only in the intrinsic size.
+@available(*, deprecated, message: "A PaddingLabel with fixed 8-point padding and a default look. Use PaddingLabel(padding:) with setAsRoundedView().")
 public final class PillUILabel: BaseLabel {
     private var verticalPad: CGFloat = 8
     private var horizontalPad: CGFloat = 8

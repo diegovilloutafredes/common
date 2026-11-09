@@ -7,6 +7,7 @@ import XCTest
 @testable import Common
 
 @MainActor
+@available(*, deprecated, message: "Pins the deprecated PillUILabel.")
 final class PillUILabelTests: XCTestCase {
 
     private let sampleText = "A reasonably long badge text that wraps"

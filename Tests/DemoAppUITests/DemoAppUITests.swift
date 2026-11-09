@@ -247,7 +247,7 @@ final class DemoAppUITests: UITestCase {
         XCTAssertTrue(app.otherElements["gradientDiagonal"].exists,
                       "the diagonal GradientView instance must render")
         XCTAssertTrue(app.staticTexts["NEW"].exists && app.staticTexts["Featured"].exists && app.staticTexts["Sale"].exists,
-                      "all three PillUILabel instances must render their text")
+                      "all three pills must render their text")
         scrollUntilVisible(app.buttons["Animate"])
         XCTAssertTrue(app.otherElements["progressAnimationView"].exists,
                       "the ProgressAnimationView instance must render")

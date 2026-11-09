@@ -181,6 +181,26 @@ final class PaddingLabelTests: XCTestCase {
     /// Horizontal padding must narrow the wrapping width, so the same long text
     /// wraps into more lines and the text rect grows taller. This is the
     /// behavior the `textRect(forBounds:...)` override exists to provide.
+    /// `setAsRoundedView()` with no radius makes a `PaddingLabel` a pill: the corners follow half its height, and a long
+    /// text wraps inside the padding.
+    func test_setAsRoundedView_makesAWrappingPill() {
+        let padding = UIEdgeInsets(all: 8)
+        let label = PaddingLabel(padding: padding)
+            .text(String(repeating: "word ", count: 20))
+            .font(.systemFont(ofSize: 14))
+            .numberOfLines()
+            .setAsRoundedView()
+        let width: CGFloat = 120
+        let measured = label.textRect(forBounds: .init(x: 0, y: 0, width: width, height: 2000), limitedToNumberOfLines: 0)
+        label.frame = .init(x: 0, y: 0, width: width, height: measured.height)
+        label.layoutSubviews()
+
+        XCTAssertGreaterThan(measured.height, 3 * label.font.lineHeight, "the text wraps over several lines")
+        XCTAssertLessThanOrEqual(measured.width, width, "the wrapped text and its padding fit the width")
+        XCTAssertEqual(label.layer.cornerRadius, measured.height / 2, accuracy: 0.5, "pill mode keeps half the height")
+        XCTAssertTrue(label.clipsToBounds)
+    }
+
     func test_horizontalPadding_forcesEarlierWrap_increasingHeight() {
         let font = UIFont.systemFont(ofSize: 14)
         let text = String(repeating: "word ", count: 40)
