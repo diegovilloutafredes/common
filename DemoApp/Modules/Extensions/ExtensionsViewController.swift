@@ -7,7 +7,7 @@ import Common
 import UIKit
 
 // MARK: - ExtensionsViewController
-final class ExtensionsViewController: BaseViewModelableViewController<ExtensionsViewModelProtocol> {
+final class ExtensionsViewController: BaseViewController {
 
     private static let demoNotification = Notification.Name("com.common.demo.notification")
 
@@ -388,7 +388,7 @@ final class ExtensionsViewController: BaseViewModelableViewController<Extensions
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: "Extensions")
         view.backgroundColor(.systemBackground)
         notificationLabel.observe(ExtensionsViewController.demoNotification) { [weak self] in
             self?.notificationLabel.text("Received at \(Date().toString(with: "HH:mm:ss"))")

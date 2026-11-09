@@ -13,16 +13,16 @@ final class AppCoordinator: BaseCoordinator {
         set(HomeWireframe.createModule { [weak self] request in
             guard let self else { return }
             switch request {
-            case .declarativeUI: push(DeclarativeUIWireframe.createModule())
+            case .declarativeUI: push(DeclarativeUIViewController())
             case .networking: push(NetworkingWireframe.createModule())
             case .storage: push(StorageWireframe.createModule())
             case .alerts: push(AlertsWireframe.createModule())
             case .localAuth: push(LocalAuthWireframe.createModule())
-            case .extensions: push(ExtensionsWireframe.createModule())
+            case .extensions: push(ExtensionsViewController())
             case .onboarding: addChildAndStart(onboardingCoordinator)
             case .forms: push(FormsWireframe.createModule())
             case .lists: push(ListsWireframe.createModule())
-            case .utilities: push(UtilitiesWireframe.createModule())
+            case .utilities: push(UtilitiesViewController())
             case .camera: push(CameraWireframe.createModule())
             case .coordinatorDemo: addChildAndStart(CoordinatorDemoCoordinator(navigationController: navigationController))
             case .imageLoading: push(ImageLoadingWireframe.createModule())
@@ -42,7 +42,7 @@ final class AppCoordinator: BaseCoordinator {
     }
 
     private var componentsViewController: UIViewController {
-        ComponentsWireframe.createModule { [weak self] request in
+        ComponentsViewController { [weak self] request in
             switch request {
             case .goBack: self?.pop()
             }

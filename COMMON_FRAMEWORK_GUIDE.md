@@ -938,7 +938,7 @@ final class FooViewController: BaseCollectionViewableViewController<FooViewModel
 }
 ```
 
-Every DemoApp module is written this way; the **Observation** module additionally shows a *Collections behind a revision* card (adding or removing a row reloads through the tracked `revision`, while a row tap re-runs only that cell), a *Constraints from state* card (a width constant written in the hook, animated per the rule above) and a *State vs events* card where one tap both mutates observed state (rendered in the hook) and fires a `ViewEvent` the same hook takes once through its cursor.
+Every DemoApp module with a ViewModel is written this way; Components, Declarative UI, Extensions and Utilities are static screens, `BaseViewController` subclasses without one (*Screens without a ViewModel*, §6). The **Observation** module additionally shows a *Collections behind a revision* card (adding or removing a row reloads through the tracked `revision`, while a row tap re-runs only that cell), a *Constraints from state* card (a width constant written in the hook, animated per the rule above) and a *State vs events* card where one tap both mutates observed state (rendered in the hook) and fires a `ViewEvent` the same hook takes once through its cursor.
 
 ### System notification observers
 

@@ -7,7 +7,20 @@ import Common
 import UIKit
 
 // MARK: - ComponentsViewController
-final class ComponentsViewController: BaseViewModelableViewController<ComponentsViewModelProtocol> {
+/// A static screen: no view model state to hold, so a `BaseViewController` that takes its output closure in its
+/// initializer, and the coordinator creates it directly.
+final class ComponentsViewController: BaseViewController {
+    /// Navigation the coordinator answers.
+    enum Requested { case goBack }
+
+    private let onRequested: Handler<Requested>
+
+    init(onRequested: @escaping Handler<Requested>) {
+        self.onRequested = onRequested
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
 
     // MARK: - GradientView demo
     private lazy var verticalGradient = GradientView()
@@ -109,11 +122,11 @@ final class ComponentsViewController: BaseViewModelableViewController<Components
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: "Components")
         view.backgroundColor(.systemBackground)
-        // BackButtonAddable demo: replace the system back button with Common's. The tap is a
-        // view-model intent; the coordinator answers the request by popping.
-        addBackButton { [weak self] in self?.viewModel.goBack() }
+        // BackButtonAddable demo: replace the system back button with Common's. The tap fires the
+        // screen's own request; the coordinator answers it by popping.
+        addBackButton { [weak self] in self?.onRequested(.goBack) }
     }
 }
 

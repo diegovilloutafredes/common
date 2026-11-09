@@ -19,7 +19,7 @@ final class UtilitiesState {
 }
 
 // MARK: - UtilitiesViewController
-final class UtilitiesViewController: BaseViewModelableViewController<UtilitiesViewModelProtocol> {
+final class UtilitiesViewController: BaseViewController {
     private let state = UtilitiesState()
     private var isSpinnerRunning = false
 
@@ -302,7 +302,7 @@ final class UtilitiesViewController: BaseViewModelableViewController<UtilitiesVi
 
     override func setupView() {
         super.setupView()
-        title = viewModel.title
+        set(title: "Utilities")
         view.backgroundColor(.systemBackground)
         setupAsKeyboardDismissable()
         setupConstraintAnimation()

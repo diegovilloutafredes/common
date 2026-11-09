@@ -7,7 +7,7 @@ import Common
 import UIKit
 
 // MARK: - DeclarativeUIViewController
-final class DeclarativeUIViewController: BaseViewModelableViewController<DeclarativeUIViewModelProtocol> {
+final class DeclarativeUIViewController: BaseViewController {
 
     // MARK: - VStack Demo
     private lazy var vStackDemo = demoSection(
@@ -316,7 +316,7 @@ final class DeclarativeUIViewController: BaseViewModelableViewController<Declara
     override func setupView() {
         super.setupView()
         backgroundColor(.systemBackground)
-        set(title: viewModel.title)
+        set(title: "Declarative UI")
     }
 }
 
