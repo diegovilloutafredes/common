@@ -19,7 +19,7 @@ final class AppCoordinator: BaseCoordinator {
             case .alerts: push(AlertsWireframe.createModule())
             case .localAuth: push(LocalAuthWireframe.createModule())
             case .extensions: push(ExtensionsWireframe.createModule())
-            case .onboarding: addChildAndStart(OnboardingCoordinator(navigationController: navigationController))
+            case .onboarding: addChildAndStart(onboardingCoordinator)
             case .forms: push(FormsWireframe.createModule())
             case .lists: push(ListsWireframe.createModule())
             case .utilities: push(UtilitiesWireframe.createModule())
@@ -31,6 +31,14 @@ final class AppCoordinator: BaseCoordinator {
             case .observation: push(ObservationWireframe.createModule())
             }
         })
+    }
+
+    /// The flow pops its screen itself only when the user skips it; a finished flow is this coordinator's to unwind.
+    private var onboardingCoordinator: OnboardingCoordinator {
+        OnboardingCoordinator(navigationController: navigationController) { [weak self] _ in
+            self?.pop()
+            Snackbar.show(.init(message: "Onboarding finished"))
+        }
     }
 
     private var componentsViewController: UIViewController {
