@@ -60,11 +60,9 @@ final class ComponentsViewController: BaseViewController {
 
     private lazy var progressButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Animate"
-                $0.baseBackgroundColor = .systemGreen
-                $0.cornerStyle = .capsule
-            }
+            .title("Animate")
+            .baseBackgroundColor(.systemGreen)
+            .cornerStyle(.capsule)
     )
     .onTap { [weak self] in self?.runProgressAnimation() }
     .setConstraints { $0.set(height: 44) }
@@ -148,25 +146,5 @@ private extension ComponentsViewController {
         ) { [weak self] in
             self?.progressStatusLabel.text("Completed ✓").textColor(.systemGreen)
         }
-    }
-
-    func demoSection(title: String, description: String, @UIViewBuilder content: () -> UIView) -> UIView {
-        VStack(
-            margins: .init(top: 16, left: 16, bottom: 16, right: 16),
-            spacing: 12
-        ) {
-            UILabel()
-                .text(title)
-                .font(.boldSystemFont(ofSize: 18))
-                .textColor(.label)
-            UILabel()
-                .text(description)
-                .font(.systemFont(ofSize: 13))
-                .textColor(.secondaryLabel)
-                .numberOfLines(0)
-            content()
-        }
-        .backgroundColor(.secondarySystemBackground)
-        .round(radius: 12)
     }
 }

@@ -78,11 +78,9 @@ final class UtilitiesViewController: BaseViewController {
 
     private lazy var spinnerToggleButton: UIButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Start Spinner"
-                $0.baseBackgroundColor = .systemBlue
-                $0.cornerStyle = .capsule
-            }
+            .title("Start Spinner")
+            .baseBackgroundColor(.systemBlue)
+            .cornerStyle(.capsule)
     )
     .onTap { [weak self] in self?.toggleSpinner() }
     .setConstraints { $0.set(height: 44) }
@@ -117,11 +115,9 @@ final class UtilitiesViewController: BaseViewController {
 
     private lazy var loggerButton: UIButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Emit Log Frame"
-                $0.baseBackgroundColor = .systemTeal
-                $0.cornerStyle = .capsule
-            }
+            .title("Emit Log Frame")
+            .baseBackgroundColor(.systemTeal)
+            .cornerStyle(.capsule)
     )
     .onTap { [weak self] in self?.emitLogFrame() }
     .setConstraints { $0.set(height: 44) }
@@ -138,33 +134,27 @@ final class UtilitiesViewController: BaseViewController {
 
     private lazy var shakeButton: UIButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Shake"
-                $0.baseBackgroundColor = .systemRed
-                $0.cornerStyle = .capsule
-            }
+            .title("Shake")
+            .baseBackgroundColor(.systemRed)
+            .cornerStyle(.capsule)
     )
     .onTap { [weak self] in self?.shakeTarget.shake() }
     .setConstraints { $0.set(height: 44) }
 
     private lazy var vibrateButton: UIButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Vibrate"
-                $0.baseBackgroundColor = .systemGray
-                $0.cornerStyle = .capsule
-            }
+            .title("Vibrate")
+            .baseBackgroundColor(.systemGray)
+            .cornerStyle(.capsule)
     )
     .onTap { [weak self] in self?.vibrate() }
     .setConstraints { $0.set(height: 44) }
 
     private lazy var expandCollapseButton: UIButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Expand"
-                $0.baseBackgroundColor = .systemIndigo
-                $0.cornerStyle = .capsule
-            }
+            .title("Expand")
+            .baseBackgroundColor(.systemIndigo)
+            .cornerStyle(.capsule)
     )
     .onTap { [weak self] in self?.toggleBarWidth() }
     .setConstraints { $0.set(height: 44) }
@@ -228,11 +218,10 @@ final class UtilitiesViewController: BaseViewController {
                                 .font(.monospacedSystemFont(ofSize: 12, weight: .regular))
                                 .textColor(.secondaryLabel)
                             alphaAnimView
-                            UIButton(configuration: .filled().with {
-                                $0.title = "Fade"
-                                $0.baseBackgroundColor = .systemBlue
-                                $0.cornerStyle = .capsule
-                            })
+                            UIButton(configuration: .filled()
+                                .title("Fade")
+                                .baseBackgroundColor(.systemBlue)
+                                .cornerStyle(.capsule))
                             .onTap { [weak self] in self?.toggleAlpha() }
                             .setConstraints { $0.set(height: 36); $0.set(width: 70) }
                         }
@@ -244,11 +233,10 @@ final class UtilitiesViewController: BaseViewController {
                             UIView()
                             scaleAnimView
                             UIView()
-                            UIButton(configuration: .filled().with {
-                                $0.title = "Bounce"
-                                $0.baseBackgroundColor = .systemGreen
-                                $0.cornerStyle = .capsule
-                            })
+                            UIButton(configuration: .filled()
+                                .title("Bounce")
+                                .baseBackgroundColor(.systemGreen)
+                                .cornerStyle(.capsule))
                             .onTap { [weak self] in self?.triggerBounce() }
                             .setConstraints { $0.set(height: 36); $0.set(width: 90) }
                         }
@@ -258,11 +246,10 @@ final class UtilitiesViewController: BaseViewController {
                                 .font(.monospacedSystemFont(ofSize: 12, weight: .regular))
                                 .textColor(.secondaryLabel)
                             colorAnimView
-                            UIButton(configuration: .filled().with {
-                                $0.title = "Shift"
-                                $0.baseBackgroundColor = .systemOrange
-                                $0.cornerStyle = .capsule
-                            })
+                            UIButton(configuration: .filled()
+                                .title("Shift")
+                                .baseBackgroundColor(.systemOrange)
+                                .cornerStyle(.capsule))
                             .onTap { [weak self] in self?.toggleColor() }
                             .setConstraints { $0.set(height: 36); $0.set(width: 70) }
                         }
@@ -398,17 +385,4 @@ final class UtilitiesViewController: BaseViewController {
     }
 
     // MARK: - Factory
-
-    private func demoSection(title: String, description: String, @UIViewBuilder content: () -> UIView) -> UIView {
-        VStack(
-            margins: .init(top: 12, left: 12, bottom: 12, right: 12),
-            spacing: 8
-        ) {
-            UILabel().text(title).font(.boldSystemFont(ofSize: 14)).textColor(.label).numberOfLines(0)
-            UILabel().text(description).font(.systemFont(ofSize: 12)).textColor(.secondaryLabel).numberOfLines(0)
-            content()
-        }
-        .backgroundColor(.secondarySystemBackground)
-        .round(radius: 12)
-    }
 }

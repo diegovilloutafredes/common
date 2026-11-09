@@ -183,22 +183,11 @@ final class ObservationViewController: BaseCollectionViewableViewController<Obse
     }
 
     private func actionButton(_ title: String, color: UIColor, onTap: @escaping Action) -> UIButton {
-        UIButton(configuration: .filled().with {
-            $0.title = title
-            $0.baseBackgroundColor = color
-            $0.cornerStyle = .capsule
-        })
+        UIButton(configuration: .filled()
+            .title(title)
+            .baseBackgroundColor(color)
+            .cornerStyle(.capsule))
         .onTap(onTap)
         .setConstraints { $0.set(height: 44) }
-    }
-
-    private func demoSection(title: String, description: String, @UIViewBuilder content: () -> UIView) -> UIView {
-        VStack(margins: .init(all: Layout.sectionMargin), spacing: 8) {
-            UILabel(title).font(.boldSystemFont(ofSize: 14)).textColor(.label).numberOfLines(0)
-            UILabel(description).font(.systemFont(ofSize: 12)).textColor(.secondaryLabel).numberOfLines(0)
-            content()
-        }
-        .backgroundColor(.secondarySystemBackground)
-        .round(radius: 12)
     }
 }

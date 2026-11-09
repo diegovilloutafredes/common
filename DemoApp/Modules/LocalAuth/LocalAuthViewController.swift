@@ -31,13 +31,11 @@ final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthVi
 
     private lazy var authenticateButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Authenticate"
-                $0.baseBackgroundColor = .systemBlue
-                $0.cornerStyle = .capsule
-                $0.image = .init(systemName: viewModel.authIconName)
-                $0.imagePadding = 8
-            }
+            .title("Authenticate")
+            .baseBackgroundColor(.systemBlue)
+            .cornerStyle(.capsule)
+            .image(.init(systemName: viewModel.authIconName))
+            .imagePadding(8)
     )
     .onTap { [weak self] in self?.viewModel.authenticate() }
     .setConstraints { $0.set(height: 50) }

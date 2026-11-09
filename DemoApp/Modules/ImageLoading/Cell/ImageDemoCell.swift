@@ -47,13 +47,13 @@ final class ImageDemoCell: BaseViewModelableCell<ImageDemoCellViewModel> {
         .backgroundColor(.secondarySystemFill)
         .setConstraints { $0.set(width: 72); $0.set(height: 72) }
 
-    private lazy var badgeLabel = UILabel()
+    /// A pill: its padding is part of its size, so the text needs no padding spaces, and its corners stay at half
+    /// its height.
+    private lazy var badgeLabel = PaddingLabel(padding: .init(horizontal: 6, vertical: 2))
         .font(.boldSystemFont(ofSize: 9))
         .textAlignment(.center)
         .textColor(.white)
-        .numberOfLines(1)
-        .round(radius: 3)
-        .setConstraints { $0.set(height: 16) }
+        .setAsRoundedView()
 
     private lazy var titleLabel = UILabel()
         .font(.boldSystemFont(ofSize: 14))
@@ -103,13 +103,8 @@ final class ImageDemoCell: BaseViewModelableCell<ImageDemoCellViewModel> {
         titleLabel.text(viewModel?.title)
         subtitleLabel.text(viewModel?.subtitle)
 
-        if let badge = viewModel?.badge {
-            badgeLabel.text("  \(badge)  ")
-            badgeLabel.backgroundColor(viewModel?.badgeColor)
-            badgeLabel.isHidden = false
-        } else {
-            badgeLabel.isHidden = true
-        }
+        let badge = viewModel?.badge
+        badgeLabel.text(badge).backgroundColor(viewModel?.badgeColor).isHidden(badge.isNil)
 
         guard let imageURL = viewModel?.imageURL else {
             thumbView.cancelImageLoad()

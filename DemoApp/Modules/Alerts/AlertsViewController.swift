@@ -202,11 +202,9 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
     private func makeButton(title: String, color: UIColor, action: @escaping Action) -> UIButton {
         UIButton(
             configuration: .filled()
-                .with {
-                    $0.title = title
-                    $0.baseBackgroundColor = color
-                    $0.cornerStyle = .capsule
-                }
+                .title(title)
+                .baseBackgroundColor(color)
+                .cornerStyle(.capsule)
         )
         .onTap(action)
         .setConstraints { $0.set(height: 46) }
@@ -320,11 +318,9 @@ private extension AlertsViewController {
                 .textColor(.secondaryLabel)
                 .numberOfLines(0)
             UIButton(configuration: .filled()
-                .with {
-                    $0.title = "Done"
-                    $0.baseBackgroundColor = .systemGreen
-                    $0.cornerStyle = .capsule
-                }
+                .title("Done")
+                .baseBackgroundColor(.systemGreen)
+                .cornerStyle(.capsule)
             )
             .onTap { [weak self] in self?.dismiss(animated: true) }
             .setConstraints { $0.set(height: 46) }

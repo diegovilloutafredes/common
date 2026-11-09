@@ -322,22 +322,6 @@ final class DeclarativeUIViewController: BaseViewController {
 
 // MARK: - Section Container
 extension DeclarativeUIViewController {
-    private func demoSection(
-        title: String,
-        description: String,
-        @UIViewBuilder content: () -> UIView
-    ) -> UIView {
-        VStack(
-            margins: .init(top: 12, left: 12, bottom: 12, right: 12),
-            spacing: 8
-        ) {
-            UILabel().text(title).font(.boldSystemFont(ofSize: 16)).textColor(.label)
-            UILabel().text(description).font(.systemFont(ofSize: 12)).textColor(.secondaryLabel).numberOfLines(0)
-            content()
-        }
-        .backgroundColor(.secondarySystemBackground)
-        .round(radius: 12)
-    }
 }
 
 // MARK: - Primitive Helpers
@@ -345,22 +329,20 @@ extension DeclarativeUIViewController {
     private func colorBar(_ color: UIColor, label: String) -> UIView {
         UIView().backgroundColor(color).round(radius: 8)
             .setConstraints { $0.set(height: 36) }
-            .with { bar in
-                let lbl = UILabel()
+            .subviews {
+                UILabel()
                     .text(label).font(.boldSystemFont(ofSize: 12)).textColor(.white)
                     .setConstraints { $0.alignCenter(with: $1) }
-                bar.addSubview(lbl)
             }
     }
 
     private func colorBox(_ color: UIColor, label: String) -> UIView {
         UIView().backgroundColor(color).round(radius: 8)
             .setConstraints { $0.set(width: 50); $0.set(height: 50) }
-            .with { box in
-                let lbl = UILabel()
+            .subviews {
+                UILabel()
                     .text(label).font(.boldSystemFont(ofSize: 14)).textColor(.white)
                     .setConstraints { $0.alignCenter(with: $1) }
-                box.addSubview(lbl)
             }
     }
 }
@@ -397,12 +379,11 @@ extension DeclarativeUIViewController {
                 view.set(height: 28)
                 if let w = width { view.set(width: w) }
             }
-            .with { box in
-                let lbl = UILabel()
+            .subviews {
+                UILabel()
                     .text(label).textAlignment(.center)
                     .font(.boldSystemFont(ofSize: 10)).textColor(.white)
                     .setConstraints { $0.alignCenter(with: $1) }
-                box.addSubview(lbl)
             }
     }
 
@@ -437,12 +418,11 @@ extension DeclarativeUIViewController {
             UIView()
                 .backgroundColor(.systemGray5).round(radius: 6)
                 .setConstraints { $0.set(height: 60) }
-                .with { container in
-                    let inner = VStack(margins: margins) {
+                .subviews {
+                    VStack(margins: margins) {
                         UIView().backgroundColor(.systemTeal).round(radius: 4)
                     }
-                    container.addSubview(inner)
-                    inner.setConstraints { $0.snap(to: $1) }
+                    .setConstraints { $0.snap(to: $1) }
                 }
         }
     }

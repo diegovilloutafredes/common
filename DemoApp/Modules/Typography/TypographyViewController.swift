@@ -10,14 +10,25 @@ import UIKit
 final class TypographyViewController: BaseViewModelableViewController<TypographyViewModelProtocol> {
 
     // MARK: - Family Picker
-    private lazy var familyScrollView = UIScrollView()
-        .with {
-            $0.showsHorizontalScrollIndicator = false
-            $0.contentInset = .init(top: 0, left: 16, bottom: 0, right: 16)
-        }
-        .setConstraints { $0.set(height: 56) }
+    private lazy var familyScrollView = UIScrollView {
+        familyChipsStack
+            .setConstraints {
+                $0.snap(to: $1, insets: .init(horizontal: .zero, vertical: 12))
+                $0.set(height: 32)
+            }
+    }
+    .with {
+        $0.showsHorizontalScrollIndicator = false
+        $0.contentInset = .init(top: 0, left: 16, bottom: 0, right: 16)
+    }
+    .setConstraints { $0.set(height: 56) }
 
     private lazy var familyChipsStack = HStack(alignment: .center, spacing: 8)
+        .views {
+            for (index, item) in viewModel.families.enumerated() {
+                makeChip(for: item.family, name: item.name, index: index)
+            }
+        }
 
     // MARK: - Preview Card
     private lazy var previewTitleLabel   = UILabel().numberOfLines(0)
@@ -90,14 +101,6 @@ final class TypographyViewController: BaseViewModelableViewController<Typography
         super.setupView()
         title = viewModel.title
         view.backgroundColor(.systemGroupedBackground)
-        familyScrollView.addSubview(familyChipsStack)
-        familyChipsStack.setConstraints {
-            $0.snap(to: $1, insets: .init(horizontal: .zero, vertical: 12))
-            $0.set(height: 32)
-        }
-        viewModel.families.enumerated().forEach { index, item in
-            familyChipsStack.addArrangedSubview(makeChip(for: item.family, name: item.name, index: index))
-        }
     }
 
     override func updateContent() {
@@ -134,12 +137,14 @@ private extension TypographyViewController {
 
     func rebuildStyleRows(for family: AppFontFamily) {
         stylesContainer.removeArrangedSubviews()
-        viewModel.previewStyles.forEach { style in
-            stylesContainer.addArrangedSubview(makeStyleRow(family: family, style: style))
+        stylesContainer.views {
+            for style in viewModel.previewStyles { makeStyleRow(family: family, style: style) }
         }
     }
 
     func makeStyleRow(family: AppFontFamily, style: UIFont.FontStyle) -> UIView {
+        // Common resolves a family and style to the PostScript name `Family-Style` and exposes no function that
+        // returns it; the screen derives the same name to show whether that face is registered.
         let postScriptName = "\(family.uppercasingFirstLetter)-\(style.uppercasingFirstLetter)"
         let isResolved = UIFont(name: postScriptName, size: 16).isNotNil
 
@@ -174,11 +179,11 @@ private extension TypographyViewController {
 
     func makeChip(for family: AppFontFamily, name: String, index: Int) -> UIButton {
         UIButton(configuration: .filled()
+            .title(name)
+            .baseBackgroundColor(.systemBlue)
+            .baseForegroundColor(.white)
+            .cornerStyle(.capsule)
             .with {
-                $0.title = name
-                $0.baseBackgroundColor = .systemBlue
-                $0.baseForegroundColor = .white
-                $0.cornerStyle = .capsule
                 $0.contentInsets = .init(top: 6, leading: 14, bottom: 6, trailing: 14)
                 $0.titleTextAttributesTransformer = .init { container in
                     var c = container

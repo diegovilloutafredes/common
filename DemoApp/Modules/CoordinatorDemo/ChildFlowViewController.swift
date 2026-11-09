@@ -49,36 +49,33 @@ final class ChildFlowViewController: BaseViewController {
     // MARK: - Buttons
 
     private lazy var completeButton = UIButton(
-        configuration: .filled().with {
-            $0.title = "Complete"
-            $0.cornerStyle = .capsule
-            $0.image = UIImage(systemName: "checkmark.circle.fill")
-            $0.imagePadding = 6
-        }
+        configuration: .filled()
+            .title("Complete")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "checkmark.circle.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.onPerformed(.complete) }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var goDeeperButton = UIButton(
-        configuration: .tinted().with {
-            $0.title = "Go Deeper"
-            $0.cornerStyle = .capsule
-            $0.image = UIImage(systemName: "arrow.down.circle.fill")
-            $0.imagePadding = 6
-        }
+        configuration: .tinted()
+            .title("Go Deeper")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "arrow.down.circle.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.onRequested(.goDeeper) }
     .setConstraints { $0.set(height: 48) }
     .isHidden(depth >= maxDepth)
 
     private lazy var abortAllButton = UIButton(
-        configuration: .bordered().with {
-            $0.title = "Abort All"
-            $0.cornerStyle = .capsule
-            $0.baseForegroundColor = .systemRed
-            $0.image = UIImage(systemName: "xmark.octagon.fill")
-            $0.imagePadding = 6
-        }
+        configuration: .bordered()
+            .title("Abort All")
+            .cornerStyle(.capsule)
+            .baseForegroundColor(.systemRed)
+            .image(UIImage(systemName: "xmark.octagon.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.onRequested(.abortAll) }
     .setConstraints { $0.set(height: 48) }

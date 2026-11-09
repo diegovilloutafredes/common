@@ -27,34 +27,31 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
     // MARK: - Buttons
 
     private lazy var launchChildButton = UIButton(
-        configuration: .filled().with {
-            $0.title = "Launch Child"
-            $0.cornerStyle = .capsule
-            $0.image = UIImage(systemName: "arrow.right.circle.fill")
-            $0.imagePadding = 6
-        }
+        configuration: .filled()
+            .title("Launch Child")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "arrow.right.circle.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.viewModel.launchChild() }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var launchDeepFlowButton = UIButton(
-        configuration: .tinted().with {
-            $0.title = "Launch Deep Flow"
-            $0.cornerStyle = .capsule
-            $0.image = UIImage(systemName: "arrow.down.right.circle.fill")
-            $0.imagePadding = 6
-        }
+        configuration: .tinted()
+            .title("Launch Deep Flow")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "arrow.down.right.circle.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.viewModel.launchDeepFlow() }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var presentSheetButton = UIButton(
-        configuration: .gray().with {
-            $0.title = "Present Sheet"
-            $0.cornerStyle = .capsule
-            $0.image = UIImage(systemName: "rectangle.bottomhalf.filled")
-            $0.imagePadding = 6
-        }
+        configuration: .gray()
+            .title("Present Sheet")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "rectangle.bottomhalf.filled"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.viewModel.presentSheet() }
     .setConstraints { $0.set(height: 48) }

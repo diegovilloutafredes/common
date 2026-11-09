@@ -146,11 +146,10 @@ final class ExtensionsViewController: BaseViewController {
                     VStack(spacing: 8) {
                         notificationLabel
                         UIButton(
-                            configuration: .filled().with {
-                                $0.title = "Post notification"
-                                $0.baseBackgroundColor = .systemTeal
-                                $0.cornerStyle = .capsule
-                            }
+                            configuration: .filled()
+                                .title("Post notification")
+                                .baseBackgroundColor(.systemTeal)
+                                .cornerStyle(.capsule)
                         )
                         .onTap { [weak self] in
                             self?.post(ExtensionsViewController.demoNotification)
@@ -306,11 +305,9 @@ final class ExtensionsViewController: BaseViewController {
                 ) {
                     UIButton(
                         configuration: .filled()
-                            .with {
-                                $0.title = "Tap me"
-                                $0.baseBackgroundColor = .systemGreen
-                                $0.cornerStyle = .capsule
-                            }
+                            .title("Tap me")
+                            .baseBackgroundColor(.systemGreen)
+                            .cornerStyle(.capsule)
                     )
                     .onTap { Snackbar.show(.init(message: "Button tapped!")) }
                     .setConstraints { $0.set(height: 44) }
@@ -403,19 +400,6 @@ final class ExtensionsViewController: BaseViewController {
 
     // MARK: - Factory
 
-    private func demoSection(title: String, description: String, @UIViewBuilder content: () -> UIView) -> UIView {
-        VStack(
-            margins: .init(top: 12, left: 12, bottom: 12, right: 12),
-            spacing: 8
-        ) {
-            UILabel().text(title).font(.boldSystemFont(ofSize: 14)).textColor(.label).numberOfLines(0)
-            UILabel().text(description).font(.systemFont(ofSize: 12)).textColor(.secondaryLabel).numberOfLines(0)
-            content()
-        }
-        .backgroundColor(.secondarySystemBackground)
-        .round(radius: 12)
-    }
-
     private func colorSwatch(color: UIColor, label: String) -> UIView {
         VStack(spacing: 4) {
             UIView()
@@ -494,10 +478,17 @@ final class ExtensionsViewController: BaseViewController {
                     } else {
                         $0.round(radius: 16)
                     }
-                    let overflow = UIView(frame: .init(x: -6, y: -6, width: 28, height: 28))
-                    overflow.backgroundColor = .white
-                    overflow.layer.cornerRadius = 4
-                    $0.addSubview(overflow)
+                }
+                .subviews {
+                    // Sits 6 pt outside the top-left corner, so only a clipping view cuts it.
+                    UIView()
+                        .backgroundColor(.white)
+                        .cornerRadius(4)
+                        .setConstraints {
+                            $0.snapLeadTop(to: $1, insets: .init(top: -6, left: -6, bottom: .zero, right: .zero))
+                            $0.set(width: 28)
+                            $0.set(height: 28)
+                        }
                 }
                 .setConstraints { $0.set(width: 56); $0.set(height: 56) }
             UILabel()

@@ -40,13 +40,11 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
 
     private lazy var startStopButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Start Camera"
-                $0.baseBackgroundColor = .systemBlue
-                $0.cornerStyle = .capsule
-                $0.image = .init(systemName: "camera")
-                $0.imagePadding = 8
-            }
+            .title("Start Camera")
+            .baseBackgroundColor(.systemBlue)
+            .cornerStyle(.capsule)
+            .image(.init(systemName: "camera"))
+            .imagePadding(8)
     )
     .onTap { [weak self] in self?.toggleCamera() }
     .setConstraints { $0.set(height: 50) }
@@ -59,11 +57,9 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
 
     private lazy var torchButton = UIButton(
         configuration: .borderless()
-            .with {
-                $0.title = "Toggle Torch"
-                $0.image = .init(systemName: "flashlight.on.fill")
-                $0.imagePadding = 6
-            }
+            .title("Toggle Torch")
+            .image(.init(systemName: "flashlight.on.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.camera.toggleTorch() }
 

@@ -27,12 +27,11 @@ final class SheetFlowViewController: BaseViewController {
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
 
     private lazy var dismissButton = UIButton(
-        configuration: .filled().with {
-            $0.title = "Dismiss Sheet"
-            $0.cornerStyle = .capsule
-            $0.image = UIImage(systemName: "chevron.down.circle.fill")
-            $0.imagePadding = 6
-        }
+        configuration: .filled()
+            .title("Dismiss Sheet")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "chevron.down.circle.fill"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in self?.onRequested(.dismiss) }
     .setConstraints { $0.set(height: 48) }
@@ -42,12 +41,11 @@ final class SheetFlowViewController: BaseViewController {
     private lazy var swapButton: UIButton? = {
         guard canSwap else { return nil }
         return UIButton(
-            configuration: .bordered().with {
-                $0.title = "Swap Sheet — present(.dismissingCurrent)"
-                $0.cornerStyle = .capsule
-                $0.image = UIImage(systemName: "rectangle.2.swap")
-                $0.imagePadding = 6
-            }
+            configuration: .bordered()
+                .title("Swap Sheet: present(.dismissingCurrent)")
+                .cornerStyle(.capsule)
+                .image(UIImage(systemName: "rectangle.2.swap"))
+                .imagePadding(6)
         )
         .onTap { [weak self] in self?.onRequested(.swap) }
         .setConstraints { $0.set(height: 48) }

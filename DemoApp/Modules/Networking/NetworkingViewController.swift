@@ -80,39 +80,33 @@ final class NetworkingViewController: BaseCollectionViewableViewController<Netwo
 
     private lazy var fetchButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Fetch Posts"
-                $0.baseBackgroundColor = .systemBlue
-                $0.cornerStyle = .capsule
-                $0.image = .init(systemName: "arrow.clockwise")
-                $0.imagePadding = 6
-            }
+            .title("Fetch Posts")
+            .baseBackgroundColor(.systemBlue)
+            .cornerStyle(.capsule)
+            .image(.init(systemName: "arrow.clockwise"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in guard let self else { return }; viewModel.loadPosts() }
     .setConstraints { $0.set(height: 44) }
 
     private lazy var createButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Create"
-                $0.baseBackgroundColor = .systemGreen
-                $0.cornerStyle = .capsule
-                $0.image = .init(systemName: "plus")
-                $0.imagePadding = 6
-            }
+            .title("Create")
+            .baseBackgroundColor(.systemGreen)
+            .cornerStyle(.capsule)
+            .image(.init(systemName: "plus"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in guard let self else { return }; viewModel.createPost() }
     .setConstraints { $0.set(height: 44) }
 
     private lazy var uploadButton = UIButton(
         configuration: .filled()
-            .with {
-                $0.title = "Upload"
-                $0.baseBackgroundColor = .systemOrange
-                $0.cornerStyle = .capsule
-                $0.image = .init(systemName: "square.and.arrow.up")
-                $0.imagePadding = 6
-            }
+            .title("Upload")
+            .baseBackgroundColor(.systemOrange)
+            .cornerStyle(.capsule)
+            .image(.init(systemName: "square.and.arrow.up"))
+            .imagePadding(6)
     )
     .onTap { [weak self] in guard let self else { return }
         viewModel.uploadImage(Self.makeDemoPNGData())

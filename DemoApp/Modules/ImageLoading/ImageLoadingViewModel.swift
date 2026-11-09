@@ -5,6 +5,10 @@ import UIKit
 // MARK: - ImageDemoSection
 
 struct ImageDemoSection {
+    /// What the section demonstrates; the preload action finds its section by it.
+    enum Kind { case fade, cacheHits, formats, errors, cellReuse, preload, forceRefresh }
+
+    let kind: Kind
     let header: String
     let items: [ImageDemoCellViewModelImpl]
 }
@@ -37,6 +41,7 @@ final class ImageLoadingViewModel {
         // Section 0 — Fade Transition: fresh network fetch with animation
         let fadeURLs = (1...5).map { URL(string: "https://picsum.photos/seed/\($0)/300/200")! }
         let fadeSection = ImageDemoSection(
+            kind: .fade,
             header: "FADE TRANSITION — Network fetch with animation",
             items: fadeURLs.enumerated().map { i, url in
                 ImageDemoCellViewModelImpl(
@@ -52,6 +57,7 @@ final class ImageLoadingViewModel {
 
         // Section 1 — Cache Hits: same URLs, instantly served from L1 (no fade)
         let cacheSection = ImageDemoSection(
+            kind: .cacheHits,
             header: "CACHE HITS — Same URLs, instant from L1 memory",
             items: fadeURLs.enumerated().map { i, url in
                 ImageDemoCellViewModelImpl(
@@ -67,6 +73,7 @@ final class ImageLoadingViewModel {
 
         // Section 2 — Image Formats: JPEG, PNG, WebP via httpbin
         let formatSection = ImageDemoSection(
+            kind: .formats,
             header: "IMAGE FORMATS — JPEG · PNG · WebP",
             items: [
                 ImageDemoCellViewModelImpl(
@@ -98,6 +105,7 @@ final class ImageLoadingViewModel {
 
         // Section 3 — Error Handling: 404, 503, binary garbage
         let errorSection = ImageDemoSection(
+            kind: .errors,
             header: "ERROR HANDLING — 404 · 503 · Decode failure",
             items: [
                 ImageDemoCellViewModelImpl(
@@ -129,6 +137,7 @@ final class ImageLoadingViewModel {
 
         // Section 4 — Cell Reuse: 20 cells to scroll and test in-flight cancellation
         let reuseSection = ImageDemoSection(
+            kind: .cellReuse,
             header: "CELL REUSE — Scroll fast to test request cancellation",
             items: (20...39).map { i in
                 ImageDemoCellViewModelImpl(
@@ -144,6 +153,7 @@ final class ImageLoadingViewModel {
 
         // Section 5 — Preload demo: tap Preload before scrolling here → instant cache hit, no fade
         let preloadSection = ImageDemoSection(
+            kind: .preload,
             header: "PRELOAD — Tap Preload ↑ before scrolling here",
             items: (50...57).map { i in
                 ImageDemoCellViewModelImpl(
@@ -159,6 +169,7 @@ final class ImageLoadingViewModel {
 
         // Section 6 — Force Refresh: same URLs as Section 0 but always fetches from network
         let forceRefreshSection = ImageDemoSection(
+            kind: .forceRefresh,
             header: "FORCE REFRESH — Same URLs as Section 0, cache ignored",
             items: fadeURLs.prefix(3).enumerated().map { i, url in
                 ImageDemoCellViewModelImpl(
@@ -190,7 +201,7 @@ extension ImageLoadingViewModel: ImageLoadingViewModelProtocol {
     }
 
     func preloadBatch() {
-        let urls = sections[5].items.map(\.imageURL)
+        let urls = sections.first { $0.kind == .preload }?.items.map(\.imageURL) ?? []
         Task { await ImageLoader.shared.preload(urls: urls) }
     }
 }

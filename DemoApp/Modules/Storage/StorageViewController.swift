@@ -167,11 +167,9 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
     private func makeButton(title: String, color: UIColor, action: @escaping Action) -> UIButton {
         UIButton(
             configuration: .filled()
-                .with {
-                    $0.title = title
-                    $0.baseBackgroundColor = color
-                    $0.cornerStyle = .capsule
-                }
+                .title(title)
+                .baseBackgroundColor(color)
+                .cornerStyle(.capsule)
         )
         .onTap(action)
         .setConstraints { $0.set(height: 38) }
