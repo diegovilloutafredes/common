@@ -404,6 +404,18 @@ final class DemoAppUITests: UITestCase {
         confirm.typeText("secret1")
 
         XCTAssertTrue(app.staticTexts["Passwords must match"].waitForNonExistence(timeout: 3))
+
+        // The DNI field validates as a RUT: an invalid one shows the rule's message and keeps submit disabled.
+        let dni = app.textFields["dniField"]
+        dni.tap(); dni.typeText("111111112")
+        let rutMessage = app.staticTexts["Enter a valid RUT, like 11.111.111-1"]
+        XCTAssertTrue(rutMessage.waitForExistence(timeout: uiTimeout), "an invalid RUT should show the .rut message")
+        XCTAssertFalse(submit.isEnabled, "an invalid RUT should keep submit disabled")
+
+        // Fixing the verifying digit makes it valid: the message clears and submit enables.
+        dni.typeText(XCUIKeyboardKey.delete.rawValue)
+        dni.typeText("1")
+        XCTAssertTrue(rutMessage.waitForNonExistence(timeout: 3))
         XCTAssertTrue(submit.isEnabled, "Submit should enable once every field is valid")
     }
 }

@@ -20,7 +20,8 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
 
     private lazy var eventStack = VStack(alignment: .fill, spacing: 8) {}
 
-    /// How many events are already in `eventStack`; `updateContent()` prepends only the new ones.
+    /// The log revision `eventStack` shows, and how many rows that is; `updateContent()` prepends only the new ones.
+    private var renderedRevision: Int = .zero
     private var renderedEventCount: Int = .zero
 
     // MARK: - Buttons
@@ -109,14 +110,16 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
         childrenValueLabel.text("\(viewModel.children)")
         navStackValueLabel.text("\(viewModel.navStack)")
         eventsValueLabel.text("\(viewModel.eventCount)")
-        prependNewEvents()
+        prependNewEvents(revision: viewModel.revision)
     }
 
     // MARK: - Helpers
 
-    /// `events` is newest-first; the rows not yet rendered are the first
-    /// `events.count - renderedEventCount`. Insert them oldest-first so the newest ends on top.
-    private func prependNewEvents() {
+    /// The rows change only when the tracked revision moved. `events` is newest-first; the rows not yet rendered
+    /// are the first `events.count - renderedEventCount`. Insert them oldest-first so the newest ends on top.
+    private func prependNewEvents(revision: Int) {
+        guard renderedRevision != revision else { return }
+        renderedRevision = revision
         let events = viewModel.events
         let newCount = events.count - renderedEventCount
         guard newCount > .zero else { return }

@@ -75,10 +75,10 @@ final class DemoFeatureCell: BaseViewModelableCell<DemoFeatureCellViewModel> {
     }
 
     // Content binding: runs after every `viewModel` assignment (and, for observable
-    // models, after any tracked change). No `didSet` needed.
+    // models, after any tracked change). No `didSet` needed. A nil model renders as empty
+    // text, so a recycled cell doesn't keep showing the previous module.
     override func updateContent() {
-        guard let viewModel else { return }
-        titleLabel.text(viewModel.title)
-        subtitleLabel.text(viewModel.subtitle)
+        titleLabel.text(viewModel?.title)
+        subtitleLabel.text(viewModel?.subtitle)
     }
 }

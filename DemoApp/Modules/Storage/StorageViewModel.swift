@@ -111,6 +111,7 @@ private struct DemoItemStorage: SingleRawValueKeyValueObjectStorage {
 @MainActor
 final class StorageViewModelImpl: StorageViewModelProtocol {
     let title = "Storage"
+    /// Observed on purpose: a four-key snapshot the hook renders into four labels, not a list behind a revision.
     private(set) var stored: [StorageType: StorageItem] = [:]
     private(set) var directSecret: String?
     private(set) var event: ViewEvent<StorageEvent>?

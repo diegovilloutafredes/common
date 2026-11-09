@@ -97,26 +97,28 @@ final class ImageDemoCell: BaseViewModelableCell<ImageDemoCellViewModel> {
         loadedURL = nil
     }
 
+    /// A nil model renders as an empty row: no text, no badge and no image, so a recycled cell doesn't keep the
+    /// previous item.
     override func updateContent() {
-        guard let viewModel else {
-            thumbView.cancelImageLoad()
-            thumbView.image = nil
-            loadedURL = nil
-            return
-        }
-        titleLabel.text(viewModel.title)
-        subtitleLabel.text(viewModel.subtitle)
+        titleLabel.text(viewModel?.title)
+        subtitleLabel.text(viewModel?.subtitle)
 
-        if let badge = viewModel.badge {
+        if let badge = viewModel?.badge {
             badgeLabel.text("  \(badge)  ")
-            badgeLabel.backgroundColor(viewModel.badgeColor)
+            badgeLabel.backgroundColor(viewModel?.badgeColor)
             badgeLabel.isHidden = false
         } else {
             badgeLabel.isHidden = true
         }
 
-        guard loadedURL != viewModel.imageURL else { return }
-        loadedURL = viewModel.imageURL
-        thumbView.loadImage(from: viewModel.imageURL, options: viewModel.options)
+        guard let imageURL = viewModel?.imageURL else {
+            thumbView.cancelImageLoad()
+            thumbView.image = nil
+            loadedURL = nil
+            return
+        }
+        guard loadedURL != imageURL else { return }
+        loadedURL = imageURL
+        thumbView.loadImage(from: imageURL, options: viewModel?.options ?? .default)
     }
 }

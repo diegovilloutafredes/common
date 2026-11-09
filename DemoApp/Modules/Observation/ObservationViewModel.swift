@@ -69,9 +69,6 @@ extension ObservationViewModel: ObservationViewModelProtocol {
     }
 }
 
-// MARK: - ViewLifecycleable
-extension ObservationViewModel: ViewLifecycleable {}
-
 // MARK: - CollectionViewable
 extension ObservationViewModel: CollectionViewable {
     func getNumberOfItems(in section: Int) -> Int { messages.count }

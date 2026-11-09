@@ -15,7 +15,7 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
         keyboardType: .default
     )
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .name, value: field.text ?? "")
+        self?.viewModel.validate(field: .name, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
         self?.emailField.becomeFirstResponder()
@@ -27,7 +27,7 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
         keyboardType: .emailAddress
     )
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .email, value: field.text ?? "")
+        self?.viewModel.validate(field: .email, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
         self?.passwordField.becomeFirstResponder()
@@ -41,7 +41,7 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
     .isSecureTextEntry(true)
     .addToggleVisibilityButton()
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .password, value: field.text ?? "")
+        self?.viewModel.validate(field: .password, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
         self?.confirmPasswordField.becomeFirstResponder()
@@ -55,7 +55,7 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
     .isSecureTextEntry(true)
     .addToggleVisibilityButton()
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .confirmPassword, value: field.text ?? "")
+        self?.viewModel.validate(field: .confirmPassword, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
         self?.view.endEditing(true)
@@ -65,10 +65,14 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
     private lazy var emailErrorLabel = makeErrorLabel()
     private lazy var passwordErrorLabel = makeErrorLabel()
     private lazy var confirmPasswordErrorLabel = makeErrorLabel()
+    private lazy var dniErrorLabel = makeErrorLabel()
 
     private lazy var dniField = DNITextField()
         .with { $0.accessibilityIdentifier = "dniField" }
         .borderWidth(1)
+        .onEditingChanged { [weak self] field in
+            self?.viewModel.validate(field: .dni, value: field.text)
+        }
 
     private lazy var submitButton = UIButton(
         configuration: .filled()
@@ -101,8 +105,9 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
                     VStack(spacing: 4) { confirmPasswordField; confirmPasswordErrorLabel }
                     VStack(spacing: 4) {
                         dniField
+                        dniErrorLabel
                         UILabel()
-                            .text("DNITextField — Chilean RUT entry with built-in formatting (display only)")
+                            .text("DNITextField: Chilean RUT entry with built-in formatting, validated by the .rut rule")
                             .font(.systemFont(ofSize: 11))
                             .textColor(.tertiaryLabel)
                             .numberOfLines(0)
@@ -126,7 +131,7 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
                             .textColor(.label)
                     }
                     UILabel()
-                        .text("• TextField chaining (.borderColor, .placeholder, .onEditingChanged)\n• Field validation via Common's FieldsValidator\n• Cross-field rule (Confirm Password .matches Password)\n• Keyboard-aware layout (pinBottom to keyboardLayoutGuide)\n• Secure text entry with visibility toggle\n• Return key navigation between fields")
+                        .text("• TextField chaining (.borderColor, .placeholder, .onEditingChanged)\n• Field validation via Common's FieldsValidator\n• Cross-field rule (Confirm Password .matches Password)\n• RUT rule on the DNI field (.rut)\n• Keyboard-aware layout (pinBottom to keyboardLayoutGuide)\n• Secure text entry with visibility toggle\n• Return key navigation between fields")
                         .font(.systemFont(ofSize: 13))
                         .textColor(.secondaryLabel)
                         .numberOfLines(0)
@@ -160,9 +165,9 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
     private var eventCursor = ViewEventCursor()
 
     /// Renders the validator's observable state: submit gating plus one error label and
-    /// border per field, and the DNI field's border. Re-runs after every `validate(field:value:)`
-    /// and `submit`, and on a dark-mode switch. It renders every state, before the first
-    /// keystroke (`nil`) included, so the borders take the new style whenever it re-runs.
+    /// border per field. Re-runs after every `validate(field:value:)` and `submit`, and on a
+    /// dark-mode switch. It renders every state, before the first keystroke (`nil`) included,
+    /// so the borders take the new style whenever it re-runs.
     override func updateContent() {
         super.updateContent()
         if let event = eventCursor.take(viewModel.event) {
@@ -172,21 +177,16 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
         }
         let state = viewModel.validation
         submitButton.isEnabled(state?.isValid ?? false)
-        for field in [FormsViewModel.Field.name, .email, .password, .confirmPassword] {
+        for field in [FormsViewModel.Field.name, .email, .password, .confirmPassword, .dni] {
             let message = state?.fields[field]?.message
             errorLabel(for: field).text(message).isHidden(message.isNil)
             textField(for: field).borderColor(message.isNil ? .systemGray3 : .systemRed)
         }
-        dniField.borderColor(.separator)
     }
 
     private func onSubmit() {
         view.endEditing(true)
-        viewModel.submit(
-            name: nameField.text ?? "",
-            email: emailField.text ?? "",
-            password: passwordField.text ?? ""
-        )
+        viewModel.submit()
     }
 }
 
@@ -206,14 +206,14 @@ extension FormsViewController {
             .keyboardType(keyboardType)
             .setAsRoundedView(radius: 8)
             .setConstraints { $0.set(height: 50) }
-            .with { $0.leftView = UIView(frame: .init(x: 0, y: 0, width: 12, height: 0)); $0.leftViewMode = .always }
+            .leftView(UIView(frame: .init(x: .zero, y: .zero, width: 12, height: .zero)))
     }
 
     private func makeErrorLabel() -> UILabel {
         UILabel()
             .font(.systemFont(ofSize: 12))
             .textColor(.systemRed)
-            .numberOfLines(1)
+            .numberOfLines()
             .isHidden(true)
     }
 }
@@ -226,6 +226,7 @@ private extension FormsViewController {
         case .email: emailErrorLabel
         case .password: passwordErrorLabel
         case .confirmPassword: confirmPasswordErrorLabel
+        case .dni: dniErrorLabel
         }
     }
 
@@ -235,6 +236,7 @@ private extension FormsViewController {
         case .email: emailField
         case .password: passwordField
         case .confirmPassword: confirmPasswordField
+        case .dni: dniField
         }
     }
 }

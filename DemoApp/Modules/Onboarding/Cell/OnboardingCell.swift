@@ -57,10 +57,10 @@ final class OnboardingCell: BaseViewModelableCell<OnboardingCellViewModel> {
         backgroundColor(.clear)
     }
 
+    /// A nil model renders as an empty card, so a recycled cell doesn't keep showing the previous step.
     override func updateContent() {
-        guard let viewModel else { return }
-        imageView.image(viewModel.image)
-        titleLabel.text(viewModel.title)
-        subtitleLabel.text(viewModel.subtitle)
+        imageView.image(viewModel?.image)
+        titleLabel.text(viewModel?.title)
+        subtitleLabel.text(viewModel?.subtitle)
     }
 }

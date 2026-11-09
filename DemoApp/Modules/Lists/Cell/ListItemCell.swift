@@ -70,10 +70,11 @@ final class ListItemCell: BaseViewModelableCell<ListItemCellViewModel> {
         backgroundColor(.clear)
     }
 
+    /// A nil model renders as an empty row (no number, no badge color), so a recycled cell doesn't keep the
+    /// previous item.
     override func updateContent() {
-        guard let viewModel else { return }
-        badge.text("\(viewModel.number)").backgroundColor(viewModel.accentColor)
-        titleLabel.text(viewModel.title)
-        subtitleLabel.text(viewModel.subtitle)
+        badge.text(viewModel.map { "\($0.number)" }).backgroundColor(viewModel?.accentColor)
+        titleLabel.text(viewModel?.title)
+        subtitleLabel.text(viewModel?.subtitle)
     }
 }

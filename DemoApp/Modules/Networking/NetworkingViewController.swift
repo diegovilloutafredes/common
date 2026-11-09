@@ -54,10 +54,10 @@ final class PostCell: BaseViewModelableCell<PostCellViewModel> {
         backgroundColor(.clear)
     }
 
+    /// A nil model renders as empty text, so a recycled cell doesn't keep showing the previous post.
     override func updateContent() {
-        guard let viewModel else { return }
-        titleLabel.text(viewModel.title)
-        bodyLabel.text(viewModel.body)
+        titleLabel.text(viewModel?.title)
+        bodyLabel.text(viewModel?.body)
     }
 }
 

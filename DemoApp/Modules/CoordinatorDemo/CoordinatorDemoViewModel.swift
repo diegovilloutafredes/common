@@ -23,6 +23,8 @@ protocol CoordinatorDemoViewModelProtocol: ViewModel {
     var children: Int { get }
     var navStack: Int { get }
     var eventCount: Int { get }
+    /// Moves whenever `events` changes. The log itself isn't observed: the controller compares this first.
+    var revision: Int { get }
     /// Newest first.
     var events: [CoordinatorEvent] { get }
     func launchChild()
@@ -45,7 +47,8 @@ final class CoordinatorDemoViewModel: CoordinatorDemoViewModelProtocol {
     private(set) var children: Int = .zero
     private(set) var navStack: Int = .zero
     private(set) var eventCount: Int = .zero
-    private(set) var events: [CoordinatorEvent] = []
+    private(set) var revision: Int = .zero
+    @ObservationIgnored private(set) var events: [CoordinatorEvent] = [] { didSet { revision += 1 } }
 
     @ObservationIgnored private let onRequested: Handler<Requested>
 
