@@ -1827,8 +1827,9 @@ GradientView().colors(startColor: .systemBlue, endColor: .systemTeal).horizontal
 GradientView().colors(startColor: .black, endColor: .clear).endLocation(0.6)
     .with { $0.diagonalMode = true }   // diagonal: top-left → bottom-right; + horizontalMode: top-right → bottom-left. startLocation is settable too.
 
-// PillUILabel — pill-shaped label; padding honored in measurement AND drawing
-PillUILabel().text("NEW").font(.systemFont(ofSize: 12, weight: .bold))
+// A pill: PaddingLabel pads the text in measurement and drawing, and setAsRoundedView() with no radius
+// keeps the corners at half the height (it replaces the deprecated PillUILabel)
+PaddingLabel(padding: .init(all: 8)).text("NEW").textColor(.white).backgroundColor(.black).setAsRoundedView()
 
 // PreviewView — AVCaptureVideoPreviewLayer-backed camera preview (see CameraManager, §18)
 PreviewView().videoGravity(.resizeAspectFill)
@@ -1858,6 +1859,17 @@ PaddingLabel(padding: .init(all: 4))
     .font(.appFont(style: .bold, size: 10))
     .backgroundColor(.systemPink.withAlphaComponent(0.2))
     .setAsRoundedView(radius: 4)
+```
+
+For a pill, call `setAsRoundedView()` with no radius: the corners follow half the height on every layout pass, so the capsule holds as the text wraps or the label resizes. Give the label `numberOfLines()` for text that may wrap; a `PaddingLabel`, like any `UILabel`, shows one line by default. This replaces the deprecated `PillUILabel`, which was this composition with 8 points of padding, white 16-point text on black, centered and on unlimited lines.
+
+```swift
+PaddingLabel(padding: .init(horizontal: 10, vertical: 4))
+    .text(status)
+    .textColor(.white)
+    .backgroundColor(.systemGreen)
+    .numberOfLines()
+    .setAsRoundedView()
 ```
 
 `padding` defaults to `.zero`, in which case it behaves like a plain `UILabel`. The padding is physical: `left` and `right` are not mirrored in right-to-left layouts. Its first baseline includes the top padding, so a `firstBaselineAnchor` constraint lines up the text itself, with the label's frame `padding.top` higher than a plain label's.
@@ -3160,6 +3172,12 @@ func alertView(
 ## Appendix D: Deprecations
 
 A deprecated declaration still compiles and behaves as before. Each use gets a compiler warning that names the replacement, and the next major release removes the declaration.
+
+### Deprecated in 1.12.0
+
+| Deprecated | Use instead |
+|------------|-------------|
+| `PillUILabel` | `PaddingLabel(padding:)` with `setAsRoundedView()`, which pads the text the same way, takes any padding and keeps the corners at half the height (§8). `PillUILabel` was that composition with 8 points of padding and a default look |
 
 ### Deprecated in 1.9.0
 

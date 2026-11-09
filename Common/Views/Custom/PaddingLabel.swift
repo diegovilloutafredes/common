@@ -8,13 +8,21 @@ import UIKit
 /// A `UILabel` that insets its text by a configurable ``UIEdgeInsets``.
 ///
 /// `UILabel` has no built-in content insets; `PaddingLabel` adds them, which is
-/// what you want for chips, tags, and badges. Combine it with rounding for a pill:
+/// what you want for chips, tags, and badges. Round it with a fixed radius for a tag,
+/// or call `setAsRoundedView()` with no radius for a pill, whose corners stay at half
+/// its height:
 ///
 /// ```swift
 /// PaddingLabel(padding: .init(all: 4))
 ///     .text("NEW")
 ///     .backgroundColor(.systemPink)
 ///     .setAsRoundedView(radius: 4)
+///
+/// PaddingLabel(padding: .init(all: 8))
+///     .text("Featured")
+///     .textColor(.white)
+///     .backgroundColor(.systemIndigo)
+///     .setAsRoundedView()
 /// ```
 ///
 /// The padding is reflected in ``intrinsicContentSize`` and, unlike a plain

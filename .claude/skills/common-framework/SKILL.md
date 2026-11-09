@@ -424,7 +424,7 @@ final class FooCell: BaseViewModelableCell<FooCellViewModelProtocol> {
 - Buttons: `UIButton(configuration: .filled()/.borderless()/.plain())` over `ActionButton`
 - Cards: `VStack + .round() + .shadow()` over `CardView`
 - Padded labels: `PaddingLabel(padding:)` — never wrap a `UILabel` in a container just for insets
-- Pills/badges: `PillUILabel` — pill background; padding honored in measurement and drawing (survives width compression and wrapping)
+- Pills/badges: `PaddingLabel(padding:)` with `setAsRoundedView()` and no radius, so the corners stay at half the height; add `numberOfLines()` for text that may wrap. `PillUILabel` is deprecated
 - Gradients: `GradientView` — configure colors/locations/direction; never hand-roll CAGradientLayer
 - Animated GIFs: `GIFImageView` (auto-pauses off-window; loops until `stopAnimating()` — loop-count metadata is ignored; `isPlayingGIF` is false while paused) — never add a GIF dependency
 - Sign in with Apple: `AppleSignInButton().onTap { }` (`.adaptive` black/white by default; `init(type:style:)`) + `AppleLoginManager` kept in a property, `performLogin(from:)` once the VC is in a window (guide §18)

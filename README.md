@@ -378,7 +378,7 @@ await ImageLoader.shared.cancelPreloads()
 
 ### Padded labels, pills, gradients & animated GIFs
 
-`PaddingLabel` is a `UILabel` with configurable content insets (chips, tags, badges) — the padding is reflected in its intrinsic size and wrapped multi-line text stays within the insets. `PillUILabel` is the ready-made pill variant. `GradientView` is a `CAGradientLayer`-backed view whose colors re-resolve on dark/light flips. `GIFImageView` plays animated GIFs via ImageIO, decoding one frame at a time on a `CADisplayLink` (flat memory) and pausing off-screen; playback loops until `stopAnimating()` or an `image` assignment (loop-count metadata is not honored).
+`PaddingLabel` is a `UILabel` with configurable content insets (chips, tags, badges): the padding is reflected in its intrinsic size and wrapped multi-line text stays within the insets. With `setAsRoundedView()` and no radius it's a pill whose corners stay at half its height (`PillUILabel`, the earlier ready-made pill, is deprecated). `GradientView` is a `CAGradientLayer`-backed view whose colors re-resolve on dark/light flips. `GIFImageView` plays animated GIFs via ImageIO, decoding one frame at a time on a `CADisplayLink` (flat memory) and pausing off-screen; playback loops until `stopAnimating()` or an `image` assignment (loop-count metadata is not honored).
 
 ```swift
 // A padded, rounded badge
@@ -388,7 +388,7 @@ PaddingLabel(padding: .init(all: 4))
     .setAsRoundedView(radius: 4)
 
 // A pill badge and a gradient
-PillUILabel().text("NEW").font(.systemFont(ofSize: 12, weight: .bold))
+PaddingLabel(padding: .init(all: 8)).text("NEW").textColor(.white).backgroundColor(.black).setAsRoundedView()
 GradientView().colors(startColor: .systemBlue, endColor: .systemTeal).horizontalMode()
 
 // An animated GIF
