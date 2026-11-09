@@ -41,9 +41,9 @@ final class CoordinatorDemoCoordinator: BaseCoordinator {
             navigationController: navigationController,
             depth: 1,
             maxDepth: maxDepth,
-            onEvent: { [weak self] event in self?.emit(event) },
-            onAbortAll: { [weak self] in self?.abortAll() },
-            onPerformed: { [weak self] _ in self?.pop() }
+            onEvent: { [weak self] event in guard let self else { return }; emit(event) },
+            onAbortAll: { [weak self] in guard let self else { return }; abortAll() },
+            onPerformed: { [weak self] _ in guard let self else { return }; pop() }
         )
         addChildAndStart(child)
     }

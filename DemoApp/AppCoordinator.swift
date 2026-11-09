@@ -36,15 +36,17 @@ final class AppCoordinator: BaseCoordinator {
     /// The flow pops its screen itself only when the user skips it; a finished flow is this coordinator's to unwind.
     private var onboardingCoordinator: OnboardingCoordinator {
         OnboardingCoordinator(navigationController: navigationController) { [weak self] _ in
-            self?.pop()
+            guard let self else { return }
+            pop()
             Snackbar.show(.init(message: "Onboarding finished"))
         }
     }
 
     private var componentsViewController: UIViewController {
         ComponentsViewController { [weak self] request in
+            guard let self else { return }
             switch request {
-            case .goBack: self?.pop()
+            case .goBack: pop()
             }
         }
     }

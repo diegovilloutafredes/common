@@ -49,8 +49,9 @@ final class UtilitiesViewController: BaseViewController {
         .onEditingChanged { [weak self] field in
             let text = field.text ?? ""
             Debouncer.debounce(id: "search", seconds: 0.5) { [weak self] in
+                guard let self else { return }
                 let output = text.isEmpty ? "Type to see debounced output…" : "Debounced: \"\(text)\""
-                self?.debouncedOutputLabel.text(output)
+                debouncedOutputLabel.text(output)
             }
         }
 
@@ -66,7 +67,8 @@ final class UtilitiesViewController: BaseViewController {
         .locale(Locale(identifier: "es_CL"))
         .maximumDate(.now)
         .onValueChanged { [weak self] date in
-            self?.selectedDateLabel.text(date.toString(with: "dd MMM yyyy"))
+            guard let self else { return }
+            selectedDateLabel.text(date.toString(with: "dd MMM yyyy"))
         }
 
     // MARK: - CircularActivityIndicatorView demo
@@ -82,7 +84,7 @@ final class UtilitiesViewController: BaseViewController {
             .baseBackgroundColor(.systemBlue)
             .cornerStyle(.capsule)
     )
-    .onTap { [weak self] in self?.toggleSpinner() }
+    .onTap { [weak self] in guard let self else { return }; toggleSpinner() }
     .setConstraints { $0.set(height: 44) }
 
     // MARK: - Animation demos
@@ -119,7 +121,7 @@ final class UtilitiesViewController: BaseViewController {
             .baseBackgroundColor(.systemTeal)
             .cornerStyle(.capsule)
     )
-    .onTap { [weak self] in self?.emitLogFrame() }
+    .onTap { [weak self] in guard let self else { return }; emitLogFrame() }
     .setConstraints { $0.set(height: 44) }
 
     // MARK: - Shake & vibrate demo
@@ -138,7 +140,7 @@ final class UtilitiesViewController: BaseViewController {
             .baseBackgroundColor(.systemRed)
             .cornerStyle(.capsule)
     )
-    .onTap { [weak self] in self?.shakeTarget.shake() }
+    .onTap { [weak self] in guard let self else { return }; shakeTarget.shake() }
     .setConstraints { $0.set(height: 44) }
 
     private lazy var vibrateButton: UIButton = UIButton(
@@ -147,7 +149,7 @@ final class UtilitiesViewController: BaseViewController {
             .baseBackgroundColor(.systemGray)
             .cornerStyle(.capsule)
     )
-    .onTap { [weak self] in self?.vibrate() }
+    .onTap { [weak self] in guard let self else { return }; vibrate() }
     .setConstraints { $0.set(height: 44) }
 
     private lazy var expandCollapseButton: UIButton = UIButton(
@@ -156,7 +158,7 @@ final class UtilitiesViewController: BaseViewController {
             .baseBackgroundColor(.systemIndigo)
             .cornerStyle(.capsule)
     )
-    .onTap { [weak self] in self?.toggleBarWidth() }
+    .onTap { [weak self] in guard let self else { return }; toggleBarWidth() }
     .setConstraints { $0.set(height: 44) }
 
     /// Constant written in `updateContent()` from `state.isBarExpanded`; the one constraint activated by hand, since
@@ -222,7 +224,7 @@ final class UtilitiesViewController: BaseViewController {
                                 .title("Fade")
                                 .baseBackgroundColor(.systemBlue)
                                 .cornerStyle(.capsule))
-                            .onTap { [weak self] in self?.toggleAlpha() }
+                            .onTap { [weak self] in guard let self else { return }; toggleAlpha() }
                             .setConstraints { $0.set(height: 36); $0.set(width: 70) }
                         }
                         HStack(alignment: .center, spacing: 12) {
@@ -237,7 +239,7 @@ final class UtilitiesViewController: BaseViewController {
                                 .title("Bounce")
                                 .baseBackgroundColor(.systemGreen)
                                 .cornerStyle(.capsule))
-                            .onTap { [weak self] in self?.triggerBounce() }
+                            .onTap { [weak self] in guard let self else { return }; triggerBounce() }
                             .setConstraints { $0.set(height: 36); $0.set(width: 90) }
                         }
                         HStack(alignment: .center, spacing: 12) {
@@ -250,7 +252,7 @@ final class UtilitiesViewController: BaseViewController {
                                 .title("Shift")
                                 .baseBackgroundColor(.systemOrange)
                                 .cornerStyle(.capsule))
-                            .onTap { [weak self] in self?.toggleColor() }
+                            .onTap { [weak self] in guard let self else { return }; toggleColor() }
                             .setConstraints { $0.set(height: 36); $0.set(width: 70) }
                         }
                         VStack(spacing: 8) {
@@ -368,7 +370,7 @@ final class UtilitiesViewController: BaseViewController {
         group.isRemovedOnCompletion = true
 
         CATransaction.begin()
-        CATransaction.setCompletionBlock { [weak self] in self?.isBouncing = false }
+        CATransaction.setCompletionBlock { [weak self] in guard let self else { return }; isBouncing = false }
         scaleAnimView.layer.add(group, forKey: "bounce")
         CATransaction.commit()
     }

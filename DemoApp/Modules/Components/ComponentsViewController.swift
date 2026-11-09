@@ -64,7 +64,7 @@ final class ComponentsViewController: BaseViewController {
             .baseBackgroundColor(.systemGreen)
             .cornerStyle(.capsule)
     )
-    .onTap { [weak self] in self?.runProgressAnimation() }
+    .onTap { [weak self] in guard let self else { return }; runProgressAnimation() }
     .setConstraints { $0.set(height: 44) }
 
     // MARK: - Layout
@@ -124,7 +124,7 @@ final class ComponentsViewController: BaseViewController {
         view.backgroundColor(.systemBackground)
         // BackButtonAddable demo: replace the system back button with Common's. The tap fires the
         // screen's own request; the coordinator answers it by popping.
-        addBackButton { [weak self] in self?.onRequested(.goBack) }
+        addBackButton { [weak self] in guard let self else { return }; onRequested(.goBack) }
     }
 }
 
@@ -150,7 +150,8 @@ private extension ComponentsViewController {
             backgroundColor: UIColor.systemGray5.cgColor,
             duration: 1.5
         ) { [weak self] in
-            self?.progressStatusLabel.text("Completed ✓").textColor(.systemGreen)
+            guard let self else { return }
+            progressStatusLabel.text("Completed ✓").textColor(.systemGreen)
         }
     }
 }

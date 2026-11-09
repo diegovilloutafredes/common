@@ -27,7 +27,7 @@ final class OnboardingViewController: BaseCollectionViewableViewController<Onboa
         .setConstraints { $0.set(height: 32) }
 
     private lazy var actionButton = UIButton()
-        .onTap { [weak self] in self?.viewModel.advance() }
+        .onTap { [weak self] in guard let self else { return }; viewModel.advance() }
         .setRatio(327/60)
 
     /// Guards the animated bar-item swap so it only runs when the observed state flips.
@@ -96,7 +96,7 @@ extension OnboardingViewController {
             navigationItem.setRightBarButton(
                 .init(
                     title: "Skip",
-                    primaryAction: .init { [weak self] _ in self?.viewModel.skip() }
+                    primaryAction: .init { [weak self] _ in guard let self else { return }; viewModel.skip() }
                 ),
                 animated: true
             )

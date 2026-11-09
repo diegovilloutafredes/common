@@ -22,7 +22,7 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
     /// intents. Lazy, so opening the screen touches no capture stack and asks for no permission.
     private lazy var camera = CameraManager(
         onSampleBufferHandler: { [weak self] _ in
-            Task { @MainActor [weak self] in self?.viewModel.frameDidArrive() }
+            Task { @MainActor [weak self] in guard let self else { return }; viewModel.frameDidArrive() }
         }
     )
 
@@ -46,13 +46,14 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
             .image(.init(systemName: "camera"))
             .imagePadding(8)
     )
-    .onTap { [weak self] in self?.toggleCamera() }
+    .onTap { [weak self] in guard let self else { return }; toggleCamera() }
     .setConstraints { $0.set(height: 50) }
 
     private lazy var zoomSegment = UISegmentedControl(items: ["1x", "2x"])
         .selectSegment(at: 0)
         .onValueChanged { [weak self] index in
-            self?.camera.set(zoomFactor: index == 0 ? 1 : 2)
+            guard let self else { return }
+            camera.set(zoomFactor: index == 0 ? 1 : 2)
         }
 
     private lazy var torchButton = UIButton(
@@ -61,7 +62,7 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
             .image(.init(systemName: "flashlight.on.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.camera.toggleTorch() }
+    .onTap { [weak self] in guard let self else { return }; camera.toggleTorch() }
 
     @UIViewBuilder
     override var mainView: UIView {
@@ -95,7 +96,7 @@ final class CameraViewController: BaseViewModelableViewController<CameraViewMode
         view.backgroundColor(.systemBackground)
         // Leaving the screen stops the session whatever its state, so one that is still starting stops too. Start
         // stays user-initiated, so opening the screen never asks for camera access.
-        onViewWillDisappear { [weak self] _ in self?.stopCamera() }
+        onViewWillDisappear { [weak self] _ in guard let self else { return }; stopCamera() }
     }
 
     override func updateContent() {
@@ -119,7 +120,7 @@ private extension CameraViewController {
 
     func startCamera() {
         viewModel.sessionWillStart()
-        camera.begin(previewView) { [weak self] status in self?.viewModel.sessionDidStart(status: status) }
+        camera.begin(previewView) { [weak self] status in guard let self else { return }; viewModel.sessionDidStart(status: status) }
     }
 
     func stopCamera() {

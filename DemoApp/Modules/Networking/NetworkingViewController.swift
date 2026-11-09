@@ -75,7 +75,8 @@ final class NetworkingViewController: BaseCollectionViewableViewController<Netwo
     private lazy var modeSegment = UISegmentedControl(items: ["Callback", "Async"])
         .selectSegment(at: 0)
         .onValueChanged { [weak self] index in
-            self?.viewModel.setMode(index == 0 ? .callback : .async)
+            guard let self else { return }
+            viewModel.setMode(index == 0 ? .callback : .async)
         }
 
     private lazy var fetchButton = UIButton(

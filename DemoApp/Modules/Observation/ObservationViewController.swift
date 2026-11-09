@@ -27,13 +27,13 @@ final class ObservationViewController: BaseCollectionViewableViewController<Obse
         .textAlignment(.center)
         .numberOfLines(0)
 
-    private lazy var incrementButton = actionButton("Increment", color: .systemBlue) { [weak self] in self?.viewModel.increment() }
-    private lazy var resetButton = actionButton("Reset", color: .systemGray) { [weak self] in self?.viewModel.reset() }
-    private lazy var markAllReadButton = actionButton("Mark all read", color: .systemGreen) { [weak self] in self?.viewModel.markAllRead() }
-    private lazy var addMessageButton = actionButton("Add message", color: .systemTeal) { [weak self] in self?.viewModel.addMessage() }
-    private lazy var removeMessageButton = actionButton("Remove last", color: .systemOrange) { [weak self] in self?.viewModel.removeLastMessage() }
-    private lazy var toggleBarButton = actionButton("Toggle width", color: .systemPink) { [weak self] in self?.toggleBar() }
-    private lazy var saveDraftButton = actionButton("Save draft", color: .systemIndigo) { [weak self] in self?.viewModel.saveDraft() }
+    private lazy var incrementButton = actionButton("Increment", color: .systemBlue) { [weak self] in guard let self else { return }; viewModel.increment() }
+    private lazy var resetButton = actionButton("Reset", color: .systemGray) { [weak self] in guard let self else { return }; viewModel.reset() }
+    private lazy var markAllReadButton = actionButton("Mark all read", color: .systemGreen) { [weak self] in guard let self else { return }; viewModel.markAllRead() }
+    private lazy var addMessageButton = actionButton("Add message", color: .systemTeal) { [weak self] in guard let self else { return }; viewModel.addMessage() }
+    private lazy var removeMessageButton = actionButton("Remove last", color: .systemOrange) { [weak self] in guard let self else { return }; viewModel.removeLastMessage() }
+    private lazy var toggleBarButton = actionButton("Toggle width", color: .systemPink) { [weak self] in guard let self else { return }; toggleBar() }
+    private lazy var saveDraftButton = actionButton("Save draft", color: .systemIndigo) { [weak self] in guard let self else { return }; viewModel.saveDraft() }
 
     private lazy var bar = UIView()
         .backgroundColor(.systemPink)
@@ -49,7 +49,7 @@ final class ObservationViewController: BaseCollectionViewableViewController<Obse
         .textColor(.secondaryLabel)
         .textAlignment(.center)
 
-    private lazy var badge = UnreadBadgeView { [weak self] in self?.viewModel.messages ?? [] }
+    private lazy var badge = UnreadBadgeView { [weak self] in guard let self else { return [] }; return viewModel.messages }
 
     private lazy var savesLabel = UILabel("Saves: 0")
         .font(.monospacedSystemFont(ofSize: 20, weight: .bold))
@@ -179,7 +179,7 @@ final class ObservationViewController: BaseCollectionViewableViewController<Obse
     /// Animates the update pass the toggle causes: the hook writes the new constant, and the layout that applies it runs
     /// inside the animation, on every OS.
     private func toggleBar() {
-        animateContentChange { [weak self] in self?.viewModel.toggleBar() }
+        animateContentChange { [weak self] in guard let self else { return }; viewModel.toggleBar() }
     }
 
     private func actionButton(_ title: String, color: UIColor, onTap: @escaping Action) -> UIButton {

@@ -19,7 +19,8 @@ final class ExtensionsViewController: BaseViewController {
 
     private lazy var toggle: UISwitch = UISwitch()
         .onValueChanged { [weak self] sw in
-            self?.switchStateLabel.text(sw.isOn ? "ON" : "OFF")
+            guard let self else { return }
+            switchStateLabel.text(sw.isOn ? "ON" : "OFF")
         }
 
     // MARK: - UISlider demo
@@ -34,7 +35,8 @@ final class ExtensionsViewController: BaseViewController {
         .value(50, animated: false)
         .minimumTrackTintColor(.systemBlue)
         .onValueChanged { [weak self] val in
-            self?.sliderValueLabel.text("Value: \(Int(val))")
+            guard let self else { return }
+            sliderValueLabel.text("Value: \(Int(val))")
         }
 
     // MARK: - Notification demo
@@ -48,7 +50,7 @@ final class ExtensionsViewController: BaseViewController {
         .randomBackgroundColor()
         .round(radius: 12)
         .setConstraints { $0.set(height: 60) }
-        .onTap { [weak self] _, _ in self?.randomColorView.randomBackgroundColor() }
+        .onTap { [weak self] _, _ in guard let self else { return }; randomColorView.randomBackgroundColor() }
 
     // MARK: - UIColor.inverted demo
     private lazy var invertedOriginalBox: UIView = UIView()
@@ -137,7 +139,7 @@ final class ExtensionsViewController: BaseViewController {
                         swatchBoxed(invertedOriginalBox, label: "original")
                         swatchBoxed(invertedInvertedBox, label: ".inverted")
                     }
-                    .onTap { [weak self] _, _ in self?.randomizeInvertedColor() }
+                    .onTap { [weak self] _, _ in guard let self else { return }; randomizeInvertedColor() }
                 }
                 demoSection(
                     title: "NSObject.observe(_:action:) + .post(_:)",
@@ -152,7 +154,8 @@ final class ExtensionsViewController: BaseViewController {
                                 .cornerStyle(.capsule)
                         )
                         .onTap { [weak self] in
-                            self?.post(ExtensionsViewController.demoNotification)
+                            guard let self else { return }
+                            post(ExtensionsViewController.demoNotification)
                         }
                         .setConstraints { $0.set(height: 44) }
                     }
@@ -388,7 +391,8 @@ final class ExtensionsViewController: BaseViewController {
         set(title: "Extensions")
         view.backgroundColor(.systemBackground)
         notificationLabel.observe(ExtensionsViewController.demoNotification) { [weak self] in
-            self?.notificationLabel.text("Received at \(Date().toString(with: "HH:mm:ss"))")
+            guard let self else { return }
+            notificationLabel.text("Received at \(Date().toString(with: "HH:mm:ss"))")
         }
     }
 

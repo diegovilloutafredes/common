@@ -27,7 +27,7 @@ final class ListsViewController: BaseCollectionViewableViewController<ListsViewM
         set(title: viewModel.title)
         view.backgroundColor(.systemGroupedBackground)
         list.refreshControl = UIRefreshControl()
-            .onValueChanged { [weak self] in self?.viewModel.refresh() }
+            .onValueChanged { [weak self] in guard let self else { return }; viewModel.refresh() }
     }
 
     /// `super` reloads the list when the view model's revision moves (`RevisionTrackable`).

@@ -111,9 +111,9 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
                 .numberOfLines(0)
 
             HStack(distribution: .fillEqually, spacing: 8) {
-                makeButton(title: "Save", color: type.color) { [weak self] in self?.viewModel.save(type: type) }
-                makeButton(title: "Read", color: .systemOrange) { [weak self] in self?.viewModel.read(type: type) }
-                makeButton(title: "Delete", color: .systemRed) { [weak self] in self?.viewModel.delete(type: type) }
+                makeButton(title: "Save", color: type.color) { [weak self] in guard let self else { return }; viewModel.save(type: type) }
+                makeButton(title: "Read", color: .systemOrange) { [weak self] in guard let self else { return }; viewModel.read(type: type) }
+                makeButton(title: "Delete", color: .systemRed) { [weak self] in guard let self else { return }; viewModel.delete(type: type) }
             }
 
             statusLabels[type]!
@@ -145,9 +145,9 @@ final class StorageViewController: BaseViewModelableViewController<StorageViewMo
                 .numberOfLines(0)
 
             HStack(distribution: .fillEqually, spacing: 8) {
-                makeButton(title: "Save", color: .systemTeal) { [weak self] in self?.viewModel.saveDirectSecret() }
-                makeButton(title: "Read", color: .systemOrange) { [weak self] in self?.viewModel.readDirectSecret() }
-                makeButton(title: "Delete", color: .systemRed) { [weak self] in self?.viewModel.deleteDirectSecret() }
+                makeButton(title: "Save", color: .systemTeal) { [weak self] in guard let self else { return }; viewModel.saveDirectSecret() }
+                makeButton(title: "Read", color: .systemOrange) { [weak self] in guard let self else { return }; viewModel.readDirectSecret() }
+                makeButton(title: "Delete", color: .systemRed) { [weak self] in guard let self else { return }; viewModel.deleteDirectSecret() }
             }
 
             directStatusLabel

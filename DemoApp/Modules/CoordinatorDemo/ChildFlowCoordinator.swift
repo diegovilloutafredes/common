@@ -70,7 +70,7 @@ final class ChildFlowCoordinator: BaseCoordinator {
             maxDepth: maxDepth,
             onEvent: onEvent,
             onAbortAll: onAbortAll,
-            onPerformed: { [weak self] _ in self?.pop() }
+            onPerformed: { [weak self] _ in guard let self else { return }; pop() }
         )
         addChildAndStart(child)
     }

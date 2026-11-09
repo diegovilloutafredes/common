@@ -33,7 +33,7 @@ final class SheetFlowViewController: BaseViewController {
             .image(UIImage(systemName: "chevron.down.circle.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.onRequested(.dismiss) }
+    .onTap { [weak self] in guard let self else { return }; onRequested(.dismiss) }
     .setConstraints { $0.set(height: 48) }
 
     // Only the first sheet offers the swap; the replacement sheet cannot swap,
@@ -47,7 +47,7 @@ final class SheetFlowViewController: BaseViewController {
                 .image(UIImage(systemName: "rectangle.2.swap"))
                 .imagePadding(6)
         )
-        .onTap { [weak self] in self?.onRequested(.swap) }
+        .onTap { [weak self] in guard let self else { return }; onRequested(.swap) }
         .setConstraints { $0.set(height: 48) }
     }()
 

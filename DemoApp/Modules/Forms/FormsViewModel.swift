@@ -61,7 +61,7 @@ final class FormsViewModel {
             default:                           rule.defaultMessage
             }
         },
-        onChange: { [weak self] state in self?.validation = state }
+        onChange: { [weak self] state in guard let self else { return }; validation = state }
     )
 }
 

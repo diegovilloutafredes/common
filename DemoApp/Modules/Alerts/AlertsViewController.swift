@@ -38,25 +38,29 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
 
     // MARK: - Events from the view model
     private lazy var saveButton = makeButton(title: "Save (fails after 3 s)", color: .systemBlue) { [weak self] in
-        self?.viewModel.save()
+        guard let self else { return }
+        viewModel.save()
     }
 
     private lazy var detentsSheetButton = makeButton(title: "Sheet with Detents", color: .systemMint) { [weak self] in
-        self?.presentDetentsSheet()
+        guard let self else { return }
+        presentDetentsSheet()
     }
 
     private lazy var activityButton = makeButton(title: "Activity Indicator (2s)", color: .systemPurple) { [weak self] in
         guard let self else { return }
         startActivityIndicator()
         Task { @MainActor [weak self] in
+            guard let self else { return }
             try? await Task.sleep(for: .seconds(2))
-            self?.stopActivityIndicator()
+            stopActivityIndicator()
         }
     }
 
     // MARK: - System Dialogs
     private lazy var alertButton = makeButton(title: "Show System Alert", color: .systemOrange) { [weak self] in
-        self?.presentAlertView(
+        guard let self else { return }
+        presentAlertView(
             type: .customAlert(title: "Alert", message: "This is a system alert dialog."),
             acceptAction: nil,
             cancelAction: nil
@@ -64,7 +68,8 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
     }
 
     private lazy var alertWithActionsButton = makeButton(title: "Alert with Actions", color: .systemRed) { [weak self] in
-        self?.presentAlertView(
+        guard let self else { return }
+        presentAlertView(
             type: .customAlert(title: "Confirm", message: "Do you want to proceed with this action?"),
             acceptTitle: "Proceed",
             cancelTitle: "Not Now",
@@ -79,19 +84,23 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
 
     // MARK: - Custom Modal Alerts
     private lazy var basicCustomAlertButton = makeButton(title: "Basic Alert (icon + confirm)", color: .systemIndigo) { [weak self] in
-        self?.showCustomAlert(style: .basic)
+        guard let self else { return }
+        showCustomAlert(style: .basic)
     }
 
     private lazy var cancelCustomAlertButton = makeButton(title: "Alert with Cancel Button", color: .systemPink) { [weak self] in
-        self?.showCustomAlert(style: .withCancel)
+        guard let self else { return }
+        showCustomAlert(style: .withCancel)
     }
 
     private lazy var mandatoryCustomAlertButton = makeButton(title: "Mandatory (no background tap)", color: .brown) { [weak self] in
-        self?.showCustomAlert(style: .noDismissOnBackground)
+        guard let self else { return }
+        showCustomAlert(style: .noDismissOnBackground)
     }
 
     private lazy var customContentAlertButton = makeButton(title: "Custom Content View", color: .systemTeal) { [weak self] in
-        self?.showCustomAlert(style: .customContent)
+        guard let self else { return }
+        showCustomAlert(style: .customContent)
     }
 
     @UIViewBuilder
@@ -236,9 +245,9 @@ private extension AlertsViewController {
                 title: "Save Failed",
                 attributedMessage: NSAttributedString(string: message),
                 actionButtonTitle: "OK",
-                onActionButtonPressedHandler: { [weak self] in self?.dismiss(animated: true) }
+                onActionButtonPressedHandler: { [weak self] in guard let self else { return }; dismiss(animated: true) }
             )),
-            onBackgroundTap: { [weak self] in self?.dismiss(animated: true) }
+            onBackgroundTap: { [weak self] in guard let self else { return }; dismiss(animated: true) }
         )
     }
 
@@ -251,9 +260,9 @@ private extension AlertsViewController {
                     title: "Notification",
                     attributedMessage: NSAttributedString(string: "This uses AlertView with an icon and a single confirm button. Tap the background or press Got it to dismiss."),
                     actionButtonTitle: "Got it",
-                    onActionButtonPressedHandler: { [weak self] in self?.dismiss(animated: true) }
+                    onActionButtonPressedHandler: { [weak self] in guard let self else { return }; dismiss(animated: true) }
                 )),
-                onBackgroundTap: { [weak self] in self?.dismiss(animated: true) }
+                onBackgroundTap: { [weak self] in guard let self else { return }; dismiss(animated: true) }
             )
 
         case .withCancel:
@@ -265,12 +274,13 @@ private extension AlertsViewController {
                     actionButtonTitle: "Delete",
                     cancelButtonTitle: "Cancel",
                     onActionButtonPressedHandler: { [weak self] in
-                        self?.dismiss(animated: true)
+                        guard let self else { return }
+                        dismiss(animated: true)
                         Snackbar.show(.init(message: "Item deleted"))
                     },
-                    onCancelButtonPressedHandler: { [weak self] in self?.dismiss(animated: true) }
+                    onCancelButtonPressedHandler: { [weak self] in guard let self else { return }; dismiss(animated: true) }
                 )),
-                onBackgroundTap: { [weak self] in self?.dismiss(animated: true) }
+                onBackgroundTap: { [weak self] in guard let self else { return }; dismiss(animated: true) }
             )
 
         case .noDismissOnBackground:
@@ -279,14 +289,14 @@ private extension AlertsViewController {
                     title: "Mandatory Action",
                     attributedMessage: NSAttributedString(string: "Tapping outside this alert does nothing. You must press the button below to dismiss."),
                     actionButtonTitle: "I Understand",
-                    onActionButtonPressedHandler: { [weak self] in self?.dismiss(animated: true) },
+                    onActionButtonPressedHandler: { [weak self] in guard let self else { return }; dismiss(animated: true) },
                     shouldHandleBackgroundClick: false
                 )),
                 onBackgroundTap: nil
             )
 
         case .customContent:
-            presentCustomAlert(makeSuccessCard(), onBackgroundTap: { [weak self] in self?.dismiss(animated: true) })
+            presentCustomAlert(makeSuccessCard(), onBackgroundTap: { [weak self] in guard let self else { return }; dismiss(animated: true) })
         }
     }
 
@@ -322,7 +332,7 @@ private extension AlertsViewController {
                 .baseBackgroundColor(.systemGreen)
                 .cornerStyle(.capsule)
             )
-            .onTap { [weak self] in self?.dismiss(animated: true) }
+            .onTap { [weak self] in guard let self else { return }; dismiss(animated: true) }
             .setConstraints { $0.set(height: 46) }
         }
         .backgroundColor(.systemBackground)

@@ -55,7 +55,7 @@ final class ChildFlowViewController: BaseViewController {
             .image(UIImage(systemName: "checkmark.circle.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.onPerformed(.complete) }
+    .onTap { [weak self] in guard let self else { return }; onPerformed(.complete) }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var goDeeperButton = UIButton(
@@ -65,7 +65,7 @@ final class ChildFlowViewController: BaseViewController {
             .image(UIImage(systemName: "arrow.down.circle.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.onRequested(.goDeeper) }
+    .onTap { [weak self] in guard let self else { return }; onRequested(.goDeeper) }
     .setConstraints { $0.set(height: 48) }
     .isHidden(depth >= maxDepth)
 
@@ -77,7 +77,7 @@ final class ChildFlowViewController: BaseViewController {
             .image(UIImage(systemName: "xmark.octagon.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.onRequested(.abortAll) }
+    .onTap { [weak self] in guard let self else { return }; onRequested(.abortAll) }
     .setConstraints { $0.set(height: 48) }
 
     // MARK: - Main View

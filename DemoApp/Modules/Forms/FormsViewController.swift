@@ -15,10 +15,12 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
         keyboardType: .default
     )
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .name, value: field.text)
+        guard let self else { return }
+        viewModel.validate(field: .name, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
-        self?.emailField.becomeFirstResponder()
+        guard let self else { return }
+        emailField.becomeFirstResponder()
     }
 
     private lazy var emailField = makeTextField(
@@ -27,10 +29,12 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
         keyboardType: .emailAddress
     )
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .email, value: field.text)
+        guard let self else { return }
+        viewModel.validate(field: .email, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
-        self?.passwordField.becomeFirstResponder()
+        guard let self else { return }
+        passwordField.becomeFirstResponder()
     }
 
     private lazy var passwordField = makeTextField(
@@ -41,10 +45,12 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
     .isSecureTextEntry(true)
     .addToggleVisibilityButton()
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .password, value: field.text)
+        guard let self else { return }
+        viewModel.validate(field: .password, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
-        self?.confirmPasswordField.becomeFirstResponder()
+        guard let self else { return }
+        confirmPasswordField.becomeFirstResponder()
     }
 
     private lazy var confirmPasswordField = makeTextField(
@@ -55,10 +61,12 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
     .isSecureTextEntry(true)
     .addToggleVisibilityButton()
     .onEditingChanged { [weak self] field in
-        self?.viewModel.validate(field: .confirmPassword, value: field.text)
+        guard let self else { return }
+        viewModel.validate(field: .confirmPassword, value: field.text)
     }
     .onReturnKeyPressed { [weak self] _ in
-        self?.view.endEditing(true)
+        guard let self else { return }
+        view.endEditing(true)
     }
 
     private lazy var nameErrorLabel = makeErrorLabel()
@@ -71,7 +79,8 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
         .with { $0.accessibilityIdentifier = "dniField" }
         .borderWidth(1)
         .onEditingChanged { [weak self] field in
-            self?.viewModel.validate(field: .dni, value: field.text)
+            guard let self else { return }
+            viewModel.validate(field: .dni, value: field.text)
         }
 
     private lazy var submitButton = UIButton(
@@ -88,7 +97,7 @@ final class FormsViewController: BaseViewModelableViewController<FormsViewModelP
             }
     )
     .isEnabled(false)
-    .onTap { [weak self] in self?.onSubmit() }
+    .onTap { [weak self] in guard let self else { return }; onSubmit() }
     .setConstraints { $0.set(height: 50) }
 
     @UIViewBuilder

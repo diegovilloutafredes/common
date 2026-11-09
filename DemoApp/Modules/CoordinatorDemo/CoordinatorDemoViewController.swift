@@ -33,7 +33,7 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
             .image(UIImage(systemName: "arrow.right.circle.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.viewModel.launchChild() }
+    .onTap { [weak self] in guard let self else { return }; viewModel.launchChild() }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var launchDeepFlowButton = UIButton(
@@ -43,7 +43,7 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
             .image(UIImage(systemName: "arrow.down.right.circle.fill"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.viewModel.launchDeepFlow() }
+    .onTap { [weak self] in guard let self else { return }; viewModel.launchDeepFlow() }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var presentSheetButton = UIButton(
@@ -53,7 +53,7 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
             .image(UIImage(systemName: "rectangle.bottomhalf.filled"))
             .imagePadding(6)
     )
-    .onTap { [weak self] in self?.viewModel.presentSheet() }
+    .onTap { [weak self] in guard let self else { return }; viewModel.presentSheet() }
     .setConstraints { $0.set(height: 48) }
 
     private lazy var sheetFlowButton = UIButton(
@@ -111,7 +111,8 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
         super.setupView()
         set(title: "Coordinator Demo")
         onViewWillAppear { [weak self] _ in
-            self?.viewModel.requestStatsRefresh()
+            guard let self else { return }
+            viewModel.requestStatsRefresh()
         }
     }
 

@@ -37,7 +37,7 @@ final class AuthViewController: BaseViewModelableViewController<AuthViewModelPro
             .image(.init(systemName: viewModel.authIconName))
             .imagePadding(8)
     )
-    .onTap { [weak self] in self?.viewModel.authenticate() }
+    .onTap { [weak self] in guard let self else { return }; viewModel.authenticate() }
     .setConstraints { $0.set(height: 50) }
 
     // MARK: - Sign in with Apple
@@ -47,7 +47,7 @@ final class AuthViewController: BaseViewModelableViewController<AuthViewModelPro
 
     private lazy var appleSignInButton = AppleSignInButton()
         .with { $0.accessibilityIdentifier = "appleSignInButton" }
-        .onTap { [weak self] in self?.signInWithApple() }
+        .onTap { [weak self] in guard let self else { return }; signInWithApple() }
         .setConstraints { $0.set(height: 50); $0.setWidth(to: $1.widthAnchor, multiplier: 0.8) }
 
     private lazy var appleResultLabel = UILabel()
@@ -127,7 +127,8 @@ private extension AuthViewController {
         viewModel.appleLoginDidStart()
         appleLogin.performLogin(from: self) { [weak self] result in
             Task { @MainActor [weak self] in
-                self?.viewModel.appleLoginDidFinish(with: result.map { $0.appleIdCredential.asAppleUser })
+                guard let self else { return }
+                viewModel.appleLoginDidFinish(with: result.map { $0.appleIdCredential.asAppleUser })
             }
         }
     }
