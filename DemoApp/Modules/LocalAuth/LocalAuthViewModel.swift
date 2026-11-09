@@ -6,7 +6,6 @@
 import Common
 import LocalAuthentication
 import Observation
-import UIKit
 
 // MARK: - LocalAuthViewModelProtocol
 @MainActor
@@ -20,7 +19,10 @@ protocol LocalAuthViewModelProtocol: ViewModel {
     var isAuthenticating: Bool { get }
     var appleResultMessage: String? { get }
     func authenticate()
-    func performAppleLogin(from context: UIViewController)
+    /// The controller started Sign in with Apple, which it runs because the sheet presents from it.
+    func appleLoginDidStart()
+    /// The sign-in's outcome, handed over by the controller.
+    func appleLoginDidFinish(with result: Result<AppleUser, Error>)
 }
 
 // MARK: - LocalAuthViewModelImpl
@@ -33,9 +35,6 @@ final class LocalAuthViewModelImpl: LocalAuthViewModelProtocol {
     private(set) var appleResultMessage: String?
 
     private let manager = LocalAuthenticationManager()
-    // Kept in a property: the manager is the authorization controller's
-    // delegate and must outlive the sign-in flow.
-    private let appleLogin = AppleLoginManager()
 
     var authTypeDescription: String {
         manager.localAuthenticationType.asString
@@ -58,31 +57,34 @@ final class LocalAuthViewModelImpl: LocalAuthViewModelProtocol {
 
     var canAuthenticate: Bool { manager.canAuthenticate }
 
+    /// The async API: it returns when the user authenticates and throws an `LAError` that says why otherwise. This
+    /// screen only shows whether it worked.
     func authenticate() {
         isAuthenticating = true
-        manager.authenticate { [weak self] success in
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                isAuthenticating = false
-                authResult = success
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                try await manager.authenticate()
+                authResult = true
+            } catch {
+                authResult = false
             }
+            isAuthenticating = false
         }
     }
 
-    func performAppleLogin(from context: UIViewController) {
+    func appleLoginDidStart() {
         appleResultMessage = "Starting Sign in with Apple…"
-        appleLogin.performLogin(from: context) { [weak self] result in
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                switch result {
-                case .success(let (credential, _)):
-                    appleResultMessage = "Signed in as \(credential.asAppleUser.id)"
-                case .failure(let error):
-                    // Expected without a Sign in with Apple entitlement — the
-                    // demo surfaces the real outcome instead of pretending.
-                    appleResultMessage = "Apple sign-in failed: \(error.localizedDescription)"
-                }
-            }
+    }
+
+    func appleLoginDidFinish(with result: Result<AppleUser, Error>) {
+        switch result {
+        case .success(let user):
+            appleResultMessage = "Signed in as \(user.id)"
+        case .failure(let error):
+            // Expected without a Sign in with Apple entitlement: the demo shows the real outcome instead of
+            // pretending.
+            appleResultMessage = "Apple sign-in failed: \(error.localizedDescription)"
         }
     }
 }

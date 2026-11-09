@@ -822,7 +822,7 @@ A `nil` model is a state to render, not a case to skip. The collection base assi
 ### Lifecycle hooks
 
 Lifecycle work goes through hooks instead of overrides, and the two sides share names:
-- **Logic** (loading data, starting a session) goes in the ViewModel's `ViewLifecycleable` methods, which the base view controller calls: `onViewDidLoad()`, `onViewWillAppear()`, `onViewIsAppearing()`, `onViewDidAppear()`, `onViewWillLayoutSubviews()`, `onViewDidLayoutSubviews()`, `onViewWillDisappear()`, `onViewDidDisappear()`, and the legacy `onUpdateProperties()`.
+- **Logic** (loading data, starting a session that no view is bound to) goes in the ViewModel's `ViewLifecycleable` methods, which the base view controller calls: `onViewDidLoad()`, `onViewWillAppear()`, `onViewIsAppearing()`, `onViewDidAppear()`, `onViewWillLayoutSubviews()`, `onViewDidLayoutSubviews()`, `onViewWillDisappear()`, `onViewDidDisappear()`, and the legacy `onUpdateProperties()`. A session bound to a view, such as the camera's, belongs to the view controller instead, which reports to the ViewModel through intents (§18).
 - **View-only work** (bar visibility) uses the closures every view controller has. Set them in `setupView()`, or from the coordinator on the instance it creates (§7):
 
 | Closure | When it fires |
@@ -2876,6 +2876,17 @@ func unlock() async {
 A test double that implements only `authenticate(result:)` gets `authenticate()` for free: it returns on `true` and
 throws `.authenticationFailed` on `false`.
 
+### Where a manager lives
+
+A manager bound to a view or to a presentation anchor belongs to the view controller: `CameraManager` draws into the
+controller's `PreviewView`, and `AppleLoginManager` presents from the controller. The controller owns the manager beside
+that view, starts it, and reports what comes back (the authorization status, the frames, the sign-in result) to the
+ViewModel through intents, so the ViewModel keeps the state and no intent takes a view or a view controller. A session
+the controller owns stops in its `onViewWillDisappear { }` closure, set in `setupView()`, whatever its state, which also
+stops a session that is still starting when the user leaves. A manager with no view, such as
+`LocalAuthenticationManager` or an authorization manager, lives in the ViewModel. The DemoApp's Camera and Auth modules
+are written this way.
+
 ### `CameraManager` + `PreviewView`
 
 Frame-capture pipeline: configure, then `begin` on a `PreviewView` — the
@@ -2890,7 +2901,7 @@ private lazy var camera = CameraManager(
 )
 
 camera.begin(previewView) { status in /* .authorized, .denied, ... */ }
-camera.finish()                 // stop the session (e.g. onViewWillDisappear)
+camera.finish()                 // stop the session, in the controller's onViewWillDisappear { } closure
 camera.set(zoomFactor: 2)
 camera.toggleTorch()
 ```

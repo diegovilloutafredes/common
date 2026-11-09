@@ -143,6 +143,8 @@ final class DemoAppUITests: UITestCase {
     /// Verifies the Auth screen renders its nav bar + primary controls.
     /// Layout correctness ("not stretched") is a visual check via the attached screenshot —
     /// it is not (and cannot be) programmatically asserted via XCUITest.
+    /// The Apple button's sign-in runs in the controller, which hands the outcome to the view model; the DemoApp has
+    /// no Sign in with Apple entitlement, so on the simulator the outcome is a failure the screen reports.
     func test_auth_screenRenders() {
         openModule("Auth", until: app.navigationBars["Auth"])
         XCTAssertTrue(app.buttons["Authenticate"].exists, "Authenticate button should render")
@@ -150,6 +152,12 @@ final class DemoAppUITests: UITestCase {
         XCTAssertEqual(app.buttons["appleSignInButton"].label, "Sign in with Apple",
                        "the wrapper must expose the inner Apple button's label to assistive tech")
         add(XCTAttachment(screenshot: app.screenshot()))
+
+        app.buttons["appleSignInButton"].tap()
+        let outcome = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH 'Apple sign-in failed' OR label BEGINSWITH 'Signed in as'")
+        ).firstMatch
+        XCTAssertTrue(outcome.waitForExistence(timeout: uiTimeout), "the sign-in's outcome should replace the status text")
     }
 
     /// The Camera screen must open WITHOUT triggering a permission prompt —

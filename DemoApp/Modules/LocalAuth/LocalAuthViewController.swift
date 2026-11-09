@@ -43,17 +43,20 @@ final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthVi
     .setConstraints { $0.set(height: 50) }
 
     // MARK: - Sign in with Apple
+    /// The sign-in presents from this controller, so the manager lives here (guide §18) and hands the outcome to the
+    /// view model. Kept in a property: it's the authorization controller's delegate and must outlive the flow.
+    private let appleLogin = AppleLoginManager()
+
     private lazy var appleSignInButton = AppleSignInButton()
         .with { $0.accessibilityIdentifier = "appleSignInButton" }
-        .onTap { [weak self] in guard let self else { return }
-            viewModel.performAppleLogin(from: self)
-        }
+        .onTap { [weak self] in self?.signInWithApple() }
         .setConstraints { $0.set(height: 50); $0.setWidth(to: $1.widthAnchor, multiplier: 0.8) }
 
     private lazy var appleResultLabel = UILabel()
         .font(.systemFont(ofSize: 12))
         .numberOfLines(0)
         .textAlignment(.center)
+        .with { $0.accessibilityIdentifier = "appleResultLabel" }
 
     @UIViewBuilder
     override var mainView: UIView {
@@ -117,5 +120,17 @@ final class LocalAuthViewController: BaseViewModelableViewController<LocalAuthVi
         let color: UIColor = success ? .systemGreen : .systemRed
         resultLabel.text(success ? "Authentication Successful" : "Authentication Failed").textColor(color)
         authIcon.image(.init(systemName: success ? "checkmark.circle.fill" : "xmark.circle.fill")).tintColor(color)
+    }
+}
+
+// MARK: - Sign in with Apple
+private extension LocalAuthViewController {
+    func signInWithApple() {
+        viewModel.appleLoginDidStart()
+        appleLogin.performLogin(from: self) { [weak self] result in
+            Task { @MainActor [weak self] in
+                self?.viewModel.appleLoginDidFinish(with: result.map { $0.appleIdCredential.asAppleUser })
+            }
+        }
     }
 }
