@@ -20,6 +20,12 @@ final class UtilitiesState {
 
 // MARK: - UtilitiesViewController
 final class UtilitiesViewController: BaseViewController {
+    private enum Layout {
+        static let barNarrow: CGFloat = 80
+        /// Fits the card on the narrowest supported screen, so no width is read from a view.
+        static let barWide: CGFloat = 240
+    }
+
     private let state = UtilitiesState()
     private var isSpinnerRunning = false
 
@@ -163,7 +169,9 @@ final class UtilitiesViewController: BaseViewController {
     .onTap { [weak self] in self?.toggleBarWidth() }
     .setConstraints { $0.set(height: 44) }
 
-    private var barWidthConstraint: NSLayoutConstraint?
+    /// Constant written in `updateContent()` from `state.isBarExpanded`; the one constraint activated by hand, since
+    /// `setConstraints` doesn't hand its constraints back.
+    private lazy var barWidth = constraintBar.widthAnchor.constraint(equalToConstant: Layout.barNarrow)
     private var alphaIsHidden = false
     private var isBouncing = false
     private var colorIsAlternate = false
@@ -210,8 +218,8 @@ final class UtilitiesViewController: BaseViewController {
                     }
                 }
                 demoSection(
-                    title: "UIView.animate — properties & constraint",
-                    description: "alpha, backgroundColor, and transform are directly animatable. Constraint animation: update constraint.constant then call layoutIfNeeded() inside the animation block."
+                    title: "Animations: properties & a constraint",
+                    description: "Fade and Shift animate alpha and backgroundColor from their handlers with Common's animate(_:delay:options:animations:completion:): no observed state drives those views. Bounce runs a keyframe group on the layer. The bar's width is a constraint constant that updateContent() writes from the screen's observable state; Expand writes that state through animateContentChange, so the pass that applies the new width is animated."
                 ) {
                     VStack(spacing: 12) {
                         HStack(alignment: .center, spacing: 12) {
@@ -305,11 +313,11 @@ final class UtilitiesViewController: BaseViewController {
         set(title: "Utilities")
         view.backgroundColor(.systemBackground)
         setupAsKeyboardDismissable()
-        setupConstraintAnimation()
+        barWidth.isActive = true
     }
 
-    /// Spinner, logger status and the expand/collapse title all derive from `state`.
-    /// The animation blocks below stay imperative: they animate views, not state.
+    /// Spinner, logger status, the expand/collapse title and the bar's width all derive from `state`. The fade and
+    /// color demos write their views from their handlers instead: no observed state drives those views.
     override func updateContent() {
         super.updateContent()
         renderSpinner(state.isSpinning)
@@ -320,6 +328,7 @@ final class UtilitiesViewController: BaseViewController {
             loggerStatusLabel.text("No logs emitted yet").textColor(.secondaryLabel)
         }
         expandCollapseButton.configuration?.title = state.isBarExpanded ? "Collapse" : "Expand"
+        barWidth.constant = state.isBarExpanded ? Layout.barWide : Layout.barNarrow   // applied by the layout pass that follows
     }
 
     private func renderSpinner(_ spinning: Bool) {
@@ -337,23 +346,13 @@ final class UtilitiesViewController: BaseViewController {
         Logger.log(["screen": "Utilities", "event": "logger-demo", "count": state.logCount])
     }
 
-    private func setupConstraintAnimation() {
-        // Deliberate raw-anchor use: the animation demo mutates this constraint's
-        // `constant`, so it needs a stored reference — the DSL doesn't expose one.
-        let c = constraintBar.widthAnchor.constraint(equalToConstant: 80)
-        c.isActive = true
-        barWidthConstraint = c
-    }
-
     private func toggleSpinner() {
         state.isSpinning.toggle()
     }
 
     private func toggleAlpha() {
         alphaIsHidden.toggle()
-        UIView.animate(withDuration: 0.4) {
-            self.alphaAnimView.alpha = self.alphaIsHidden ? 0.1 : 1.0
-        }
+        animate(0.4) { [self] in alphaAnimView.alpha = alphaIsHidden ? 0.1 : 1.0 }
     }
 
     private func triggerBounce() {
@@ -389,19 +388,13 @@ final class UtilitiesViewController: BaseViewController {
 
     private func toggleColor() {
         colorIsAlternate.toggle()
-        UIView.animate(withDuration: 0.5) {
-            self.colorAnimView.backgroundColor = self.colorIsAlternate ? .systemPink : .systemOrange
-        }
+        animate(0.5) { [self] in colorAnimView.backgroundColor = colorIsAlternate ? .systemPink : .systemOrange }
     }
 
+    /// Writes the observed flag inside `animateContentChange`, so the update pass it causes (the hook writes the new
+    /// constant, and the layout applies it) runs inside the animation, on every OS.
     private func toggleBarWidth() {
-        state.isBarExpanded.toggle()
-        // outer margins (16×2) + card padding (12×2) = 56 total horizontal inset
-        let expandedWidth = view.bounds.width - 56
-        barWidthConstraint?.constant = state.isBarExpanded ? expandedWidth : 80
-        UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.75, initialSpringVelocity: 0, options: []) {
-            self.view.layoutIfNeeded()
-        }
+        animateContentChange(0.5) { [weak self] in guard let self else { return }; state.isBarExpanded.toggle() }
     }
 
     // MARK: - Factory
