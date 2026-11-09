@@ -45,7 +45,7 @@ Communication directions (strict, one way):
 - Coordinator → ViewModel, an answer: a request that needs one carries a `reply` closure as its last associated value; the coordinator calls it at most once and never for an abandoned flow, and the VM never waits on it (convention 2 under *Interim Conventions*)
 - Coordinator navigates: `push`, `pop`, `set`, `present` — VCs never navigate directly; the VC reaches the closures only through VM intents (`viewModel.goBack()`)
 - Measurements (list width) are handed in by the framework (`availableSize`), never read from a view
-- Events vs requests: a modal effect **over this screen** (alert, snackbar, toast) is a `ViewEvent` the VC presents; anything that **starts a module or flow** (push, sheet built by a wireframe, child coordinator) is `onRequested`
+- Events vs requests: a modal effect **over this screen** (alert, snackbar, toast) that the ViewModel decides on is a `ViewEvent` the VC presents; a control whose only job is to show one (a button that shows a toast) presents it from its handler, with no ViewModel round trip; anything that **starts a module or flow** (push, sheet built by a wireframe, child coordinator) is `onRequested`
 - Use cases conform on the ViewModel. A coordinator conforms only for an app-level flow no screen owns (logout); VCs never
 
 ---
@@ -147,7 +147,7 @@ final class FooViewController: BaseViewModelableViewController<FooViewModelProto
 
 > **Scale the pattern to the screen.** The full VC + VM + Wireframe set above is the template for stateful screens. Simple static screens skip the Wireframe and the ViewModel: a `BaseViewController` subclass takes the same `onRequested` / `onPerformed` closures (over nested `Requested` / `Performed` enums) in its `init` and the coordinator wires them directly. Use the full set when there's real view-model state to hold; don't add empty ceremony for a static screen.
 >
-> **`Requested` vs `Performed` vs `Event`.** `Requested` = navigation the coordinator answers (go back, open detail, present a wireframe-built sheet, start a child flow), fires many times. `Performed` = a result the coordinator reacts to (logged in, onboarding completed), once per unit of work — the same word `BaseCoordinator` uses for `finish()`. `Event` = a modal effect over this screen the VC presents (alert, snackbar, toast). Declare only the ones the module has.
+> **`Requested` vs `Performed` vs `Event`.** `Requested` = navigation the coordinator answers (go back, open detail, present a wireframe-built sheet, start a child flow), fires many times. `Performed` = a result the coordinator reacts to (logged in, onboarding completed), once per unit of work, the same word `BaseCoordinator` uses for `finish()`. `Event` = a modal effect over this screen that the ViewModel decides on, which the VC presents (alert, snackbar, toast); a control that only shows one presents it from its handler. Declare only the ones the module has.
 
 ### Coordinator
 

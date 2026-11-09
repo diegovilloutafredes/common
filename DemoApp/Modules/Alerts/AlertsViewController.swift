@@ -7,7 +7,16 @@ import Common
 import UIKit
 
 // MARK: - AlertsViewController
+/// Buttons whose only job is to show an alert, a snackbar or a toast present it from their handlers. The view model
+/// fires an event only for a decision it makes: the simulated save that fails.
 final class AlertsViewController: BaseViewModelableViewController<AlertsViewModelProtocol> {
+    /// The custom alerts the buttons below show; nothing outside this screen picks one.
+    private enum CustomAlertStyle {
+        case basic
+        case withCancel
+        case noDismissOnBackground
+        case customContent
+    }
 
     // MARK: - Inline Feedback
     private lazy var snackbarButton = makeButton(title: "Show Snackbar", color: .systemBlue) {
@@ -27,24 +36,13 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
         ))
     }
 
-    // MARK: - Sheet with detents
+    // MARK: - Events from the view model
+    private lazy var saveButton = makeButton(title: "Save (fails after 3 s)", color: .systemBlue) { [weak self] in
+        self?.viewModel.save()
+    }
+
     private lazy var detentsSheetButton = makeButton(title: "Sheet with Detents", color: .systemMint) { [weak self] in
-        guard let self else { return }
-        let sheet = UIViewController()
-            .with { $0.view.backgroundColor = .systemBackground }
-        VStack(alignment: .center, margins: .init(all: 24), spacing: 12) {
-            UILabel().text("Detents sheet").font(.boldSystemFont(ofSize: 20)).textColor(.label)
-            UILabel()
-                .text("Opens at .medium, drag up for .large — configured with the sheetPresentationController detents chainable.")
-                .font(.systemFont(ofSize: 14))
-                .textColor(.secondaryLabel)
-                .numberOfLines(0)
-                .textAlignment(.center)
-        }.with { sheet.view.addSubview($0) }
-            .setConstraints { $0.snapLeadTopTrail(to: $1.safeAreaLayoutGuide) }
-        sheet.sheetPresentationController?
-            .detents([.medium(), .large()])
-        present(sheet, animated: true)
+        self?.presentDetentsSheet()
     }
 
     private lazy var activityButton = makeButton(title: "Activity Indicator (2s)", color: .systemPurple) { [weak self] in
@@ -68,6 +66,8 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
     private lazy var alertWithActionsButton = makeButton(title: "Alert with Actions", color: .systemRed) { [weak self] in
         self?.presentAlertView(
             type: .customAlert(title: "Confirm", message: "Do you want to proceed with this action?"),
+            acceptTitle: "Proceed",
+            cancelTitle: "Not Now",
             acceptAction: { _ in
                 Snackbar.show(.init(message: "Action accepted"))
             },
@@ -79,19 +79,19 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
 
     // MARK: - Custom Modal Alerts
     private lazy var basicCustomAlertButton = makeButton(title: "Basic Alert (icon + confirm)", color: .systemIndigo) { [weak self] in
-        self?.viewModel.showCustomAlert(style: .basic)
+        self?.showCustomAlert(style: .basic)
     }
 
     private lazy var cancelCustomAlertButton = makeButton(title: "Alert with Cancel Button", color: .systemPink) { [weak self] in
-        self?.viewModel.showCustomAlert(style: .withCancel)
+        self?.showCustomAlert(style: .withCancel)
     }
 
     private lazy var mandatoryCustomAlertButton = makeButton(title: "Mandatory (no background tap)", color: .brown) { [weak self] in
-        self?.viewModel.showCustomAlert(style: .noDismissOnBackground)
+        self?.showCustomAlert(style: .noDismissOnBackground)
     }
 
     private lazy var customContentAlertButton = makeButton(title: "Custom Content View", color: .systemTeal) { [weak self] in
-        self?.viewModel.showCustomAlert(style: .customContent)
+        self?.showCustomAlert(style: .customContent)
     }
 
     @UIViewBuilder
@@ -111,6 +111,15 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
                         actionSnackbarButton
                         toastButton
                         activityButton
+                    }
+                }
+                sectionCard(
+                    title: "Events from the View Model",
+                    icon: "exclamationmark.icloud.fill",
+                    description: "Save asks the view model, which decides about 3 s later that the save failed and fires a ViewEvent; the controller presents the alert from updateContent(). Open the sheet before then: the controller takes the event only when it presents nothing (take(_:ifAble:)), so the alert waits until you swipe the sheet down."
+                ) {
+                    VStack(spacing: 10) {
+                        saveButton
                         detentsSheetButton
                     }
                 }
@@ -127,7 +136,7 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
                 sectionCard(
                     title: "Custom Modal Alerts",
                     icon: "rectangle.center.inset.filled",
-                    description: "CustomAlertViewController accepts any UIView as content — from the standard AlertView to fully bespoke layouts. A modal effect over this screen: the view model fires a ViewEvent and the controller presents it from updateContent()."
+                    description: "CustomAlertViewController accepts any UIView as content, from the standard AlertView to fully bespoke layouts. These buttons only show an alert, so each presents it from its own handler."
                 ) {
                     VStack(spacing: 10) {
                         basicCustomAlertButton
@@ -152,11 +161,16 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
     /// Acts on each `viewModel.event` once, however many times the hook re-runs.
     private var eventCursor = ViewEventCursor()
 
+    /// Under the detents sheet the controller can't present, so the event stays pending until the sheet is gone:
+    /// `presentedViewController` isn't observed, and the sheet's dismissal schedules the pass that takes it.
     override func updateContent() {
         super.updateContent()
-        if let event = eventCursor.take(viewModel.event) {
+        let isSaving = viewModel.isSaving
+        saveButton.configuration?.title = isSaving ? "Saving…" : "Save (fails after 3 s)"
+        saveButton.isEnabled(!isSaving)
+        if let event = eventCursor.take(viewModel.event, ifAble: presentedViewController.isNil) {
             switch event {
-            case .showCustomAlert(let style): showCustomAlert(style: style)
+            case .saveFailed(let message): presentSaveFailure(message: message)
             }
         }
     }
@@ -199,9 +213,38 @@ final class AlertsViewController: BaseViewModelableViewController<AlertsViewMode
     }
 }
 
+// MARK: - Sheet with detents
+extension AlertsViewController: UIAdaptivePresentationControllerDelegate {
+    /// A swipe-down reaches the delegate, not a `dismiss` completion: the pass it schedules presents a failure that
+    /// arrived while the sheet was up.
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        setNeedsContentUpdate()
+    }
+
+    private func presentDetentsSheet() {
+        let sheet = DetentsSheetViewController()
+        sheet.sheetPresentationController?.detents([.medium(), .large()])
+        sheet.presentationController?.delegate = self
+        present(sheet, animated: true)
+    }
+}
+
 // MARK: - Custom alerts
 private extension AlertsViewController {
-    func showCustomAlert(style: CustomAlertStyle) {
+    func presentSaveFailure(message: String) {
+        presentCustomAlert(
+            AlertView(viewModel: AlertViewModelPayload(
+                icon: UIImage(systemName: "exclamationmark.icloud.fill"),
+                title: "Save Failed",
+                attributedMessage: NSAttributedString(string: message),
+                actionButtonTitle: "OK",
+                onActionButtonPressedHandler: { [weak self] in self?.dismiss(animated: true) }
+            )),
+            onBackgroundTap: { [weak self] in self?.dismiss(animated: true) }
+        )
+    }
+
+    private func showCustomAlert(style: CustomAlertStyle) {
         switch style {
         case .basic:
             presentCustomAlert(

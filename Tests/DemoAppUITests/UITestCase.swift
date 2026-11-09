@@ -80,6 +80,14 @@ class UITestCase: XCTestCase {
         _ = app.navigationBars[Self.homeNavTitle].waitForExistence(timeout: 2)
     }
 
+    /// Dismisses a sheet the way a user does, so UIKit reports an interactive dismissal (which a programmatic
+    /// `dismiss` never is): drags `element`, something near the sheet's top, down to the bottom of the screen.
+    func swipeSheetDown(from element: XCUIElement) {
+        let start = element.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5))
+        let end = app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.98))
+        start.press(forDuration: 0.1, thenDragTo: end)
+    }
+
     /// Opens a module from the home list, retrying the cell tap until `landmark`
     /// appears. Each attempt starts from the top of the list, so the target row
     /// is reachable from any scroll position; the tap only fires on a hittable
