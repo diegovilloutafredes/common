@@ -30,6 +30,7 @@ protocol CoordinatorDemoViewModelProtocol: ViewModel {
     func launchChild()
     func launchDeepFlow()
     func presentSheet()
+    func presentSheetFlow()
     func requestStatsRefresh()
 }
 
@@ -42,7 +43,7 @@ protocol CoordinatorDemoViewModelProtocol: ViewModel {
 @MainActor
 final class CoordinatorDemoViewModel: CoordinatorDemoViewModelProtocol {
     /// Flows and modals the coordinator starts, plus a stats refresh only it can answer.
-    enum Requested { case launchChild, launchDeepFlow, presentSheet, refreshStats }
+    enum Requested { case launchChild, launchDeepFlow, presentSheet, presentSheetFlow, refreshStats }
 
     private(set) var children: Int = .zero
     private(set) var navStack: Int = .zero
@@ -59,6 +60,7 @@ final class CoordinatorDemoViewModel: CoordinatorDemoViewModelProtocol {
     func launchChild() { onRequested(.launchChild) }
     func launchDeepFlow() { onRequested(.launchDeepFlow) }
     func presentSheet() { onRequested(.presentSheet) }
+    func presentSheetFlow() { onRequested(.presentSheetFlow) }
     func requestStatsRefresh() { onRequested(.refreshStats) }
 
     func logAndRefresh(_ event: CoordinatorEvent, children: Int, navStack: Int) {

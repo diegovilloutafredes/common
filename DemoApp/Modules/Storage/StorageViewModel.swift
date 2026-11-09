@@ -33,7 +33,7 @@ enum StorageType: String, CaseIterable {
         switch self {
         case .userDefaults: "Best for app preferences and settings. Not encrypted."
         case .file: "Best for documents, cached data, and large payloads."
-        case .keychain: "Best for passwords, tokens, and sensitive credentials. Encrypted."
+        case .keychain: "Best for passwords, tokens, and sensitive credentials. Encrypted. This store uses .secure(accessibility: .afterFirstUnlock), so a background task can read it once the device has been unlocked."
         case .inMemory: "Best for tests and previews. Cleared when the app terminates."
         }
     }
@@ -132,7 +132,7 @@ final class StorageViewModelImpl: StorageViewModelProtocol {
         switch type {
         case .userDefaults: .init(type: .notSecure(.userDefaults))
         case .file: .init(type: .notSecure(.files))
-        case .keychain: .init(type: .secure)
+        case .keychain: .init(type: .secure(accessibility: .afterFirstUnlock))
         case .inMemory: nil // lives in inMemoryStore
         }
     }

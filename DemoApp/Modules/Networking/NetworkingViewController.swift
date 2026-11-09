@@ -100,6 +100,17 @@ final class NetworkingViewController: BaseCollectionViewableViewController<Netwo
     .onTap { [weak self] in guard let self else { return }; viewModel.createPost() }
     .setConstraints { $0.set(height: 44) }
 
+    private lazy var deleteButton = UIButton(
+        configuration: .filled()
+            .title("Delete")
+            .baseBackgroundColor(.systemRed)
+            .cornerStyle(.capsule)
+            .image(.init(systemName: "trash"))
+            .imagePadding(6)
+    )
+    .onTap { [weak self] in guard let self else { return }; viewModel.deletePost() }
+    .setConstraints { $0.set(height: 44) }
+
     private lazy var uploadButton = UIButton(
         configuration: .filled()
             .title("Upload")
@@ -124,7 +135,7 @@ final class NetworkingViewController: BaseCollectionViewableViewController<Netwo
                 spacing: 8
             ) {
                 UILabel()
-                    .text("GET + POST /posts · multipart /post — JSONPlaceholder & httpbin")
+                    .text("GET, POST and DELETE /posts · multipart /post: JSONPlaceholder & httpbin")
                     .font(.monospacedSystemFont(ofSize: 12, weight: .medium))
                     .textColor(.tertiaryLabel)
                     .textAlignment(.center)
@@ -132,6 +143,7 @@ final class NetworkingViewController: BaseCollectionViewableViewController<Netwo
                 fetchButton
                 HStack(distribution: .fillEqually, spacing: 8) {
                     createButton
+                    deleteButton
                     uploadButton
                 }
                 statusLabel

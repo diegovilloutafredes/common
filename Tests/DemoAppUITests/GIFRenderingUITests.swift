@@ -35,4 +35,22 @@ final class GIFRenderingUITests: UITestCase {
         }
         XCTFail("the GIF banner did not visibly animate — screenshots are pixel-identical (display-suppression bug class)")
     }
+
+    /// Pause and Play drive the GIF's display link; the label beside them reads `isPlayingGIF` after each tap.
+    func test_gifBanner_pauseAndPlay_reportIsPlayingGIF() {
+        openModule("Image Loading", until: app.navigationBars["Image Loading"])
+        let status = app.staticTexts["gifStatus"]
+        XCTAssertTrue(status.waitForExistence(timeout: uiTimeout), "the isPlayingGIF label should render")
+
+        app.buttons["Pause"].tap()
+        XCTAssertTrue(waitForLabel(of: status, toBe: "isPlayingGIF: false"), "Pause should stop playback")
+
+        app.buttons["Play"].tap()
+        XCTAssertTrue(waitForLabel(of: status, toBe: "isPlayingGIF: true"), "Play should resume playback")
+    }
+
+    private func waitForLabel(of element: XCUIElement, toBe label: String) -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: element)
+        return XCTWaiter().wait(for: [expectation], timeout: uiTimeout) == .completed
+    }
 }

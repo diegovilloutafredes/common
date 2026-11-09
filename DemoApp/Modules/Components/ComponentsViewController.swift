@@ -88,11 +88,17 @@ final class ComponentsViewController: BaseViewController {
                     title: "Pills: PaddingLabel + setAsRoundedView()",
                     description: "PaddingLabel pads its text in measurement and drawing, so the padding survives compression and wrapping, and setAsRoundedView() with no radius keeps the corners at half the height."
                 ) {
-                    HStack(alignment: .center, spacing: 8) {
-                        pill("NEW", color: .black).font(.systemFont(ofSize: 12, weight: .bold))
-                        pill("Featured", color: .systemIndigo)
-                        pill("Sale", color: .systemPink)
-                        UIView()
+                    VStack(spacing: 12) {
+                        HStack(alignment: .center, spacing: 8) {
+                            pill("NEW", color: .black).font(.systemFont(ofSize: 12, weight: .bold))
+                            pill("Featured", color: .systemIndigo)
+                                .with { $0.accessibilityIdentifier = "pill.oneLine" }
+                            pill("Sale", color: .systemPink)
+                            UIView()
+                        }
+                        // A long text wraps inside the padding, and the corners follow the taller pill.
+                        pill("A long pill wraps its text over several lines and keeps its padding on every side", color: .systemTeal)
+                            .with { $0.accessibilityIdentifier = "pill.wrapping" }
                     }
                 }
                 demoSection(

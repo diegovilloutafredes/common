@@ -25,19 +25,26 @@ struct NewPost: Encodable {
 enum PostEndpoint: Endpoint {
     case posts
     case create(NewPost)
+    case delete(id: Int)
 
     var baseURL: URL? { PostEnvironment.baseURL }
-    var path: String { "/posts" }
+    var path: String {
+        switch self {
+        case .posts, .create: "/posts"
+        case .delete(let id): "/posts/\(id)"
+        }
+    }
     var method: HTTPMethod {
         switch self {
         case .posts: .get
-        case .create: .post   // JSON body — Endpoint encodes parameters for POST/PUT/PATCH
+        case .create: .post   // JSON body: Endpoint encodes parameters for POST/PUT/PATCH
+        case .delete: .delete
         }
     }
     var headers: HTTPHeaders { [:] }
     var parameters: Encodable? {
         switch self {
-        case .posts: nil
+        case .posts, .delete: nil
         case .create(let newPost): newPost
         }
     }

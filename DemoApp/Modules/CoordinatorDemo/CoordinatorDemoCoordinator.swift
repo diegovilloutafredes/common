@@ -20,6 +20,7 @@ final class CoordinatorDemoCoordinator: BaseCoordinator {
             case .launchChild: launchFlow(maxDepth: 1)
             case .launchDeepFlow: launchFlow(maxDepth: 3)
             case .presentSheet: presentSheet()
+            case .presentSheetFlow: presentSheetFlow()
             case .refreshStats: viewModel?.refreshStats(children: activeCount, navStack: navStackCount)
             }
         }
@@ -76,6 +77,20 @@ final class CoordinatorDemoCoordinator: BaseCoordinator {
             .preferredCornerRadius(16)
         present(.overCurrent, viewController: sheet)
         emit(CoordinatorEvent(icon: "📤", message: "Sheet presented — medium detent via chainables", delta: 0))
+    }
+
+    /// Starts a child flow in a sheet. `presentChild` presents the child's own navigation controller, cancels the
+    /// child when the sheet is swiped down, and runs `onPerformed` once a finished flow's sheet is gone, so nothing
+    /// here dismisses it.
+    private func presentSheetFlow() {
+        presentChild(SheetChildCoordinator(
+            navigationController: UINavigationController(),
+            onEvent: { [weak self] event in guard let self else { return }; emit(event) },
+            onPerformed: { [weak self] _ in
+                guard let self else { return }
+                emit(CoordinatorEvent(icon: "🏁", message: "Sheet flow result, received after the sheet closed", delta: 0))
+            }
+        ))
     }
 
     /// Replaces the presented sheet in one call: present(.dismissingCurrent)

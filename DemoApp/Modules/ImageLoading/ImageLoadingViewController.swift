@@ -16,6 +16,12 @@ final class ImageLoadingViewController: BaseCollectionViewableViewController<Ima
         .setConstraints { $0.set(width: 64); $0.set(height: 64) }
         .with { $0.accessibilityIdentifier = "gifImage" }
 
+    /// `isPlayingGIF` isn't observable, so the Pause and Play handlers write it here after they act on the view.
+    private lazy var gifStatusLabel = UILabel()
+        .font(.monospacedSystemFont(ofSize: 11, weight: .regular))
+        .textColor(.secondaryLabel)
+        .with { $0.accessibilityIdentifier = "gifStatus" }
+
     private lazy var gifBanner = HStack(
         alignment: .center,
         margins: .init(horizontal: 16, vertical: 12),
@@ -30,8 +36,14 @@ final class ImageLoadingViewController: BaseCollectionViewableViewController<Ima
                 .font(.systemFont(ofSize: 11))
                 .textColor(.tertiaryLabel)
                 .numberOfLines(0)
+            gifStatusLabel
         }
-        UIView()
+        VStack(spacing: 4) {
+            UIButton(configuration: .bordered().title("Pause"))
+                .onTap { [weak self] in guard let self else { return }; setGIFPlaying(false) }
+            UIButton(configuration: .bordered().title("Play"))
+                .onTap { [weak self] in guard let self else { return }; setGIFPlaying(true) }
+        }
     }
     .backgroundColor(.secondarySystemGroupedBackground)
 
@@ -54,6 +66,8 @@ final class ImageLoadingViewController: BaseCollectionViewableViewController<Ima
         if !ProcessInfo.processInfo.arguments.contains("UI_TESTING") {
             gifImageView.loadGIF(named: "sample")
         }
+        // Playback starts once the view is in a window, so the label reads it on appearance.
+        onViewDidAppear { [weak self] _ in guard let self else { return }; renderGIFStatus() }
 
         let preloadButton = UIBarButtonItem(
             title: "Preload",
@@ -69,6 +83,15 @@ final class ImageLoadingViewController: BaseCollectionViewableViewController<Ima
         )
         clearCacheButton.accessibilityIdentifier = "clearCacheButton"
         navigationItem.rightBarButtonItems = [clearCacheButton, preloadButton]
+    }
+
+    private func setGIFPlaying(_ isPlaying: Bool) {
+        isPlaying ? gifImageView.startAnimating() : gifImageView.stopAnimating()
+        renderGIFStatus()
+    }
+
+    private func renderGIFStatus() {
+        gifStatusLabel.text("isPlayingGIF: \(gifImageView.isPlayingGIF)")
     }
 
     @objc private func clearCacheTapped() {

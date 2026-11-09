@@ -35,4 +35,9 @@ final class AsyncPostClient: AsyncBaseClient {
     func fetchPosts() async throws -> [Post] {
         try await request(PostEndpoint.posts)
     }
+
+    /// A DELETE's body isn't worth reading, so it's requested as `EmptyResponse`: any 2xx succeeds without decoding.
+    func deletePost(id: Int) async throws {
+        let _: EmptyResponse = try await request(PostEndpoint.delete(id: id))
+    }
 }

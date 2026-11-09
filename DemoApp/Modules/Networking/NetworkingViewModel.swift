@@ -20,6 +20,8 @@ protocol NetworkingViewModelProtocol: ViewModel, CollectionViewable, RevisionTra
     var event: ViewEvent<NetworkingViewModel.Event>? { get }
     func loadPosts()
     func createPost()
+    /// Sends a DELETE whose response is decoded as `EmptyResponse`.
+    func deletePost()
     func uploadImage(_ imageData: Data)
     func setMode(_ mode: NetworkingMode)
 }
@@ -79,6 +81,21 @@ extension NetworkingViewModel: NetworkingViewModelProtocol {
                     statusText = "POST failed — offline? JSONPlaceholder echoes created posts when reachable"
                 }
             }
+        }
+    }
+
+    func deletePost() {
+        statusText = "Sending DELETE /posts/1…"
+        isLoading = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                try await deletePost(id: 1)
+                statusText = "Deleted post #1 via DELETE: an EmptyResponse, so its body isn't decoded"
+            } catch {
+                statusText = "Delete failed: offline? JSONPlaceholder accepts a DELETE when reachable"
+            }
+            isLoading = false
         }
     }
 
@@ -149,6 +166,7 @@ private extension NetworkingViewModel {
 extension NetworkingViewModel: FetchPostsUseCase {}
 extension NetworkingViewModel: FetchPostsAsyncUseCase {}
 extension NetworkingViewModel: CreatePostUseCase {}
+extension NetworkingViewModel: DeletePostUseCase {}
 extension NetworkingViewModel: UploadImageUseCase {}
 
 // MARK: - CollectionViewable

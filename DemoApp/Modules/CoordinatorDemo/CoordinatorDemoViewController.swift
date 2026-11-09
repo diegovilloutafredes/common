@@ -56,6 +56,16 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
     .onTap { [weak self] in self?.viewModel.presentSheet() }
     .setConstraints { $0.set(height: 48) }
 
+    private lazy var sheetFlowButton = UIButton(
+        configuration: .gray()
+            .title("Sheet Flow")
+            .cornerStyle(.capsule)
+            .image(UIImage(systemName: "rectangle.stack.fill"))
+            .imagePadding(6)
+    )
+    .onTap { [weak self] in guard let self else { return }; viewModel.presentSheetFlow() }
+    .setConstraints { $0.set(height: 48) }
+
     // MARK: - Main View
 
     private lazy var mainScrollView = UIScrollView {
@@ -73,7 +83,10 @@ final class CoordinatorDemoViewController: BaseViewModelableViewController<Coord
                 launchChildButton
                 launchDeepFlowButton
             }
-            presentSheetButton
+            HStack(distribution: .fillEqually, spacing: 12) {
+                presentSheetButton
+                sheetFlowButton
+            }
             Separator(color: .separator, height: 1)
             UILabel("Recent Events")
                 .font(.systemFont(ofSize: 13, weight: .semibold))

@@ -59,18 +59,30 @@ final class TypographyViewController: BaseViewModelableViewController<Typography
     private var renderedFamily: AppFontFamily?
 
     // MARK: - PaddingLabel demo
-    private lazy var paddingBadgeRow = HStack(alignment: .center, spacing: 8) {
+    private lazy var paddingBadgeRow = VStack(spacing: 8) {
+        HStack(alignment: .center, spacing: 8) {
+            PaddingLabel(padding: .init(horizontal: 10, vertical: 4))
+                .text("PaddingLabel")
+                .font(.systemFont(ofSize: 12, weight: .semibold))
+                .textColor(.white)
+                .backgroundColor(.systemPink)
+                .setAsRoundedView(radius: 10)
+                .with { $0.accessibilityIdentifier = "paddingLabel.oneLine" }
+            UILabel("padded · rounded · wraps within insets")
+                .font(.systemFont(ofSize: 11))
+                .textColor(.tertiaryLabel)
+                .numberOfLines(0)
+            UIView()
+        }
+        // The padding is part of the label's measurement, so a long text wraps inside it on every line.
         PaddingLabel(padding: .init(horizontal: 10, vertical: 4))
-            .text("PaddingLabel")
+            .text("A PaddingLabel with a long text wraps it over several lines, and the padding holds on every side")
             .font(.systemFont(ofSize: 12, weight: .semibold))
             .textColor(.white)
-            .backgroundColor(.systemPink)
-            .setAsRoundedView(radius: 10)
-        UILabel("padded · rounded · wraps within insets")
-            .font(.systemFont(ofSize: 11))
-            .textColor(.tertiaryLabel)
+            .backgroundColor(.systemIndigo)
             .numberOfLines(0)
-        UIView()
+            .setAsRoundedView(radius: 10)
+            .with { $0.accessibilityIdentifier = "paddingLabel.wrapping" }
     }
 
     // MARK: - Layout

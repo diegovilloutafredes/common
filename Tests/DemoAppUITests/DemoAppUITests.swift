@@ -81,6 +81,20 @@ final class DemoAppUITests: UITestCase {
         XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: networkTimeout), "Async re-fetch should reload posts")
     }
 
+    /// The DELETE is requested as `EmptyResponse`, so a 2xx succeeds without its body being decoded. Offline, the
+    /// status reports the failure instead; either outcome proves the request ran and reported.
+    func test_networking_delete_reportsStatus() {
+        let delete = app.buttons["Delete"]
+        openModule("Networking", until: delete)
+
+        delete.tap()
+
+        let status = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH 'Deleted post' OR label BEGINSWITH 'Delete failed'")
+        ).firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: networkTimeout), "the DELETE should report its outcome")
+    }
+
     // MARK: - Storage — UserDefaults
 
     func test_storage_userDefaults_saveReadDelete() {
@@ -255,6 +269,16 @@ final class DemoAppUITests: UITestCase {
         // The 1.5 s animation's completion updates the status label — proof the
         // CAAnimationDelegate completion path fires, not merely that the tap landed.
         XCTAssertTrue(app.staticTexts["Completed ✓"].waitForExistence(timeout: uiTimeout))
+    }
+
+    /// A long pill wraps inside its padding: it ends up taller than a one-line pill in the same card.
+    func test_components_longPill_wrapsOverSeveralLines() {
+        openModule("Components", until: app.navigationBars["Components"])
+        let oneLine = app.staticTexts["pill.oneLine"]
+        let wrapping = app.staticTexts["pill.wrapping"]
+        scrollUntilVisible(wrapping)
+        XCTAssertTrue(oneLine.exists && wrapping.exists, "both pills should render")
+        XCTAssertGreaterThan(wrapping.frame.height, oneLine.frame.height * 1.5, "the long pill should wrap")
     }
 
     // MARK: - Utilities

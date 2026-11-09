@@ -26,6 +26,15 @@ final class TypographyUITests: UITestCase {
         XCTAssertGreaterThan(badge.frame.height, 0)
     }
 
+    /// A long `PaddingLabel` wraps inside its padding: it ends up taller than the one-line badge above it.
+    func test_typography_longPaddingLabel_wrapsOverSeveralLines() {
+        let oneLine = app.staticTexts["paddingLabel.oneLine"]
+        let wrapping = app.staticTexts["paddingLabel.wrapping"]
+        XCTAssertTrue(wrapping.waitForExistence(timeout: uiTimeout), "the wrapping PaddingLabel should render")
+        XCTAssertTrue(oneLine.exists, "the one-line PaddingLabel should render")
+        XCTAssertGreaterThan(wrapping.frame.height, oneLine.frame.height * 1.5, "the long label should wrap")
+    }
+
     // MARK: - Family chip selection rebuilds the preview
 
     /// The chip tap → didSelectFamily → reloadPreview wiring exists only at the

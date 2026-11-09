@@ -57,6 +57,18 @@ extension CreatePostUseCase {
     }
 }
 
+// MARK: - DeletePostUseCase
+
+protocol DeletePostUseCase {
+    func deletePost(id: Int) async throws
+}
+
+extension DeletePostUseCase {
+    func deletePost(id: Int) async throws {
+        try await AsyncPostClient().deletePost(id: id)
+    }
+}
+
 // MARK: - UploadImageUseCase
 
 protocol UploadImageUseCase {

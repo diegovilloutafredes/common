@@ -132,6 +132,40 @@ final class CoordinatorDemoUITests: UITestCase {
         assertStat("stat.events", equals: "2", "present + dismiss events")
     }
 
+    // MARK: - Child flow in a sheet
+
+    /// `presentChild` gives the sheet flow a pushed child's endings: finishing dismisses the sheet and then runs the
+    /// hub's `onPerformed`, which logs the result. Nothing in the hub dismisses the sheet.
+    func test_sheetFlow_complete_dismissesTheSheetThenReportsTheResult() {
+        app.buttons["Sheet Flow"].tap()
+        let sheetBar = app.navigationBars["Child Flow"]
+        XCTAssertTrue(sheetBar.waitForExistence(timeout: uiTimeout), "the sheet flow's first screen should show")
+
+        app.buttons["Complete"].tap()
+
+        XCTAssertTrue(sheetBar.waitForNonExistence(timeout: uiTimeout), "finishing the flow should dismiss the sheet")
+        let result = logRow("Sheet flow result")
+        let finished = logRow("Sheet flow finished")
+        XCTAssertTrue(result.waitForExistence(timeout: uiTimeout), "the hub's onPerformed should log the result")
+        XCTAssertTrue(finished.exists, "the child should log its finish")
+        XCTAssertLessThan(result.frame.minY, finished.frame.minY, "newest first: the result should follow the finish")
+        assertStat("stat.children", equals: "0", "the finished sheet flow should be released")
+    }
+
+    /// Swiping the sheet down cancels the child: it logs the cancel, and the hub's `onPerformed` doesn't run.
+    func test_sheetFlow_swipeDown_cancelsWithoutAResult() {
+        app.buttons["Sheet Flow"].tap()
+        let sheetBar = app.navigationBars["Child Flow"]
+        XCTAssertTrue(sheetBar.waitForExistence(timeout: uiTimeout), "the sheet flow's first screen should show")
+
+        swipeSheetDown(from: sheetBar)
+
+        XCTAssertTrue(sheetBar.waitForNonExistence(timeout: uiTimeout), "the swipe should dismiss the sheet")
+        XCTAssertTrue(logRow("Sheet flow cancelled").waitForExistence(timeout: uiTimeout), "the child should log its cancel")
+        XCTAssertFalse(logRow("Sheet flow result").exists, "a cancelled flow reports no result")
+        assertStat("stat.children", equals: "0", "the cancelled sheet flow should be released")
+    }
+
     // MARK: - Abort-all cascade
 
     func test_abortAll_popsToHubAndAutoCancelsAllChildren() {
@@ -170,6 +204,11 @@ private extension CoordinatorDemoUITests {
         XCTAssertTrue(app.navigationBars["Nested Flow"].waitForExistence(timeout: uiTimeout))
         app.buttons["Go Deeper"].tap()
         XCTAssertTrue(app.navigationBars["Deep Flow"].waitForExistence(timeout: uiTimeout))
+    }
+
+    /// The event log's row whose text contains `text`.
+    func logRow(_ text: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
     func statLabel(_ id: String) -> XCUIElement {
