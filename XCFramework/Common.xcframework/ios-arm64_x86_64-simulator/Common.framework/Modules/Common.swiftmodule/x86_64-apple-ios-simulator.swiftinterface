@@ -2267,7 +2267,8 @@ extension Common::ParameterEncoder where Self == Common::URLEncodedFormParameter
   }
   public static func urlEncodedForm(encoder: Common::URLEncodedFormEncoder = URLEncodedFormEncoder(), destination: Common::URLEncodedFormParameterEncoder.Common::Destination = .methodDependent) -> Common::URLEncodedFormParameterEncoder
 }
-@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency final public class PillUILabel : Common::BaseLabel {
+@objc @_inheritsConvenienceInitializers @available(*, deprecated, message: "A PaddingLabel with fixed 8-point padding and a default look. Use PaddingLabel(padding:) with setAsRoundedView().")
+@_Concurrency::MainActor @preconcurrency final public class PillUILabel : Common::BaseLabel {
   @_Concurrency::MainActor @preconcurrency override final public func setupView()
   @_Concurrency::MainActor @preconcurrency @objc override final public func drawText(in rect: CoreFoundation::CGRect)
   @_Concurrency::MainActor @preconcurrency @objc override final public func textRect(forBounds bounds: CoreFoundation::CGRect, limitedToNumberOfLines numberOfLines: Swift::Int) -> CoreFoundation::CGRect

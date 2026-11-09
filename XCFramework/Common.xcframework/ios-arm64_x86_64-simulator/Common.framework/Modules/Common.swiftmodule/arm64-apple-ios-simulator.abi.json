@@ -17599,6 +17599,16 @@
       },
       {
         "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "Common",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "CoreLocation",
         "printedName": "CoreLocation",
         "declKind": "Import",
@@ -47384,11 +47394,13 @@
         "usr": "c:@M@Common@objc(cs)PillUILabel",
         "mangledName": "$s6Common11PillUILabelC",
         "moduleName": "Common",
+        "deprecated": true,
         "declAttributes": [
           "Preconcurrency",
           "Custom",
           "Final",
           "AccessControl",
+          "Available",
           "RawDocComment",
           "ObjC"
         ],
@@ -104216,14 +104228,14 @@
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/PillUILabel.swift",
       "kind": "IntegerLiteral",
-      "offset": 446,
+      "offset": 932,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/PillUILabel.swift",
       "kind": "IntegerLiteral",
-      "offset": 489,
+      "offset": 975,
       "length": 1,
       "value": "8"
     },
