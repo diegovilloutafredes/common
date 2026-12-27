@@ -24,7 +24,9 @@ nonisolated(unsafe) private var backButtonPressedHandlerKey: UInt8 = 0
 
 extension UIViewController {
     public enum BackButtonAddableDefaultValues {
-        public static var icon: UIImage? { .symbol("arrow.left") }
+        /// The left arrow, drawn mirrored in a right-to-left layout. Not `arrow.backward`, which mirrors by itself:
+        /// on iOS 18 a bar button with that symbol reads its raw name to assistive technologies.
+        public static var icon: UIImage? { .symbol("arrow.left")?.imageFlippedForRightToLeftLayoutDirection() }
     }
 
     private var onBackButtonPressedHandler: Action? {
