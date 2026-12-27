@@ -201,4 +201,29 @@ final class ActivityIndicatorableTests: XCTestCase {
         let spinner = try XCTUnwrap(textField.rightView as? UIActivityIndicatorView)
         XCTAssertEqual(spinner.color, .red)
     }
+
+    /// The defect: the default was the background's inverse, which is orange on blue (1.65:1) and gray on gray.
+    func test_view_defaultColor_onOpaqueBlack_isOpaqueWhite() throws {
+        let view = IndicatorView()
+        view.backgroundColor = .black
+
+        view.startActivityIndicator()
+
+        assertColor(try spinnerColor(in: view), equals: .white, in: light)
+    }
+
+    func test_view_defaultColor_onSaturatedAndMidGrayBackgrounds_isBlackOrWhiteWithEnoughContrast() throws {
+        for background in [UIColor.systemBlue.resolvedColor(with: light), UIColor(white: 0.5, alpha: 1)] {
+            let view = IndicatorView()
+            view.backgroundColor = background
+
+            view.startActivityIndicator()
+
+            let color = try spinnerColor(in: view)
+            XCTAssertGreaterThanOrEqual(Contrast.ratio(color, background, in: light), 3, "\(background)")
+            let luminance = Contrast.luminance(of: color, in: light)
+            XCTAssertEqual(min(luminance, 1 - luminance), 0, accuracy: 0.001, "black or white, got \(color)")
+            XCTAssertEqual(color.cgColor.alpha, 1)
+        }
+    }
 }

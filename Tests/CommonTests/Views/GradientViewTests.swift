@@ -92,4 +92,27 @@ final class GradientViewTests: XCTestCase {
         let resolved = try firstGradientColor(of: view)
         assertColorEqual(resolved, .red, "static colors must render identically under any appearance")
     }
+
+    // MARK: - Increase Contrast
+
+    private let contrastColor = UIColor { traits in
+        traits.accessibilityContrast == .high ? .white : .black
+    }
+
+    /// The defect: only the interface style was observed, so switching Increase Contrast left the old colors.
+    func test_increasedContrast_reResolvesDynamicColors() throws {
+        let view = hosted(GradientView()
+            .colors(startColor: contrastColor, endColor: contrastColor))
+        assertColorEqual(try firstGradientColor(of: view), .black, "precondition: normal contrast resolves the normal variant")
+
+        // Read at once, with no turn of the run loop in between: a layout pass, which also re-resolves the colors,
+        // can't have run, so only the trait registration explains a new color.
+        view.traitOverrides.accessibilityContrast = .high
+        view.updateTraitsIfNeeded()
+        XCTAssertEqual(view.traitCollection.accessibilityContrast, .high,
+                       "precondition: the trait must reach the view before the hook can be judged")
+
+        assertColorEqual(try firstGradientColor(of: view), .white,
+                         "a contrast change must re-resolve dynamic colors without waiting for an incidental relayout")
+    }
 }

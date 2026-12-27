@@ -176,6 +176,29 @@ final class CircularActivityIndicatorViewTests: XCTestCase {
         view.isAnimating = false
     }
 
+    /// The defect: only the interface style was observed, so switching Increase Contrast left the old stroke colors.
+    func test_increasedContrast_reResolvesStrokeColorsWhileAnimating() throws {
+        let contrastColor = UIColor { $0.accessibilityContrast == .high ? .white : .black }
+        let window = UIWindow(frame: .init(x: 0, y: 0, width: 100, height: 100))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        let view = CircularActivityIndicatorView(colors: [contrastColor])
+        view.frame = .init(x: 0, y: 0, width: 48, height: 48)
+        window.addSubview(view)
+        view.layoutIfNeeded()
+        view.isAnimating = true
+        assertColorEqual(try firstKeyframeColor(of: view), .black, "precondition: normal contrast resolves the normal variant")
+
+        window.traitOverrides.accessibilityContrast = .high
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+        XCTAssertEqual(view.traitCollection.accessibilityContrast, .high,
+                       "precondition: the trait must reach the view before the hook can be judged")
+
+        assertColorEqual(try firstKeyframeColor(of: view), .white,
+                         "a contrast change while animating must re-add the stroke animations with re-resolved colors")
+        view.isAnimating = false
+    }
+
     // MARK: - Leak (foreground observer)
 
     func test_animatingIndicatorDeallocates() {

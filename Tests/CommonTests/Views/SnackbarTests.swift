@@ -347,4 +347,24 @@ final class SnackbarTests: XCTestCase {
         XCTAssertEqual(vc.deepestPass, 1)
         XCTAssertNotNil(Snackbar.current)
     }
+
+    // MARK: - Contrast
+
+    /// The defect: white text on the default background had 3.26:1 at best, below the 4.5:1 minimum for text.
+    func test_defaultBackground_givesWhiteTextEnoughContrastInEveryAppearance() {
+        let background = Snackbar.ViewModel(message: "Contrast").background
+
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            for contrast in [UIAccessibilityContrast.normal, .high] {
+                let traits = UITraitCollection { $0.userInterfaceStyle = style; $0.accessibilityContrast = contrast }
+                for backdrop in [UIColor.white, .black] {
+                    let card = Contrast.composite(background, over: backdrop, in: traits)
+                    XCTAssertGreaterThanOrEqual(
+                        Contrast.ratio(.white, card, in: traits), 4.5,
+                        "style \(style.rawValue), contrast \(contrast.rawValue), over \(backdrop == .white ? "white" : "black")"
+                    )
+                }
+            }
+        }
+    }
 }

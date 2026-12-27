@@ -29,9 +29,9 @@ public final class GradientView: UIView {
     /// - Parameter frame: The frame rectangle for the view.
     public override init(frame: CGRect) {
         super.init(frame: frame)
-        // CGColors do not re-resolve dynamic UIColors: without this hook a
-        // dark/light flip keeps the stale gradient until an incidental relayout.
-        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: GradientView, _: UITraitCollection) in
+        // CGColors do not re-resolve dynamic UIColors: without this hook a dark/light flip, or a change of
+        // Increase Contrast, keeps the stale gradient until an incidental relayout.
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) { (self: GradientView, _: UITraitCollection) in
             self.updateColors()
         }
     }

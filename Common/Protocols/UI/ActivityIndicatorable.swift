@@ -207,13 +207,25 @@ extension ActivityIndicatorable where Self: UIViewController {
 
 // MARK: - Default indicator color
 private extension UIColor {
-    /// The default indicator color over `background`: its inverse, made opaque, when the background is mostly opaque.
-    /// Otherwise `nil`, and the caller falls back (ultimately to `.label`, which follows the appearance).
+    /// The default indicator color over `background`: black or white, whichever contrasts more with it, when the
+    /// background is mostly opaque. Otherwise `nil`, and the caller falls back (ultimately to `.label`, which follows
+    /// the appearance).
     // shortcut: below 0.5 alpha what shows through depends on the content behind the view, which it can't see, so the
-    // caller falls back to .label; an exact answer would composite the background over the content behind it.
+    // caller falls back to .label; an exact answer would composite the background over the content behind it. The
+    // background is also read once, when the indicator starts: a dynamic background that changes appearance later
+    // keeps the color chosen here, and following it takes a dynamic color that reads the background per appearance.
     static func indicatorColor(over background: UIColor?) -> UIColor? {
         guard let background, background.cgColor.alpha >= 0.5 else { return nil }
-        return background.inverted.withAlphaComponent(1)
+        // Black and white contrast equally (about 4.6:1) with a background of this relative luminance.
+        return background.relativeLuminance > 0.179 ? .black : .white
+    }
+
+    /// The relative luminance the contrast ratio is defined on, from 0 (black) to 1 (white), ignoring the alpha.
+    var relativeLuminance: CGFloat {
+        var red: CGFloat = .zero, green: CGFloat = .zero, blue: CGFloat = .zero
+        getRed(&red, green: &green, blue: &blue, alpha: nil)
+        func linear(_ channel: CGFloat) -> CGFloat { channel <= 0.03928 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4) }
+        return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue)
     }
 }
 

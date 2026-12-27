@@ -30,18 +30,11 @@ public final class AlertView: BaseViewModelableView<AlertViewModel> {
     /// The attributed message with the default font, the message color and the alignment filled into the ranges that
     /// set none. Setting them on the label instead would restyle the whole string, wiping the message's own styling.
     private var message: NSAttributedString {
-        let message = NSMutableAttributedString(attributedString: viewModel.attributedMessage)
-        let defaults: [(NSAttributedString.Key, Any)] = [
+        viewModel.attributedMessage.fillingMissingAttributes([
             (.font, UIFont.systemFont(ofSize: 16)),
             (.foregroundColor, viewModel.messageColor),
             (.paragraphStyle, NSMutableParagraphStyle().with { $0.alignment = viewModel.messageAlignment })
-        ]
-        defaults.forEach { key, value in
-            message.enumerateAttribute(key, in: NSRange(location: .zero, length: message.length)) { existing, range, _ in
-                if existing.isNil { message.addAttribute(key, value: value, range: range) }
-            }
-        }
-        return message
+        ])
     }
 
     @UIViewBuilder

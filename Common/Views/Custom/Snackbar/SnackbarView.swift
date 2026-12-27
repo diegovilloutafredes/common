@@ -18,7 +18,7 @@ protocol SnackbarViewModel: ViewModel {
 
 // MARK: - Default implementation
 extension SnackbarViewModel {
-    var background: UIColor { .systemGray.withAlphaComponent(0.95) }
+    var background: UIColor { .darkGray.withAlphaComponent(0.95) }
 }
 
 // MARK: - SnackbarView

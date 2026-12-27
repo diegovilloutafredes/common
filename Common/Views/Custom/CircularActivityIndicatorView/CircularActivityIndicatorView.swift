@@ -30,9 +30,10 @@ public final class CircularActivityIndicatorView: UIView {
         super.init(frame: frame)
         setupView()
         // CGColors do not re-resolve dynamic UIColors: without this hook a
-        // dark/light flip keeps the stale stroke colors until the animations
-        // happen to be re-added. Re-adding via the restore path re-resolves.
-        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: CircularActivityIndicatorView, _: UITraitCollection) in
+        // dark/light flip, or a change of Increase Contrast, keeps the stale
+        // stroke colors until the animations happen to be re-added. Re-adding
+        // via the restore path re-resolves.
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) { (self: CircularActivityIndicatorView, _: UITraitCollection) in
             self.restoreAnimationsIfNeeded()
         }
     }

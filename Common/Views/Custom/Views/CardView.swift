@@ -48,6 +48,10 @@ public struct CardViewModelPayload: CardViewModel {
 /// It builds its content once, from the view model it is created with: assigning another view model changes nothing,
 /// so show another model with a new `CardView`.
 public final class CardView: BaseViewModelableView<CardViewModel> {
+    /// The color of the plain title and content, filled into the ranges of the attributed ones that set none: the
+    /// card is white in every appearance, where the label color would be white on white in dark mode.
+    private static let textDefaults: [Tuple<NSAttributedString.Key, Any>] = [(.foregroundColor, UIColor.black)]
+
     @UIViewBuilder public override var mainView: UIView {
         HStack(
             alignment: .center,
@@ -82,7 +86,7 @@ public final class CardView: BaseViewModelableView<CardViewModel> {
                             .textColor()
                     } else if let attributedTitle = viewModel.attributedTitle {
                         UILabel()
-                            .attributedText(attributedTitle)
+                            .attributedText(attributedTitle.fillingMissingAttributes(Self.textDefaults))
                     }
 
                     if viewModel.content.isNotEmpty {
@@ -94,7 +98,7 @@ public final class CardView: BaseViewModelableView<CardViewModel> {
                     } else if let attributedContent = viewModel.attributedContent {
                         UILabel()
                             .adjustsFontSizeToFitWidth()
-                            .attributedText(attributedContent)
+                            .attributedText(attributedContent.fillingMissingAttributes(Self.textDefaults))
                             .numberOfLines(.zero)
                     }
                 }
