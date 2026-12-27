@@ -91,6 +91,18 @@ final class AlertPresentationTests: XCTestCase {
         XCTAssertEqual((rendered.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle)?.alignment, .center)
     }
 
+    // MARK: - The title is a heading
+
+    func test_alertView_titleIsAHeading_andKeepsItsText() throws {
+        let view = AlertView(viewModel: AlertViewModelPayload(title: "Heading", attributedMessage: .init(string: "Body"), onActionButtonPressedHandler: nil))
+
+        let title = try messageLabel(in: view, text: "Heading")
+
+        XCTAssertTrue(title.accessibilityTraits.contains(.header), "assistive technologies navigate by headings")
+        XCTAssertTrue(title.accessibilityTraits.contains(.staticText))
+        XCTAssertEqual(title.text, "Heading")
+    }
+
     private func payload(onAction: CompletionHandler, onCancel: CompletionHandler) -> AlertViewModelPayload {
         AlertViewModelPayload(title: "Title", attributedMessage: .init(string: "Message"),
                               onActionButtonPressedHandler: onAction, onCancelButtonPressedHandler: onCancel)

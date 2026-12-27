@@ -12,6 +12,8 @@ final class ToastTests: XCTestCase {
     private var window: UIWindow!
     private var host: UIView!
     private var originalHostView: (() -> UIView?)!
+    private var originalAnnouncement: Handler<String>!
+    private let announcements = AnnouncementRecorder()
 
     override func setUp() async throws {
         window = UIWindow(frame: .init(x: 0, y: 0, width: 320, height: 640))
@@ -20,6 +22,8 @@ final class ToastTests: XCTestCase {
         window.addSubview(host)
         originalHostView = Toast.hostView
         Toast.hostView = { [weak host] in host }
+        originalAnnouncement = AccessibilityAnnouncement.post
+        AccessibilityAnnouncement.post = { [announcements] in announcements.messages.append($0) }
         // Animation completions run synchronously with animations disabled —
         // fade-in/fade-out become deterministic in the harness.
         UIView.setAnimationsEnabled(false)
@@ -29,6 +33,7 @@ final class ToastTests: XCTestCase {
         Toast.dismissCurrent()
         UIView.setAnimationsEnabled(true)
         Toast.hostView = originalHostView
+        AccessibilityAnnouncement.post = originalAnnouncement
         window.isHidden = true
         window = nil
         host = nil
@@ -145,5 +150,24 @@ final class ToastTests: XCTestCase {
 
         XCTAssertFalse(hit?.isDescendant(of: toast) ?? false, "touches inside the toast strip must fall through to the view beneath")
         XCTAssertFalse(toast.isUserInteractionEnabled, "the toast container must not intercept any interaction")
+    }
+
+    // MARK: - Announcement
+
+    /// The defect: a toast showed for a few seconds and assistive technologies said nothing.
+    func test_present_announcesTheMessageOnce() {
+        Toast.present(with: "Copied")
+
+        XCTAssertEqual(announcements.messages, ["Copied"])
+    }
+
+    func test_present_withoutHostView_announcesNothing_andStillCompletes() {
+        Toast.hostView = { nil }
+        var completed = 0
+
+        Toast.present(with: "Nowhere") { completed += 1 }
+
+        XCTAssertEqual(announcements.messages, [])
+        XCTAssertEqual(completed, 1)
     }
 }

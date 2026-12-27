@@ -57,6 +57,21 @@ final class AlertsUITests: UITestCase {
         XCTAssertTrue(failureTitle.waitForNonExistence(timeout: uiTimeout))
     }
 
+    /// A custom alert without a dismissal handler: its title is read as static text and only its own button
+    /// dismisses it.
+    func test_mandatoryCustomAlert_showsItsTitleAndDismissesWithItsButton() {
+        let button = app.buttons["Mandatory (no background tap)"]
+        scrollUntilVisible(button)
+
+        button.tap()
+        let title = app.staticTexts["Mandatory Action"]
+        XCTAssertTrue(title.waitForExistence(timeout: uiTimeout))
+
+        app.buttons["I Understand"].tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: uiTimeout))
+        XCTAssertTrue(button.isHittable, "the screen behind is reachable again once the alert is gone")
+    }
+
     /// `presentAlertView(type:acceptTitle:cancelTitle:acceptAction:cancelAction:)` titles the buttons with the
     /// strings the controller passes.
     func test_alertWithActions_showsTheTitlesItWasGiven() {

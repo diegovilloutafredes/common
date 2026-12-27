@@ -72,6 +72,7 @@ public enum Toast {
                 view.subviews { stackView }
                 current = stackView
                 currentCompletion = completion
+                AccessibilityAnnouncement.post(message)
 
                 UIView.animate(
                     withDuration: 1,

@@ -21,12 +21,16 @@ final class SnackbarTests: XCTestCase {
 
     private var window: LayoutCountingWindow!
     private var originalHostWindow: (() -> UIWindow?)!
+    private var originalAnnouncement: Handler<String>!
+    private let announcements = AnnouncementRecorder()
 
     override func setUp() async throws {
         window = LayoutCountingWindow(frame: .init(x: 0, y: 0, width: 320, height: 640))
         window.makeKeyAndVisible()
         originalHostWindow = Snackbar.hostWindow
         Snackbar.hostWindow = { [weak window] in window }
+        originalAnnouncement = AccessibilityAnnouncement.post
+        AccessibilityAnnouncement.post = { [announcements] in announcements.messages.append($0) }
         // Animation completions run synchronously with animations disabled —
         // dismissal (spring + fade) becomes deterministic in the harness.
         UIView.setAnimationsEnabled(false)
@@ -36,6 +40,7 @@ final class SnackbarTests: XCTestCase {
         Snackbar.current?.dismiss()
         UIView.setAnimationsEnabled(true)
         Snackbar.hostWindow = originalHostWindow
+        AccessibilityAnnouncement.post = originalAnnouncement
         ObservationMode.override = nil
         window.isHidden = true
         window = nil
@@ -346,6 +351,43 @@ final class SnackbarTests: XCTestCase {
 
         XCTAssertEqual(vc.deepestPass, 1)
         XCTAssertNotNil(Snackbar.current)
+    }
+
+    // MARK: - Announcement
+
+    /// Turns the run loop until `count` announcements arrived: a snackbar slides in on a later main-actor turn.
+    private func pumpUntilAnnounced(_ count: Int) {
+        let deadline = Date(timeIntervalSinceNow: callbackDeliveryTimeout)
+        while announcements.messages.count < count && Date() < deadline { pumpRunLoop() }
+    }
+
+    /// The defect: a snackbar showed for a few seconds and assistive technologies said nothing.
+    func test_show_announcesTheMessageOnce() {
+        Snackbar.show(.init(message: "Saved"))
+        pumpUntilAnnounced(1)
+        pumpRunLoop()
+
+        XCTAssertEqual(announcements.messages, ["Saved"])
+    }
+
+    func test_show_withoutHostWindow_announcesNothing_andStillDismisses() {
+        Snackbar.hostWindow = { nil }
+        var dismissed = 0
+
+        Snackbar.show(.init(message: "Nowhere", onDismiss: { dismissed += 1 }))
+        pumpRunLoop()
+
+        XCTAssertEqual(announcements.messages, [])
+        XCTAssertEqual(dismissed, 1)
+    }
+
+    func test_secondSnackbar_announcesItsOwnMessage() {
+        Snackbar.show(.init(message: "First"))
+        pumpUntilAnnounced(1)
+        Snackbar.show(.init(message: "Second"))
+        pumpUntilAnnounced(2)
+
+        XCTAssertEqual(announcements.messages, ["First", "Second"])
     }
 
     // MARK: - Contrast

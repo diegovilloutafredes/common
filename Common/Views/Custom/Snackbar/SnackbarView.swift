@@ -117,6 +117,7 @@ extension SnackbarView {
 
         transform(.init(translationX: .zero, y: translationDistance))
         isHidden(false)
+        AccessibilityAnnouncement.post(viewModel.message)
 
         UIView.animate(
             withDuration: .DefaultValues.animationDuration,

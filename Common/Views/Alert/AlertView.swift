@@ -51,6 +51,9 @@ public final class AlertView: BaseViewModelableView<AlertViewModel> {
                 .text(viewModel.title)
                 .textAlignment(.center)
                 .textColor(viewModel.titleColor)
+                // Set, not inserted: on iOS 17 and 18 a label reports no traits until the accessibility runtime
+                // loads, and inserting into that would leave a heading that is no longer static text.
+                .with { $0.accessibilityTraits = [.staticText, .header] }
 
             UILabel()
                 .adjustsFontSizeToFitWidth(true)
