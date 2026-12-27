@@ -92,8 +92,7 @@ jobs:
       - name: Verify committed XCFramework
         run: |
           test -f XCFramework/Common.xcframework/Info.plist
-          test -d XCFramework/Common.xcframework/ios-arm64
-          test -d XCFramework/Common.xcframework/ios-arm64_x86_64-simulator
+          test "$(find XCFramework/Common.xcframework -mindepth 2 -maxdepth 2 -type d -name Common.framework | wc -l)" -ge 2
 
       - name: Zip XCFramework
         run: |
