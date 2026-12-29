@@ -429,6 +429,16 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "Common",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
         "kind": "TypeDecl",
         "name": "ButtonTheme",
         "printedName": "ButtonTheme",
@@ -44574,6 +44584,16 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "Common",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
         "declKind": "Import",
@@ -63964,7 +63984,8 @@
                 "moduleName": "Common",
                 "static": true,
                 "declAttributes": [
-                  "AccessControl"
+                  "AccessControl",
+                  "RawDocComment"
                 ],
                 "accessors": [
                   {
@@ -103197,6 +103218,62 @@
       "value": "0"
     },
     {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9529,
+      "length": 7,
+      "value": "0.03928"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9549,
+      "length": 5,
+      "value": "12.92"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9572,
+      "length": 5,
+      "value": "0.055"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9581,
+      "length": 5,
+      "value": "1.055"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9588,
+      "length": 3,
+      "value": "2.4"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9610,
+      "length": 6,
+      "value": "0.2126"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9633,
+      "length": 6,
+      "value": "0.7152"
+    },
+    {
+      "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Protocols\/UI\/ActivityIndicatorable.swift",
+      "kind": "FloatLiteral",
+      "offset": 9658,
+      "length": 6,
+      "value": "0.0722"
+    },
+    {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "FloatLiteral",
       "offset": 653,
@@ -103220,63 +103297,63 @@
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2196,
+      "offset": 1805,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2206,
+      "offset": 1815,
       "length": 2,
       "value": "24"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2218,
+      "offset": 1827,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2229,
+      "offset": 1838,
       "length": 2,
       "value": "24"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2456,
+      "offset": 2065,
       "length": 2,
       "value": "21"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "BooleanLiteral",
-      "offset": 2693,
+      "offset": 2592,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "BooleanLiteral",
-      "offset": 3041,
+      "offset": 2940,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3467,
+      "offset": 3366,
       "length": 3,
       "value": "120"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Alert\/AlertView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3471,
+      "offset": 3370,
       "length": 2,
       "value": "40"
     },
@@ -103556,28 +103633,28 @@
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/CircularActivityIndicatorView\/CircularActivityIndicatorView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2261,
+      "offset": 2342,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/CircularActivityIndicatorView\/CircularActivityIndicatorView.swift",
       "kind": "BooleanLiteral",
-      "offset": 4838,
+      "offset": 4919,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/CircularActivityIndicatorView\/CircularActivityIndicatorView.swift",
       "kind": "BooleanLiteral",
-      "offset": 5012,
+      "offset": 5093,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/CircularActivityIndicatorView\/CircularActivityIndicatorView.swift",
       "kind": "BooleanLiteral",
-      "offset": 4738,
+      "offset": 4819,
       "length": 5,
       "value": "false"
     },
@@ -103773,7 +103850,7 @@
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Views\/GradientView.swift",
       "kind": "BooleanLiteral",
-      "offset": 3790,
+      "offset": 3860,
       "length": 4,
       "value": "true"
     },
@@ -104298,77 +104375,77 @@
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 826,
+      "offset": 824,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 836,
+      "offset": 834,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 848,
+      "offset": 846,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 859,
+      "offset": 857,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 881,
+      "offset": 879,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1066,
+      "offset": 1064,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1586,
+      "offset": 1584,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1659,
+      "offset": 1657,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1685,
+      "offset": 1683,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "BooleanLiteral",
-      "offset": 2993,
+      "offset": 2991,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/diegovillouta\/iOS\/Personal\/Libraries\/common\/framework\/Common\/Views\/Custom\/Snackbar\/SnackbarView.swift",
       "kind": "BooleanLiteral",
-      "offset": 3221,
+      "offset": 3219,
       "length": 5,
       "value": "false"
     },
